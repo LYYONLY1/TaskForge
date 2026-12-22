@@ -26,6 +26,9 @@ def run_note(folder: Path, action, result):
     steps = result.get("steps", [])
     state = result["status"]
     lines = [f"\n## {action} · {state} · {timestamp()}\n"]
+    if info := result.get("memory_search"):
+        lines.append(f"记忆检索采用 {info['used']}，候选 {info['candidates']} 条，"
+                     f"含核心及默认偏好共召回 {len(result['memory'])} 条。")
     if plan := result.get("plan"):
         lines.append(f"计划 v{plan['revision']}，执行 {plan['run']} 轮、{plan['wave']} 批。"
                      f"目标 {'、'.join(plan['targets'])}。规划模型 {plan['model']}。")

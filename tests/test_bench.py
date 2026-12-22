@@ -31,7 +31,7 @@ def test_frozen_contract_has_distinct_cases():
         select("memory", ["skill-replay"])
 
 
-@pytest.mark.parametrize("folder", [BASE, Path("evals/harness/v2"), Path("evals/harness/v3")])
+@pytest.mark.parametrize("folder", [BASE, Path("evals/harness/v2"), Path("evals/harness/v3"), Path("evals/harness/v4")])
 def test_frozen_summaries_and_model_evidence(folder):
     meta, rows = bench.read_results(folder)
     assert bench_report.summary(meta, rows) == json.loads((folder / "summary.json").read_text(encoding="utf-8"))

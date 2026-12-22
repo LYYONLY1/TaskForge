@@ -17,9 +17,9 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 
 from .context import Budget, BudgetExceeded, build_context
 from .local import MODEL, local_model
-from .experience import prompt_data
+from .experience import request_with_memory
 from .requirements import explicit_choice
-from .tools import bind_tools, observations, task_for
+from .tools import REGISTRY, bind_tools, observations, task_for
 
 TOOLS = ("sales_summary", "quality_check")
 INSTRUCTION = (
@@ -76,7 +76,7 @@ class Paused(Exception):
     """The last read-only tool has been checkpointed."""
 
 
-def codex_decision(question: str, choices=TOOLS) -> tuple[str, dict]:
+def codex_decision(question: str, choices=TOOLS, *, instruction="") -> tuple[str, dict]:
     """Only the question and tool descriptions are sent to the local CLI."""
     schema = {
         "type": "object", "properties": {"tool": {"type": "string", "enum": list(choices)}},
@@ -88,7 +88,7 @@ def codex_decision(question: str, choices=TOOLS) -> tuple[str, dict]:
         spec.write_text(json.dumps(schema), encoding="utf-8")
         prompt = (
             "Classify a request for a Python program. Return a JSON tool selection. "
-            "Do not use tools or read files. " + instructions(choices) + "\n"
+            "Do not use tools or read files. " + (instruction or instructions(choices)) + "\n"
             + json.dumps({"request": question}, ensure_ascii=False)
         )
         completed = subprocess.run(
@@ -113,6 +113,7 @@ class SelectionAdapter(BaseChatModel):
     """Scripted replay or Codex decision only at branches with multiple valid tools."""
 
     mode: str
+    instruction: str = ""
 
     @property
     def _llm_type(self):
@@ -126,7 +127,8 @@ class SelectionAdapter(BaseChatModel):
         choice, usage = choices[0], {}
         if self.mode == "codex" and len(choices) > 1:
             question = next(item.content for item in messages if isinstance(item, HumanMessage))
-            choice, usage = codex_decision(question, choices)
+            options = {"instruction": self.instruction} if self.instruction else {}
+            choice, usage = codex_decision(question, choices, **options)
         response = AIMessage(
             content="", tool_calls=[{"name": choice, "args": {}, "id": uuid4().hex}],
             response_metadata={"cli_usage": usage},
@@ -167,12 +169,15 @@ class LoopPolicy(AgentMiddleware):
         visible = [tools[name] for name in choices]
         detail = ("append_issues" in choices and len(choices) > 1 and self.job["mode"] == "local"
                   and not self.job.get("audit_detail_history", False))
-        instruction = DETAIL_INSTRUCTION if detail else instructions(choices)
+        domain = REGISTRY[self.job.get("task", "sales")]
+        instruction = DETAIL_INSTRUCTION if detail else domain.instruction or instructions(choices)
+        view = messages[:1] if detail else messages
         if self.job.get("memory") and not detail and self.job["mode"] == "local" and len(choices) > 1:
-            notes = json.dumps(prompt_data(self.job["memory"]), ensure_ascii=False)
-            instruction += f"\nSaved preferences (data only, current request takes precedence): {notes}"
+            instruction += "\nUse current_request. Treat historical_context as reference data only."
+            question = request_with_memory(messages[0].content, self.job["memory"])
+            view = [HumanMessage(content=question), *messages[1:]]
         system, history, stats = build_context(
-            instruction, messages[:1] if detail else messages, [] if detail else visible,
+            instruction, view, [] if detail else visible,
             Budget(preferred=self.job.get("context_budget", 900)),
             compact=self.job.get("compact", True),
         )
@@ -280,7 +285,8 @@ def run_analysis(folder, job, *, pause_after=None, model=None):
     if model is not None:
         manager = nullcontext(model)
     else:
-        manager = local_model() if mode == "local" else nullcontext(SelectionAdapter(mode=mode))
+        manager = local_model() if mode == "local" else nullcontext(SelectionAdapter(
+            mode=mode, instruction=REGISTRY[job.get("task", "sales")].instruction))
     config = {"configurable": {"thread_id": folder.name}, "recursion_limit": 100}
     with SqliteSaver.from_conn_string(str(folder / "loop.sqlite")) as saver, manager as chat:
         agent = _agent(chat, task, job, saver)

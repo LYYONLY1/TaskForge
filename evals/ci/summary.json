@@ -1,0 +1,8 @@
+{
+  "model": "Qwen3-0.6B-Q8_0",
+  "source": "8276604314c49d91509f9dd40f4c5c3486a4d6bb8258d2f52e955f75faae1046",
+  "cases": 6,
+  "trials": 18,
+  "passed": 18,
+  "failures": []
+}

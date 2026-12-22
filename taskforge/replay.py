@@ -4,6 +4,10 @@ import json
 from html import escape
 
 LABELS = {
+    "inspect_ci": ("读取测试记录", "校验版本、执行编号、测试名、状态和毫秒数。"),
+    "group_ci": ("按版本分组", "同一版本、同一测试的执行才可互相比较。"),
+    "find_unstable": ("定位波动", "同一组至少一次通过、一次失败。"),
+    "rank_latency": ("耗时排名", "每组取最近秩 P95，最多展示 20 组。"),
     "inspect_csv": ("读取订单", "检查列名和数据行数。后续步骤读取同一份输入快照。"),
     "clean_orders": ("清洗与去重", "以订单号去重，金额统一成整数分。同一订单出现不同金额时会停止。"),
     "quality_check": ("检查质量", "统计剔除原因。本路径无需计算地区销售额。"),
@@ -101,6 +105,10 @@ def plan_panel(plan):
 
 def learning_panel(run):
     lines = []
+    if info := run.get("memory_search"):
+        used = {"hybrid": "BM25 + 本地 BGE", "keyword": "关键词回退", "empty": "无可检索记录"}
+        lines.append(f"<p>记忆检索　{used[info['used']]} · {info['candidates']:d} 条候选"
+                     f" · 过滤 {info.get('withheld', 0):d} 条低置信匹配</p>")
     if run.get("memory"):
         lines.append(f"<p>召回 {len(run['memory'])} 条，已固定本轮快照。</p>")
     if skill := run.get("skill"):

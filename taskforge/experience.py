@@ -160,4 +160,11 @@ def sequence(db):
 
 def prompt_data(memory):
     """Give the model short guidance without provenance IDs or previous business output."""
-    return [m.get("summary") or m.get("value") or m.get("previous_run") for m in memory]
+    return [(m["keyword"] + "。" + m["value"]) if m.get("keyword")
+            else m.get("summary") or m.get("value") or m.get("previous_run") for m in memory]
+
+
+def request_with_memory(question, memory):
+    # History is data at user priority. Only static policy belongs in a system message.
+    return json.dumps({"historical_context": prompt_data(memory), "current_request": question},
+                      ensure_ascii=False, separators=(",", ":"))

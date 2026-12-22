@@ -1,0 +1,19 @@
+{
+  "split": "holdout",
+  "cases": "c97a17391d1ad7f1bac889840eaec3f51234693795d7e5cc32ff99901c56fcf0",
+  "encoder": "BAAI/bge-small-zh-v1.5",
+  "encoder_sha256": "1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38",
+  "model": "Qwen3-0.6B-Q8_0",
+  "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "minimum": 0.48,
+  "gap": 0.055,
+  "rrf_k": 60,
+  "code": {
+    "bench_memory": "1400a2ba8d3099f6c4516652beef3b9bbcdbb366c468df041955a464f909a9c7",
+    "memory_search": "13501b34c88b6497cbbac2b444ad75a2639fe74bfb9a9fb1b7b929e8ba9ab333",
+    "library": "83bff461a88b1864a89afb78767ecdec07af03071fac45c01354dc260af793a9",
+    "planner": "7e7193f14a77e1c9bcb0a042865e1f4ad3e03d03521432840ae3603ea3f44b18",
+    "experience": "fafc1555474292b98fce35a47dcd6e761870d5f8971ce380f6e2f3bfec66cee7",
+    "workflow": "5d0b3d2cd49cbbe1bba55df5699581f59595043f2d595d02996f6165a39c137c"
+  }
+}

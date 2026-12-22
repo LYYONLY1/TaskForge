@@ -8,10 +8,28 @@ TaskForge 是单机多步任务执行框架。用户提交问题和文件，框�
 |---|---:|---:|---|
 | `sales` 销售汇总或质量检查 | 3～4 | 1 | 清洗、分支选择、图表及审批 |
 | `logs` 日志分析 | 2 | 1 | 换成日志工具集后，继续使用相同的恢复和审批流程 |
+| `ci` 测试记录分析 | 3 | 1 | 同版本测试波动，或测试时长 P95 排名 |
 | `audit` 报表定制 | 5 | 2 | 先决定是否绘图，再选择是否附异常清单，核对明确的格式要求 |
 | `plan` 跨文件长任务 | 示例 23 | 示例 5 次分句推理 | 模型提议目标，依赖调度、动态分区、人工修订、按步骤恢复 |
 
-前三个示例在固定流程的分支调用模型。`plan` 从七项可组合目标推导工具依赖，再根据运行结果调整。当前验证范围为单机、注册工具和示例数据。
+短任务在固定流程的分支调用模型。`plan` 从七项可组合目标推导工具依赖，再根据运行结果调整。当前验证范围为单机、注册工具和示例数据。
+
+## 增加另一类任务
+
+[注册表](../taskforge/tools.py)提供示例文件、默认问题、构造器、绘图能力和可选决策说明。[任务定义](../taskforge/task_spec.py)包含工具、合法路径与渲染器。工具名在单条路径内不可重复，终点不能兼作中间步骤。新工具由开发者静态注册，用户输入不会触发动态代码导入。
+
+以 [CI 测试记录](../examples/ci.jsonl)为例。每行 JSON 包含 revision、run、test、status、ms。状态为 pass、fail 或 skip。只读取已有记录，无需运行测试代码。版本、运行编号、测试名三者组合必须唯一。每次输入最多 20,000 行记录，另受 5 MB 文件限制。
+
+- 结果波动按版本和测试名分组。同组内至少一次通过、一次失败才算波动。示例中 checkout 在 v1 下三次执行失败一次。catalog 在不同版本中表现不同，不能据此判为波动。
+- 耗时按组从小到大排列，取第 ⌈0.95 × 组内样本数⌉ 个值。跳过未执行项，按 P95 从大到小展示前 20 组。小样本 P95 可能等于最大值。
+
+```sh
+uv run --frozen python -m taskforge start --task ci --id ci2 --mode local --question "这轮哪些用例最慢？"
+uv run --frozen python -m taskforge trace ci2 --html var/ci2.html
+uv run --frozen python -m taskforge.bench_ci --out var/ci-eval
+```
+
+最后一条命令使用本地 Qwen 和[独立样例](../evals/ci/samples.jsonl)，六个问题各运行三次。评分检查模型原始选择、数值结果、暂停前两步的调用记录、审批与写后恢复。单独计分，不计入 68 个主场景。
 
 ## 长任务演示
 
@@ -162,9 +180,21 @@ uv run --frozen python -m taskforge resume check1
 
 记忆、反思、偏好和技能按本地运行根目录隔离。该版本没有多用户权限隔离，`var/` 内可能含输入和报告，不应提交。
 
+### 可选混合记忆
+
+普通运行无需向量依赖。`--with-memory` 保留关键词路径，`--hybrid-memory` 单独启用本地混合检索。先执行 `uv sync --locked --extra semantic`。将 [BGE 中文 ONNX 固定版本](https://huggingface.co/Qdrant/bge-small-zh-v1.5/tree/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59) 的 model_optimized.onnx、config.json、tokenizer.json、tokenizer_config.json 和 special_tokens_map.json 放入 `var/model/bge-small-zh-v1.5/`。实测 ONNX 文件 SHA-256 为 `1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38`。
+
+```sh
+uv run --frozen --extra semantic python -m taskforge memory set reconcile "对照每个地区的流水、笔数和金额，逐个核对账目。" --task plan --match 分区复核
+uv run --frozen --extra semantic python -m taskforge memory search --task plan --hybrid-memory "先逐个地区核对账目，再合并同样的报错。"
+uv run --frozen --extra semantic python -m taskforge plan --id mem1 --mode local --hybrid-memory --question "先逐个地区核对账目，再合并同样的报错。"
+```
+
+第一条会向本地库写入一条偏好。第二条只检索，不需要聊天模型。第三条还需本地 Qwen。检索按当前任务与活跃版本筛选，再计算全文和向量排名。搜索结果包括两路名次、相似度、融合得分和注入资格。模型实际看到几条可查 `plan.proposals`。权重或依赖缺失时，正常任务会显示 `memory_search.used=keyword` 并记录回退原因，专项评测则停止。检索不联网，不永久存储向量。运行中的任务继续使用已冻结的记忆快照。
+
 ## 评测与复现
 
-当前版本的实测结果见 [v3 汇总](../evals/harness/v3/report.md) 与 [离线筛选报告](../evals/harness/v3/report.html)。下面保留早期版本用于故障对照。
+当前版本的实测结果见 [v4 汇总](../evals/harness/v4/report.md) 与 [离线筛选报告](../evals/harness/v4/report.html)。下面保留早期版本用于故障对照。
 
 查看 [修复前 3 次失败](../evals/harness/v1/report.html#core-no-errors)、[修复后交互报告](../evals/harness/v2/report.html) 和 [日志追加测试](../evals/harness/logs-extra/report.md)。HTML 下载到本地后可以离线搜索问题、场景 ID 和失败断言，展开每轮工具轨迹。GitHub 上直接看 [Markdown 汇总](../evals/harness/v2/report.md)。详细说明见 [评测口径](../evals/README.md)。
 

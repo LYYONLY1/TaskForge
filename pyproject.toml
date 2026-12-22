@@ -14,6 +14,9 @@ dependencies = [
     "langchain-mcp-adapters==0.3.2",
 ]
 
+[project.optional-dependencies]
+semantic = ["fastembed==0.10.0"]
+
 [dependency-groups]
 dev = ["pytest>=8,<10"]
 

@@ -237,6 +237,17 @@ def test_goal_edit_skips_obsolete_work(tmp_path):
     assert sum(s["node"] == "inspect_log" for s in done["steps"]) == 1
 
 
+def test_only_field_suffix_inherits_a_positive_detail_list():
+    goals, trace, _ = select_goals(Fake(["销售汇总"], ["日志级别"]),
+                                   "指出哪些订单没有计入总额，并给出原始行号。")
+    assert goals == ["issues"]
+    assert trace[-1]["raw"] == ["levels"] and trace[-1]["inherited"] == "issues"
+    assert select_goals(Fake(["异常明细"], ["销售汇总"]),
+                        "列出异常明细，并给出销售总额。")[0] == ["issues", "sales"]
+    assert select_goals(Fake(["异常明细"], ["错误分组"]),
+                        "不要异常明细，说明原因。")[0] == ["errors"]
+
+
 @pytest.mark.parametrize("file", sorted(Path("evals/planning").glob("*/summary.json")))
 def test_plan_results_from_raw_trials(file):
     published = json.loads(file.read_text(encoding="utf-8"))

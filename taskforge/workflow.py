@@ -14,11 +14,12 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 from .context import BudgetExceeded
-from .library import recall, reflect, reflection, skill, threshold_version, validate_name
+from .library import for_inference, recall, reflect, reflection, skill, threshold_version, validate_name
 from .decision import Paused, run_analysis, saved_trace
 from .plan_runtime import run_plan, progress, revise
 from .planner import normalize
 from .paths import check_run
+from .tools import REGISTRY
 
 
 class SimulatedStop(Exception):
@@ -45,6 +46,7 @@ class Job(TypedDict, total=False):
     compact: bool
     max_steps: int
     memory: list
+    memory_search: dict
     skill: dict
     figures: dict
     figure_digests: dict
@@ -170,6 +172,8 @@ def describe(folder: Path, snapshot) -> dict:
     summary = {"run_id": folder.name, "status": state.get("status", "pending"),
                "next": list(snapshot.next), "mode": state["mode"], "question": state["question"]}
     summary.update(task=state.get("task", "sales"), memory=state.get("memory", []), skill=state.get("skill"))
+    if "memory_search" in state:
+        summary["memory_search"] = state["memory_search"]
     if "analysis" in state:
         summary.update(state["analysis"])
         summary["sha256"] = state["digest"]
@@ -231,7 +235,7 @@ def execute(root: Path, run_id: str, action: str, *, job: Job | None = None,
         limit = 128 if planning else 20
         if not 1 <= job.get("max_steps", 8) <= limit or not 1 <= job.get("context_budget", 900) <= 3520:
             raise ValueError(f"轮次范围为 1～{limit}，上下文软预算范围为 1～3520。")
-        allowed = {"source", "mode", "task", "question", "mcp", "max_steps"}
+        allowed = {"source", "mode", "task", "question", "mcp", "max_steps", "hybrid_memory"}
         if planning:
             allowed.update({"log_source", "goals", "issues_at", "skill_name", "recall", "reuse_threshold",
                             "missing_sources", "using_examples"})
@@ -252,13 +256,21 @@ def execute(root: Path, run_id: str, action: str, *, job: Job | None = None,
             raise ValueError("任务包含不允许从外部设置的字段。")
         job = dict(job)
         task = job.get("task", "sales")
-        if task not in ("sales", "logs", "audit", "plan"):
+        if task != "plan" and task not in REGISTRY:
             raise ValueError("任务类型无效。")
+        if not planning and job.get("mcp") and not REGISTRY[task].chart:
+            raise ValueError("此任务不支持 MCP 绘图。")
         reuse = job.pop("reuse_threshold", False)
-        if job.pop("recall", False) or reuse:
+        hybrid = job.pop("hybrid_memory", False)
+        if job.pop("recall", False) or reuse or hybrid:
             if (job["mode"] != "local" and not planning) or job.get("skill_name"):
                 raise ValueError("记忆只在本地推理时使用。")
-            job["memory"] = recall(root, task, job["question"], threshold=reuse)
+            if hybrid:
+                if job["mode"] != "local":
+                    raise ValueError("混合记忆只在本地推理时使用。")
+                job.update(for_inference(root, task, job["question"], threshold=reuse))
+            else:
+                job["memory"] = recall(root, task, job["question"], threshold=reuse)
             if reuse:
                 if "issues_at" in job:
                     raise ValueError("请在新阈值与历史阈值之间选择一种。")

@@ -4,9 +4,9 @@
 
 一份联合分析要读订单、核对每个地区的账目、汇总日志并生成图表。如果第 10 步意外中断，哪些结果可以保留？如果报告已写出，但进程来不及登记完成状态，重试时怎样避免覆盖文件？
 
-TaskForge 把模型选择、工具执行、人工审批和文件发布分开记录。使用任务 ID 就能恢复进度、修订计划并检查每次工具调用。当前以订单 CSV 和服务日志为例，支持七个可组合的分析目标。
+TaskForge 把模型选择、工具执行、人工审批和文件发布分开记录。使用任务 ID 就能恢复进度、修订计划并检查每次工具调用。订单 CSV 和服务日志支持七个可组合目标。另一组独立的 CI 测试记录分析任务也使用相同的工具循环、审批和恢复机制。
 
-[使用手册](docs/USAGE.md) · [23 步离线回放](docs/regional-report.html) · [示例报告](docs/example/report.md) · [评测结果](evals/harness/v3/report.md) · [失败案例](evals/README.md)
+[使用手册](docs/USAGE.md) · [23 步离线回放](docs/regional-report.html) · [示例报告](docs/example/report.md) · [评测结果](evals/harness/v4/report.md) · [失败案例](evals/README.md)
 
 ![一次真实本地推理的执行记录，展开 12 个地区后共 23 步，分 9 批完成](docs/run.png)
 
@@ -54,6 +54,17 @@ flowchart LR
 | 写文件时进程退出怎么办？ | [审批与发布](taskforge/workflow.py) 按清单核对 SHA-256。已有文件一致则复用，缺失则补写，冲突则进入人工核查。[进程强制退出测试](tests/test_runs.py) 覆盖部分发布。 |
 | 如何积累可复用经验？ | [记忆库](taskforge/library.py) 按任务和关键词召回版本化偏好。三个不同任务的核验记录具有相同流程时，[技能提取](taskforge/recipes.py) 生成待审模板。人工批准后才可复用，换输入重新计算，导出仍需审批。 |
 
+## 验证迁移与记忆收益
+
+**迁移到软件测试分析。** 在[任务注册表](taskforge/tools.py)里接入 [CI 记录分析](taskforge/ci_analysis.py)，以同一版本中不同次执行的结果识别不稳定测试，或按 P95 排查慢用例。注册时检查工具路径，运行时仍需经过审批。[6 种新问法、18 次运行](evals/ci/summary.json)覆盖模型选工具、中途暂停、审批前无文件及写后恢复。下列命令直接使用合成测试记录。
+
+```sh
+uv run --frozen python -m taskforge start --task ci --id ci1 --pause-after 2
+uv run --frozen python -m taskforge resume ci1
+```
+
+**换一种说法还能找到记忆吗？** 在 30 条留出问题上，关键词找回 14/28 个相关项，BM25 和 BGE 混合检索找回 26/28 个。为避免将弱匹配交给模型，自动注入增加了相似度门槛，同题复测有 21/22 个注入候选相关。另取 12 个新规划任务，关闭记忆和混合记忆分别通过 6 个和 11 个。详见[检索消融、额外 Token 与失败样本](evals/memory/README.md)。
+
 ## 如何读评测结果
 
 在 Windows CPU 上运行 Qwen3-0.6B-Q8_0。六组 **68 个合成场景、52 种问题文本**，每场景独立执行 3 次。复用模型进程，每次新建任务和记忆库。通过条件包括正确拒绝、停止和恢复。
@@ -63,13 +74,14 @@ flowchart LR
 | 首次执行 | 201/204 | 67/68 | [空错误集误选了日志级别统计](evals/harness/v1/report.md) |
 | 修复后回归 | 204/204 | 68/68 | [同场景逐轮差异](evals/harness/v2/comparison.json) |
 | 加固后复跑 | 204/204 | 68/68 | [原始记录](evals/harness/v3/samples.jsonl) · [断言覆盖](evals/harness/v3/report.md) |
+| 加入混合记忆与任务注册表后 | 204/204 | 68/68 | [v4 最新报告](evals/harness/v4/report.md) · [相对 v3 的差异](evals/harness/v4/comparison.json) |
 | 独立追加的日志场景 | 24/24 | 8/8 | [单独计分](evals/harness/logs-extra/report.md) |
 
 最新一轮包含 333 次模型请求。短任务的 153 次决策中，明确约束纠正了 9 次选择。长任务原始目标集合命中 84/93。固定回归衡量整套系统在既定输入上的表现，无法推断开放任务准确率。详见[评测方法与压缩对照](evals/README.md)。
 
 ```sh
 uv run --frozen python -m pytest -q
-uv run --frozen python -m taskforge bench-report evals/harness/v3 --baseline evals/harness/v2 --strict
+uv run --frozen python -m taskforge bench-report evals/harness/v4 --baseline evals/harness/v3 --strict
 ```
 
 以上命令运行自动化测试并从归档复算结果。真实模型重跑使用 [bench 命令](docs/USAGE.md#评测与复现)。HTML 回放与筛选报告需下载或克隆后用浏览器打开。

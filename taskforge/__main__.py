@@ -10,20 +10,16 @@ from pathlib import Path
 from uuid import uuid4
 
 from .journal import run_note
-from .library import lesson_status, memories, note, recall, skill
-from .workflow import SimulatedStop, execute
+from .library import lesson_status, memories, note, recall, search as search_memory, skill
 from .planner import TARGETS, SAMPLE_GOAL
+from .tools import REGISTRY
+from .workflow import SimulatedStop, execute
 
 ROOT = Path("var/runs")
-SAMPLES = {
-    "sales": ("sales.csv", "按地区汇总销售额并报告总额。"),
-    "audit": ("sales.csv", "按地区汇总销售额，需要图表，附上异常明细。"),
-    "logs": ("service.txt", "按消息分组统计 ERROR 错误。"),
-}
 
 
 def start_options(start):
-    start.add_argument("--task", choices=SAMPLES, default="sales")
+    start.add_argument("--task", choices=REGISTRY, default="sales")
     start.add_argument("--input", type=Path)
     start.add_argument("--mode", choices=["demo", "local", "codex"], default="demo",
                        help="demo 固定分支，local 本地 Qwen，codex 使用已登录的 CLI")
@@ -33,23 +29,26 @@ def start_options(start):
     start.add_argument("--max-steps", type=int, default=8)
     start.add_argument("--no-compact", action="store_true")
     start.add_argument("--with-memory", action="store_true", help="本地模型按任务和关键词召回记忆")
+    start.add_argument("--hybrid-memory", action="store_true", help="本地模型使用 BM25 和 BGE 召回记忆")
     start.add_argument("--skill", help="执行经人工确认的步骤模板，重新计算输入")
     start.add_argument("--mcp", action="store_true", help="用本机 MCP stdio 服务绘图")
 
 
 def read_job(args):
-    sample, default = SAMPLES[args.task]
+    definition = REGISTRY[args.task]
+    sample, default = definition.sample, definition.question
     with (args.input or Path("examples", sample)).open("rb") as file:
         data = file.read(5_000_001)
     if args.skill and args.question:
         raise ValueError("已选择固定技能时请省略 --question。")
     if args.mode == "demo" and args.question not in (None, default):
         raise ValueError("demo 只演示固定问题。自定义提问请选择 local 或 codex。")
-    if args.mcp and args.task == "logs":
+    if args.mcp and not definition.chart:
         raise ValueError("MCP 绘图仅用于销售任务。")
     return dict(source=data, mode=args.mode, task=args.task, question=args.question or default,
                 compact=not args.no_compact, context_budget=args.context_budget,
-                mcp=args.mcp, max_steps=args.max_steps, recall=args.with_memory, skill_name=args.skill)
+                mcp=args.mcp, max_steps=args.max_steps, recall=args.with_memory,
+                hybrid_memory=args.hybrid_memory, skill_name=args.skill)
 
 
 def snapshot(path):
@@ -80,6 +79,7 @@ def planning(args):
     missing = [key for key in ("sales", "logs") if key not in options]
     job = dict(task="plan", question=question, mode=args.mode, max_steps=args.max_steps, mcp=args.mcp,
                skill_name=args.skill, recall=args.with_memory, reuse_threshold=args.reuse_threshold,
+               hybrid_memory=getattr(args, "hybrid_memory", False),
                source=options.pop("sales", b""), log_source=options.pop("logs", b""),
                missing_sources=missing, using_examples=using_examples,
                **options)
@@ -113,6 +113,12 @@ def run(args):
         if args.op == "list":
             return memories(ROOT)
         if args.op == "search":
+            if args.hybrid_memory:
+                from .memory_search import eligible
+                result = search_memory(ROOT, args.task, args.question)
+                for item in result["memory"]:
+                    item["eligible"] = eligible(item)
+                return result
             return {"memory": recall(ROOT, args.task, args.question)}
         if args.op in ("mute", "restore"):
             return lesson_status(ROOT, args.name, args.version, "muted" if args.op == "mute" else "active")
@@ -140,8 +146,9 @@ def main():
     memory = commands.add_parser("memory", help="本地偏好与完成记录").add_subparsers(dest="op", required=True)
     memory.add_parser("list")
     search = memory.add_parser("search", help="预览命中的核心偏好、普通偏好和历史经验")
-    search.add_argument("--task", choices=[*SAMPLES, "plan"], required=True)
+    search.add_argument("--task", choices=[*REGISTRY, "plan"], required=True)
     search.add_argument("question")
+    search.add_argument("--hybrid-memory", action="store_true", help="返回匹配理由和离线语义检索状态")
     for op in ("mute", "restore"):
         cmd = memory.add_parser(op, help="停用或恢复自动提取的经验")
         cmd.add_argument("name")
@@ -152,7 +159,7 @@ def main():
         cmd.add_argument("--version", type=int, default=0)
         if op == "set":
             cmd.add_argument("value")
-            cmd.add_argument("--task", choices=["all", *SAMPLES, "plan"], default="all")
+            cmd.add_argument("--task", choices=["all", *REGISTRY, "plan"], default="all")
             cmd.add_argument("--core", action="store_true", help="显式保存为核心偏好")
             cmd.add_argument("--match", default="")
     skills = commands.add_parser("skill", help="提取、审核、查看技能").add_subparsers(dest="op", required=True)
@@ -182,6 +189,7 @@ def main():
     plan.add_argument("--mcp", action="store_true")
     plan.add_argument("--skill", help="加载已审核的动态技能，按新数据重新展开")
     plan.add_argument("--with-memory", action="store_true", help="按需召回本地经验")
+    plan.add_argument("--hybrid-memory", action="store_true", help="本地模型使用 BM25 和 BGE 召回记忆")
     plan.add_argument("--reuse-threshold", action="store_true", help="明确沿用最近学习的异常阈值")
     plan.add_argument("--max-steps", type=int, default=64)
     change = commands.add_parser("revise", help="修改计划，保留输入及依赖未变的已完成步骤")

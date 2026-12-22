@@ -4,42 +4,13 @@ import asyncio
 import json
 import sys
 from collections import Counter
-from dataclasses import dataclass
 from time import perf_counter
-from typing import Callable
 
 from langchain.tools import ToolRuntime, tool
 from langchain_core.messages import ToolMessage
 
-from . import sales
-
-
-@dataclass(frozen=True)
-class Observation:
-    data: dict
-    brief: dict
-    details: list | None = None
-
-
-@dataclass(frozen=True)
-class Step:
-    description: str
-    perform: Callable[[bytes, dict], Observation]
-    transport: str = "local"
-
-
-@dataclass(frozen=True)
-class Task:
-    tools: dict[str, Step]
-    paths: tuple[tuple[str, ...], ...]
-    render: Callable[[dict], str]
-
-    def choices(self, history: list[str]) -> list[str]:
-        prefix = tuple(history)
-        index = len(prefix)
-        return list(dict.fromkeys(
-            path[index] for path in self.paths if len(path) > index and path[:index] == prefix
-        ))
+from . import ci_analysis, sales
+from .task_spec import Observation, Registration, Step, Task
 
 
 def observations(messages) -> dict:
@@ -166,34 +137,36 @@ def finish_audit(previous, include_issues):
     return Observation(result, {"chart": result["chart"], "issue_list": include_issues})
 
 
-def task_for(name: str, use_mcp=False, *, english_details=False) -> Task:
-    if name == "audit":
-        base = task_for("sales", use_mcp)
-        audit = {key: value for key, value in base.tools.items() if key != "quality_check"}
-        include = "附上异常明细，逐项列出无效记录和重复订单所在行及剔除原因。"
-        omit = "生成简报。仅在不需要列出异常明细时使用，只保留总数。"
-        if english_details:
-            include = "Include an appendix of rejected row numbers and reasons."
-            omit = "Finish a brief report with no row details."
-        audit.update({
-            "table_only": Step("Use a table only, without a chart.", table_only),
-            "append_issues": Step(include,
-                                  lambda src, prev: finish_audit(prev, True)),
-            "finish_brief": Step(omit,
-                                 lambda src, prev: finish_audit(prev, False)),
-        })
-        paths = tuple(("inspect_csv", "clean_orders", "sales_summary", layout, ending)
-                      for layout in ("draw_chart", "table_only")
-                      for ending in ("append_issues", "finish_brief"))
-        return Task(audit, paths, sales.format_report)
-    if name == "logs":
-        return Task({
-            "inspect_log": Step("Read the service log and identify levels.", inspect_log),
-            "count_levels": Step("Count each severity level for all messages.", count_levels),
-            "group_errors": Step("Group ERROR messages only by their text.", group_errors),
-        }, (("inspect_log", "group_errors"), ("inspect_log", "count_levels")), log_report)
-    if name != "sales":
-        raise ValueError("任务类型无效。")
+def audit_task(use_mcp, english_details):
+    base = sales_task(use_mcp, False)
+    audit = {key: value for key, value in base.tools.items() if key != "quality_check"}
+    include = "附上异常明细，逐项列出无效记录和重复订单所在行及剔除原因。"
+    omit = "生成简报。仅在不需要列出异常明细时使用，只保留总数。"
+    if english_details:
+        include = "Include an appendix of rejected row numbers and reasons."
+        omit = "Finish a brief report with no row details."
+    audit.update({
+        "table_only": Step("Use a table only, without a chart.", table_only),
+        "append_issues": Step(include,
+                              lambda src, prev: finish_audit(prev, True)),
+        "finish_brief": Step(omit,
+                             lambda src, prev: finish_audit(prev, False)),
+    })
+    paths = tuple(("inspect_csv", "clean_orders", "sales_summary", layout, ending)
+                  for layout in ("draw_chart", "table_only")
+                  for ending in ("append_issues", "finish_brief"))
+    return Task(audit, paths, sales.format_report)
+
+
+def log_task(_mcp, _english):
+    return Task({
+        "inspect_log": Step("Read the service log and identify levels.", inspect_log),
+        "count_levels": Step("Count each severity level for all messages.", count_levels),
+        "group_errors": Step("Group ERROR messages only by their text.", group_errors),
+    }, (("inspect_log", "group_errors"), ("inspect_log", "count_levels")), log_report)
+
+
+def sales_task(use_mcp, _english):
     return Task({
         "inspect_csv": Step("Inspect the CSV schema and row count.", inspect_csv),
         "clean_orders": Step("Validate, deduplicate and clean order amounts.", clean_orders),
@@ -203,3 +176,21 @@ def task_for(name: str, use_mcp=False, *, english_details=False) -> Task:
                            lambda src, prev: draw_chart(src, prev, use_mcp), "mcp" if use_mcp else "local"),
     }, (("inspect_csv", "clean_orders", "sales_summary", "draw_chart"),
         ("inspect_csv", "clean_orders", "quality_check")), sales.format_report)
+
+
+# Adding a domain requires a trusted builder, example and prompt, never a user module path.
+REGISTRY = {
+    "sales": Registration("sales.csv", "按地区汇总销售额并报告总额。", sales_task, chart=True),
+    "audit": Registration("sales.csv", "按地区汇总销售额，需要图表，附上异常明细。", audit_task, chart=True),
+    "logs": Registration("service.txt", "按消息分组统计 ERROR 错误。", log_task),
+    "ci": ci_analysis.REGISTRATION,
+}
+
+
+def task_for(name: str, use_mcp=False, *, english_details=False) -> Task:
+    if name not in REGISTRY:
+        raise ValueError("任务类型无效。")
+    definition = REGISTRY[name]
+    if use_mcp and not definition.chart:
+        raise ValueError("此任务不支持 MCP 绘图。")
+    return definition.build(use_mcp, english_details)

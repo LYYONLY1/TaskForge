@@ -5,7 +5,7 @@ import re
 import sqlite3
 from contextlib import contextmanager
 
-from . import experience, recipes
+from . import experience, memory_search, recipes
 from .paths import check_database, check_folder
 
 
@@ -148,6 +148,50 @@ def reflect(root, result, *, use_model=False, model=None):
         details = dict(selector=selector, signals=list(found), changes=changes, skill=mining)
         db.execute("UPDATE reflections SET details=? WHERE run_id=?", (json.dumps(details), run_id))
         return details
+
+
+def search(root, task, question, *, threshold=False, method="hybrid"):
+    """Read one consistent snapshot, then release SQLite before running the encoder."""
+    if not question.strip():
+        raise ValueError("检索问题不能为空。")
+    candidates = {}
+    with library(root) as db:
+        db.execute("BEGIN")
+        notes = db.execute("""
+            SELECT name,value,version,keyword,name IN (SELECT name FROM core_notes) AS core
+            FROM notes WHERE active=1 AND task IN ('all',?)
+            ORDER BY (task=?) DESC,core DESC,length(keyword) DESC,updated DESC,name
+        """, (task, task))
+        core = []
+        for row in notes:
+            name, value, version, keyword, pinned = row
+            entry = dict(name=name, version=version, value=value, layer="core" if pinned else "preference")
+            if pinned:
+                core.append(entry)
+                continue
+            if keyword:
+                entry["keyword"] = keyword
+            candidates["p:" + name] = dict(entry=entry, matched=bool(keyword and keyword in question),
+                                           text=keyword + "。" + value if keyword else "")
+        lessons = db.execute("""
+            SELECT name,summary,version,topic,parameter,source,evidence FROM lessons
+            WHERE status='active' AND task=? ORDER BY hits DESC,seen DESC,name
+        """, (task,))
+        for row in lessons:
+            topic = row["topic"]
+            candidates["e:" + row["name"]] = dict(
+                entry=dict(row, layer="experience"), topic=topic, text=row["summary"],
+                matched=bool(re.search(experience.TOPICS[topic][0], question, re.I)))
+    selected, info = memory_search.choose(question, candidates, threshold=threshold, method=method)
+    return dict(memory=core + selected, memory_search=info)
+
+
+def for_inference(root, task, question, *, threshold=False):
+    result = search(root, task, question, threshold=threshold)
+    original = result["memory"]
+    result["memory"] = [item for item in original if memory_search.eligible(item)]
+    result["memory_search"]["withheld"] = len(original) - len(result["memory"])
+    return result
 
 
 def recall(root, task, question, *, threshold=False):

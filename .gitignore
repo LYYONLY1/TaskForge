@@ -9,6 +9,8 @@ __pycache__/
 var/
 *.log
 .uv-cache/
+.model-cache/
+*.onnx
 .bench.lock
 *.sqlite
 *.sqlite-*

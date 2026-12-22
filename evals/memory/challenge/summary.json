@@ -1,0 +1,83 @@
+{
+  "ranking_queries": 20,
+  "plan_queries": 12,
+  "retrieval": {
+    "keyword": {
+      "relevant": 12,
+      "found": 2,
+      "retrieved": 2,
+      "exact": 10,
+      "negatives": 8,
+      "false_positive": 0,
+      "positives": 12,
+      "top1": 2,
+      "recall_at_3": 0.1667,
+      "precision": 1.0
+    },
+    "bm25": {
+      "relevant": 12,
+      "found": 12,
+      "retrieved": 24,
+      "exact": 11,
+      "negatives": 8,
+      "false_positive": 2,
+      "positives": 12,
+      "top1": 11,
+      "recall_at_3": 1.0,
+      "precision": 0.5
+    },
+    "vector": {
+      "relevant": 12,
+      "found": 12,
+      "retrieved": 15,
+      "exact": 17,
+      "negatives": 8,
+      "false_positive": 1,
+      "positives": 12,
+      "top1": 12,
+      "recall_at_3": 1.0,
+      "precision": 0.8
+    },
+    "hybrid": {
+      "relevant": 12,
+      "found": 12,
+      "retrieved": 15,
+      "exact": 17,
+      "negatives": 8,
+      "false_positive": 1,
+      "positives": 12,
+      "top1": 12,
+      "recall_at_3": 1.0,
+      "precision": 0.8
+    },
+    "eligible": {
+      "relevant": 12,
+      "found": 12,
+      "retrieved": 14,
+      "exact": 18,
+      "negatives": 8,
+      "false_positive": 0,
+      "positives": 12,
+      "top1": 12,
+      "recall_at_3": 1.0,
+      "precision": 0.8571
+    }
+  },
+  "preview": {
+    "off": {
+      "passed": 6,
+      "calls": 19,
+      "input_tokens": 2316
+    },
+    "keyword": {
+      "passed": 6,
+      "calls": 19,
+      "input_tokens": 2316
+    },
+    "hybrid": {
+      "passed": 11,
+      "calls": 19,
+      "input_tokens": 2856
+    }
+  }
+}

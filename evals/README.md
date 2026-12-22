@@ -1,5 +1,7 @@
 # TaskForge 本机评测记录
 
+[当前 v4 评测](harness/v4/report.md) · [记忆检索及下游效果](memory/README.md) · [软件测试场景](ci/summary.json)
+
 ## 统一评测
 
 本地 Qwen3-0.6B-Q8_0，六组共 68 个场景，每个独立执行三次。首次 201/204，错误集中在没有 ERROR 记录时的分组请求。修订工具选择后同题回归 204/204。追加日志测试 8 题共 24 次，独立统计。详见 [判分实现](../taskforge/bench_trial.py)、[首次报告](harness/v1/report.md)、[最终报告](harness/v2/report.md)、[配对差异](harness/v2/comparison.json) 和 [追加测试](harness/logs-extra/report.md)。
