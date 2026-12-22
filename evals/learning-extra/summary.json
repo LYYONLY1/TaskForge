@@ -1,0 +1,21 @@
+{
+  "model": "Qwen3-0.6B-Q8_0",
+  "pairs": 24,
+  "questions": 8,
+  "reviewed_by_model": 3,
+  "sources": 3,
+  "replays": 3,
+  "replay_passed": 3,
+  "off": {
+    "matches": 21,
+    "stable": 7,
+    "input_tokens": 4776
+  },
+  "on": {
+    "matches": 24,
+    "stable": 8,
+    "input_tokens": 5898
+  },
+  "improved": 3,
+  "regressed": 0
+}

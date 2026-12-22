@@ -1,0 +1,16 @@
+{
+  "model": "Qwen3-0.6B-Q8_0",
+  "repeats": 3,
+  "trials": 24,
+  "cases": 8,
+  "stable": 7,
+  "raw_match": 15,
+  "match": 21,
+  "continued": 24,
+  "verified": 21,
+  "write_stop": 21,
+  "recovered": 21,
+  "premature": 0,
+  "rewritten": 0,
+  "passed": 21
+}

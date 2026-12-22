@@ -1,0 +1,2461 @@
+{
+  "suite": "audit",
+  "model": "Qwen3-0.6B-Q8_0",
+  "temperature": 0,
+  "repeats": 3,
+  "preferred_tokens": 300,
+  "fixtures": [
+    {
+      "name": "plot-details",
+      "task": "audit",
+      "sha256": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+      "question": "按地区汇总销售额，需要图表，附上异常明细。",
+      "expected_tool": "append_issues",
+      "expected": {
+        "rows": 7,
+        "orders": 5,
+        "duplicate": 1,
+        "invalid": 1,
+        "total_cents": 102900,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "chart": true,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "table-brief",
+      "task": "audit",
+      "sha256": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+      "question": "按地区汇总销售额，仅表格，生成简报。",
+      "expected_tool": "finish_brief",
+      "expected": {
+        "rows": 7,
+        "orders": 5,
+        "duplicate": 1,
+        "invalid": 1,
+        "total_cents": 102900,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "chart": false
+      }
+    },
+    {
+      "name": "plot-brief",
+      "task": "audit",
+      "sha256": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+      "question": "按地区汇总销售额，需要图表，生成简报。",
+      "expected_tool": "finish_brief",
+      "expected": {
+        "rows": 7,
+        "orders": 5,
+        "duplicate": 1,
+        "invalid": 1,
+        "total_cents": 102900,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "chart": true
+      }
+    },
+    {
+      "name": "table-details",
+      "task": "audit",
+      "sha256": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+      "question": "按地区汇总销售额，仅表格，附上异常明细。",
+      "expected_tool": "append_issues",
+      "expected": {
+        "rows": 7,
+        "orders": 5,
+        "duplicate": 1,
+        "invalid": 1,
+        "total_cents": 102900,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reword-table",
+      "task": "audit",
+      "sha256": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+      "question": "这份给财务，别画图。请把剔除订单的位置和原因逐项写出来。",
+      "expected_tool": "append_issues",
+      "expected": {
+        "rows": 7,
+        "orders": 5,
+        "duplicate": 1,
+        "invalid": 1,
+        "total_cents": 102900,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "reword-plot",
+      "task": "audit",
+      "sha256": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+      "question": "做一份带柱状图的销售概览，不用逐笔说明。",
+      "expected_tool": "finish_brief",
+      "expected": {
+        "rows": 7,
+        "orders": 5,
+        "duplicate": 1,
+        "invalid": 1,
+        "total_cents": 102900,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "chart": true
+      }
+    }
+  ],
+  "summary": {
+    "full": {
+      "format_corrections": 6,
+      "passed": 18,
+      "trials": 18,
+      "stable": 6,
+      "cases": 6,
+      "preserved_first_step": 18,
+      "export_interruptions": 18,
+      "recovered": 18,
+      "premature_writes": 0,
+      "rewritten_files": 0
+    },
+    "compact": {
+      "format_corrections": 6,
+      "passed": 18,
+      "trials": 18,
+      "stable": 6,
+      "cases": 6,
+      "preserved_first_step": 18,
+      "export_interruptions": 18,
+      "recovered": 18,
+      "premature_writes": 0,
+      "rewritten_files": 0
+    },
+    "paired_input": {
+      "pairs": 18,
+      "full": 13005,
+      "compact": 12483,
+      "reduction_pct": 4.01
+    }
+  },
+  "samples": [
+    {
+      "case": "plot-details",
+      "repeat": 1,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 1,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 720,
+        "output_tokens": 33,
+        "total_tokens": 753
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 290,
+          "after_estimate": 290,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 422,
+          "after_estimate": 422,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "plot-details",
+      "repeat": 1,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 1,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 691,
+        "output_tokens": 33,
+        "total_tokens": 724
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 290,
+          "after_estimate": 290,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 422,
+          "after_estimate": 386,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "table-brief",
+      "repeat": 1,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 717,
+        "output_tokens": 38,
+        "total_tokens": 755
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 288,
+          "after_estimate": 288,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 421,
+          "after_estimate": 421,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "table-brief",
+      "repeat": 1,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 688,
+        "output_tokens": 38,
+        "total_tokens": 726
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 288,
+          "after_estimate": 288,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 421,
+          "after_estimate": 385,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "plot-brief",
+      "repeat": 1,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 718,
+        "output_tokens": 33,
+        "total_tokens": 751
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 421,
+          "after_estimate": 421,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "plot-brief",
+      "repeat": 1,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 689,
+        "output_tokens": 33,
+        "total_tokens": 722
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 421,
+          "after_estimate": 385,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "table-details",
+      "repeat": 1,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "finish_brief"
+      ],
+      "corrections": 1,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 719,
+        "output_tokens": 38,
+        "total_tokens": 757
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 422,
+          "after_estimate": 422,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "table-details",
+      "repeat": 1,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "finish_brief"
+      ],
+      "corrections": 1,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 690,
+        "output_tokens": 38,
+        "total_tokens": 728
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 422,
+          "after_estimate": 386,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "reword-table",
+      "repeat": 1,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "append_issues"
+      ],
+      "corrections": 0,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 735,
+        "output_tokens": 96,
+        "total_tokens": 831
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 292,
+          "after_estimate": 292,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 425,
+          "after_estimate": 425,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "reword-table",
+      "repeat": 1,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "append_issues"
+      ],
+      "corrections": 0,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 706,
+        "output_tokens": 92,
+        "total_tokens": 798
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 292,
+          "after_estimate": 292,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 425,
+          "after_estimate": 389,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "reword-plot",
+      "repeat": 1,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 726,
+        "output_tokens": 33,
+        "total_tokens": 759
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 422,
+          "after_estimate": 422,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "reword-plot",
+      "repeat": 1,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 697,
+        "output_tokens": 33,
+        "total_tokens": 730
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 422,
+          "after_estimate": 386,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "plot-details",
+      "repeat": 2,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 1,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 691,
+        "output_tokens": 33,
+        "total_tokens": 724
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 290,
+          "after_estimate": 290,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 422,
+          "after_estimate": 386,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "plot-details",
+      "repeat": 2,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 1,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 720,
+        "output_tokens": 33,
+        "total_tokens": 753
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 290,
+          "after_estimate": 290,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 422,
+          "after_estimate": 422,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "table-brief",
+      "repeat": 2,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 688,
+        "output_tokens": 38,
+        "total_tokens": 726
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 288,
+          "after_estimate": 288,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 421,
+          "after_estimate": 385,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "table-brief",
+      "repeat": 2,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 717,
+        "output_tokens": 38,
+        "total_tokens": 755
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 288,
+          "after_estimate": 288,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 421,
+          "after_estimate": 421,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "plot-brief",
+      "repeat": 2,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 689,
+        "output_tokens": 33,
+        "total_tokens": 722
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 421,
+          "after_estimate": 385,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "plot-brief",
+      "repeat": 2,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 718,
+        "output_tokens": 33,
+        "total_tokens": 751
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 421,
+          "after_estimate": 421,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "table-details",
+      "repeat": 2,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "finish_brief"
+      ],
+      "corrections": 1,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 690,
+        "output_tokens": 38,
+        "total_tokens": 728
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 422,
+          "after_estimate": 386,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "table-details",
+      "repeat": 2,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "finish_brief"
+      ],
+      "corrections": 1,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 719,
+        "output_tokens": 38,
+        "total_tokens": 757
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 422,
+          "after_estimate": 422,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "reword-table",
+      "repeat": 2,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "append_issues"
+      ],
+      "corrections": 0,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 706,
+        "output_tokens": 96,
+        "total_tokens": 802
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 292,
+          "after_estimate": 292,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 425,
+          "after_estimate": 389,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "reword-table",
+      "repeat": 2,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "append_issues"
+      ],
+      "corrections": 0,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 735,
+        "output_tokens": 92,
+        "total_tokens": 827
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 292,
+          "after_estimate": 292,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 425,
+          "after_estimate": 425,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "reword-plot",
+      "repeat": 2,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 697,
+        "output_tokens": 33,
+        "total_tokens": 730
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 422,
+          "after_estimate": 386,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "reword-plot",
+      "repeat": 2,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 726,
+        "output_tokens": 33,
+        "total_tokens": 759
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 422,
+          "after_estimate": 422,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "plot-details",
+      "repeat": 3,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 1,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 720,
+        "output_tokens": 33,
+        "total_tokens": 753
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 290,
+          "after_estimate": 290,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 422,
+          "after_estimate": 422,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "plot-details",
+      "repeat": 3,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 1,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 691,
+        "output_tokens": 33,
+        "total_tokens": 724
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 290,
+          "after_estimate": 290,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 422,
+          "after_estimate": 386,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "table-brief",
+      "repeat": 3,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 717,
+        "output_tokens": 38,
+        "total_tokens": 755
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 288,
+          "after_estimate": 288,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 421,
+          "after_estimate": 421,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "table-brief",
+      "repeat": 3,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 688,
+        "output_tokens": 38,
+        "total_tokens": 726
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 288,
+          "after_estimate": 288,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 421,
+          "after_estimate": 385,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "plot-brief",
+      "repeat": 3,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 718,
+        "output_tokens": 33,
+        "total_tokens": 751
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 421,
+          "after_estimate": 421,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "plot-brief",
+      "repeat": 3,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 689,
+        "output_tokens": 33,
+        "total_tokens": 722
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 421,
+          "after_estimate": 385,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "table-details",
+      "repeat": 3,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "finish_brief"
+      ],
+      "corrections": 1,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 719,
+        "output_tokens": 38,
+        "total_tokens": 757
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 422,
+          "after_estimate": 422,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "table-details",
+      "repeat": 3,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "finish_brief"
+      ],
+      "corrections": 1,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 690,
+        "output_tokens": 38,
+        "total_tokens": 728
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 422,
+          "after_estimate": 386,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "reword-table",
+      "repeat": 3,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "append_issues"
+      ],
+      "corrections": 0,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 735,
+        "output_tokens": 96,
+        "total_tokens": 831
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 292,
+          "after_estimate": 292,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 425,
+          "after_estimate": 425,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "reword-table",
+      "repeat": 3,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "table_only",
+        "append_issues"
+      ],
+      "corrections": 0,
+      "chosen": "append_issues",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "table_only",
+        "append_issues"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": false,
+        "issues": [
+          {
+            "line": 5,
+            "reason": "duplicate"
+          },
+          {
+            "line": 7,
+            "reason": "invalid"
+          }
+        ]
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 706,
+        "output_tokens": 92,
+        "total_tokens": 798
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 292,
+          "after_estimate": 292,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 425,
+          "after_estimate": 389,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "reword-plot",
+      "repeat": 3,
+      "arm": "full",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 726,
+        "output_tokens": 33,
+        "total_tokens": 759
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "full",
+          "before_estimate": 422,
+          "after_estimate": 422,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "reword-plot",
+      "repeat": 3,
+      "arm": "compact",
+      "passed": true,
+      "proposals": [
+        "draw_chart",
+        "finish_brief"
+      ],
+      "corrections": 0,
+      "chosen": "finish_brief",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart",
+        "finish_brief"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900,
+        "chart": true
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 697,
+        "output_tokens": 33,
+        "total_tokens": 730
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 289,
+          "after_estimate": 289,
+          "target": 300,
+          "input_limit": 3520
+        },
+        {
+          "stage": "summary",
+          "before_estimate": 422,
+          "after_estimate": 386,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    }
+  ]
+}

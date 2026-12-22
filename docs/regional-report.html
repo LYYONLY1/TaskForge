@@ -1,0 +1,253 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+    <title>执行回放 · regional-report</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f1;color:#193630;font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1020px;padding:30px 24px 64px;margin:auto}header,summary,.flex{display:flex;align-items:center;gap:16px}
+header{justify-content:space-between;padding-bottom:23px}b{font-weight:650}.mark{display:inline-grid;place-items:center;background:#135b4d;color:white;border-radius:8px;width:36px;height:36px;margin-right:10px}
+.hero{background:#123b34;color:#ecfff5;padding:26px 32px;border-radius:19px}.hero small{color:#9bd4c3;letter-spacing:2px}
+h1{font-size:29px;line-height:1.3;margin:12px 0 22px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;border-top:1px solid #ffffff35;padding-top:17px}
+.metrics span{display:block;color:#b5d9cd;font-size:13px}.metrics b{font:600 23px/1.6 Consolas,monospace}
+.grid{display:grid;grid-template-columns:2.05fr 1fr;gap:24px}h2{font-size:18px;margin:25px 0 13px}
+aside>section,details{background:white;border:1px solid #dae3dd;border-radius:13px;margin-bottom:10px}
+details[open]{border:1px solid #77ad98}summary{cursor:pointer;padding:16px;list-style:none}summary::-webkit-details-marker{display:none}
+summary:hover{background:#f8fcfa;border-radius:13px}summary span:first-child{font:600 14px Consolas;color:#24755e}
+summary small{margin-left:auto;color:#437469}summary:after{content:"＋"}details[open] summary:after{content:"−"}
+.inside{padding:0 20px 20px}p{margin:8px 0 14px}code,pre{font:13px/1.65 Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+pre{padding:14px;background:#f2f6f3;border-radius:8px;margin-bottom:8px}small,footer{color:#59736a}
+aside>section{padding:19px 20px}.event{padding:0 0 18px 15px;border-left:2px solid #dbeae4;position:relative}.event:before{position:absolute;content:"";left:-5px;top:8px;border-radius:5px;background:#24795f;width:8px;height:8px}
+.event:last-child{padding-bottom:0}.event small{display:block}.badge{background:#dcf1e7;padding:3px 9px;border-radius:7px;color:#145748}
+footer{font-size:13px;margin-top:25px}.wide{overflow-wrap:anywhere}.note{padding:15px;background:#faf3dc;border-radius:10px}
+@media(max-width:700px){main{padding:18px 12px}.grid{grid-template-columns:1fr;gap:0}.hero{padding:22px 17px}h1{font-size:23px}.metrics b{font-size:18px}summary{gap:8px}header{flex-wrap:wrap}}
+</style>
+    <main><header><b><span class="mark">TF</span>TaskForge　/　执行回放</b><span class="badge">完成</span></header>
+    <section class="hero"><small>RUN　/　PLAN</small><h1 class="wide">regional-report</h1>
+    <div class="metrics"><div><span>完成步骤</span><b>23</b></div>
+    <div><span>模型规划分句</span><b>5</b></div>
+    <div><span>输入 Token</span><b>606</b></div></div></section>
+    <div class="grid"><article><h2>任务计划 · 2 轮 · 9 批</h2><aside><section><p><b>销售汇总、分区复核、销售图表、日志级别、错误分组、质量统计、异常明细</b></p><div class="event"><b>v1</b>　根据模型建议生成待确认计划<small>新增 10 · 失效 0 · 沿用 0 个完成结果</small></div><div class="event"><b>v2</b>　按当前输入展开 12 个地区复核，排除记录达到 3 条，追加异常明细<small>新增 13 · 失效 2 · 沿用 7 个完成结果</small></div></section></aside><details><summary>规划依据与当前依赖<small>23 个节点</small></summary><div class="inside"><b>Qwen3-0.6B-Q8_0</b><p>分句 1　请求 · 建议 sales · 显式约束 无</p><p>分句 2　请求 · 建议 regions · 显式约束 无</p><p>分句 3　请求 · 建议 chart · 显式约束 chart</p><p>分句 4　请求 · 建议 levels · 显式约束 无</p><p>分句 5　请求 · 建议 errors · 显式约束 无</p><p><code>inspect_csv</code>　已完成<br><small>依赖　输入快照</small></p><p><code>inspect_log</code>　已完成<br><small>依赖　输入快照</small></p><p><code>clean_orders</code>　已完成<br><small>依赖　inspect_csv</small></p><p><code>levels</code>　已完成<br><small>依赖　inspect_log</small></p><p><code>errors</code>　已完成<br><small>依赖　inspect_log</small></p><p><code>sales</code>　已完成<br><small>依赖　clean_orders</small></p><p><code>quality</code>　已完成<br><small>依赖　clean_orders</small></p><p><code>issues</code>　已完成<br><small>依赖　clean_orders</small></p><p><code>region-1</code>　已完成<br><small>依赖　clean_orders、sales</small></p><p><code>region-2</code>　已完成<br><small>依赖　clean_orders、sales</small></p><p><code>region-3</code>　已完成<br><small>依赖　clean_orders、sales</small></p><p><code>region-4</code>　已完成<br><small>依赖　clean_orders、sales</small></p><p><code>region-5</code>　已完成<br><small>依赖　clean_orders、sales</small></p><p><code>region-6</code>　已完成<br><small>依赖　clean_orders、sales</small></p><p><code>region-7</code>　已完成<br><small>依赖　clean_orders、sales</small></p><p><code>region-8</code>　已完成<br><small>依赖　clean_orders、sales</small></p><p><code>region-9</code>　已完成<br><small>依赖　clean_orders、sales</small></p><p><code>region-10</code>　已完成<br><small>依赖　clean_orders、sales</small></p><p><code>region-11</code>　已完成<br><small>依赖　clean_orders、sales</small></p><p><code>region-12</code>　已完成<br><small>依赖　clean_orders、sales</small></p><p><code>chart</code>　已完成<br><small>依赖　sales</small></p><p><code>regions</code>　已完成<br><small>依赖　sales、region-1、region-2、region-3、region-4、region-5、region-6、region-7、region-8、region-9、region-10、region-11、region-12</small></p><p><code>report</code>　已完成<br><small>依赖　sales、regions、chart、levels、errors、quality、issues</small></p></div></details><h2>工具执行记录</h2><details open><summary><span>01</span>
+    <b>读取订单</b><small>批次 1 · inspect_csv</small></summary>
+    <div class="inside"><code>inspect_csv</code><p>检查列名和数据行数。后续步骤读取同一份输入快照。</p>
+    <small>可用工具　inspect_csv</small><br>
+    <small>决策 0 ms　·　工具 0.07 ms　·　local</small>
+    <p>第 1 轮 · 批次 1 · 计划 v1  <code>inspect_csv</code>　已完成</p><pre>{
+  &quot;columns&quot;: [
+    &quot;order_id&quot;,
+    &quot;region&quot;,
+    &quot;amount&quot;
+  ],
+  &quot;rows&quot;: 18,
+  &quot;bytes&quot;: 357
+}</pre><small class="wide">调用 ID　136abda6c73042deb7dbfe26e34b0bcd</small>
+    </div></details><details ><summary><span>02</span>
+    <b>读取日志</b><small>批次 1 · inspect_log</small></summary>
+    <div class="inside"><code>inspect_log</code><p>检查每一行的时间、级别和消息字段。</p>
+    <small>可用工具　inspect_log</small><br>
+    <small>决策 0 ms　·　工具 0.03 ms　·　local</small>
+    <p>第 1 轮 · 批次 1 · 计划 v1  <code>inspect_log</code>　已完成</p><pre>{
+  &quot;lines&quot;: 6
+}</pre><small class="wide">调用 ID　d858d0cbaba343d38a577d5e1729d726</small>
+    </div></details><details ><summary><span>03</span>
+    <b>清洗与去重</b><small>批次 2 · clean_orders</small></summary>
+    <div class="inside"><code>clean_orders</code><p>以订单号去重，金额统一成整数分。同一订单出现不同金额时会停止。</p>
+    <small>可用工具　clean_orders</small><br>
+    <small>决策 0 ms　·　工具 0.22 ms　·　local</small>
+    <p>第 1 轮 · 批次 2 · 计划 v1  <code>clean_orders</code>　已完成</p><pre>{
+  &quot;rows&quot;: 18,
+  &quot;orders&quot;: 15,
+  &quot;invalid&quot;: 2,
+  &quot;duplicate&quot;: 1
+}</pre><small class="wide">调用 ID　cf88ce1a6a0b46eca0b76da3f3b35682</small>
+    </div></details><details ><summary><span>04</span>
+    <b>统计等级</b><small>批次 2 · levels</small></summary>
+    <div class="inside"><code>count_levels</code><p>对所有级别计数，保留 INFO、WARN 和 ERROR。</p>
+    <small>可用工具　count_levels</small><br>
+    <small>决策 0 ms　·　工具 0.0 ms　·　local</small>
+    <p>第 1 轮 · 批次 2 · 计划 v1  <code>levels</code>　已完成</p><pre>{
+  &quot;INFO&quot;: 2,
+  &quot;WARN&quot;: 1,
+  &quot;ERROR&quot;: 3
+}</pre><small class="wide">调用 ID　e65f847278e940af9b8be15083ed39a1</small>
+    </div></details><details ><summary><span>05</span>
+    <b>合并同类错误</b><small>批次 2 · errors</small></summary>
+    <div class="inside"><code>group_errors</code><p>仅统计 ERROR，按相同消息分组。</p>
+    <small>可用工具　group_errors</small><br>
+    <small>决策 0 ms　·　工具 0.0 ms　·　local</small>
+    <p>第 1 轮 · 批次 2 · 计划 v1  <code>errors</code>　已完成</p><pre>{
+  &quot;distinct_errors&quot;: 2
+}</pre><small class="wide">调用 ID　59f6082077f24ce78e330c9dac6ffbd5</small>
+    </div></details><details ><summary><span>06</span>
+    <b>统计销售额</b><small>批次 3 · sales</small></summary>
+    <div class="inside"><code>sales_summary</code><p>用清洗结果按地区累加。金额由 Python 计算。</p>
+    <small>可用工具　sales_summary</small><br>
+    <small>决策 0 ms　·　工具 0.02 ms　·　local</small>
+    <p>第 1 轮 · 批次 3 · 计划 v1  <code>sales</code>　已完成</p><pre>{
+  &quot;total_cents&quot;: 784600,
+  &quot;region_count&quot;: 12
+}</pre><small class="wide">调用 ID　7a3e4d3fa7ee4aaaa69cb92838114757</small>
+    </div></details><details ><summary><span>07</span>
+    <b>检查质量</b><small>批次 3 · quality</small></summary>
+    <div class="inside"><code>quality_check</code><p>统计剔除原因。本路径无需计算地区销售额。</p>
+    <small>可用工具　quality_check</small><br>
+    <small>决策 0 ms　·　工具 0.0 ms　·　local</small>
+    <p>第 1 轮 · 批次 3 · 计划 v1  <code>quality</code>　已完成</p><pre>{
+  &quot;rows&quot;: 18,
+  &quot;orders&quot;: 15,
+  &quot;invalid&quot;: 2,
+  &quot;duplicate&quot;: 1
+}</pre><small class="wide">调用 ID　55c0fad4ae8247c791263e8b386cb2a1</small>
+    </div></details><details ><summary><span>08</span>
+    <b>提取异常明细</b><small>批次 4 · issues</small></summary>
+    <div class="inside"><code>excluded_rows</code><p>取回剔除记录，最多列出前 48 条。</p>
+    <small>可用工具　excluded_rows</small><br>
+    <small>决策 0 ms　·　工具 0.01 ms　·　local</small>
+    <p>第 1 轮 · 批次 4 · 计划 v2  <code>issues</code>　已完成</p><pre>{
+  &quot;listed&quot;: 3
+}</pre><small class="wide">调用 ID　a5fcc934303b414a8a118843228c1237</small>
+    </div></details><details ><summary><span>09</span>
+    <b>复核单个地区</b><small>批次 4 · region-1</small></summary>
+    <div class="inside"><code>check_region</code><p>根据有效订单重新计算该地区金额，与汇总交叉核对。</p>
+    <small>可用工具　check_region</small><br>
+    <small>决策 0 ms　·　工具 0.01 ms　·　local</small>
+    <p>第 1 轮 · 批次 4 · 计划 v2  <code>region-1</code>　已完成</p><pre>{
+  &quot;orders&quot;: 1,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　001639b0ad1644f2844a25b8d87f3a2f</small>
+    </div></details><details ><summary><span>10</span>
+    <b>复核单个地区</b><small>批次 4 · region-2</small></summary>
+    <div class="inside"><code>check_region</code><p>根据有效订单重新计算该地区金额，与汇总交叉核对。</p>
+    <small>可用工具　check_region</small><br>
+    <small>决策 0 ms　·　工具 0.01 ms　·　local</small>
+    <p>第 1 轮 · 批次 4 · 计划 v2  <code>region-2</code>　已完成</p><pre>{
+  &quot;orders&quot;: 2,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　132fe0c90f424c69959045f529dea803</small>
+    </div></details><details ><summary><span>11</span>
+    <b>复核单个地区</b><small>批次 5 · region-3</small></summary>
+    <div class="inside"><code>check_region</code><p>根据有效订单重新计算该地区金额，与汇总交叉核对。</p>
+    <small>可用工具　check_region</small><br>
+    <small>决策 0 ms　·　工具 0.01 ms　·　local</small>
+    <p>第 2 轮 · 批次 5 · 计划 v2  <code>region-3</code>　已完成</p><pre>{
+  &quot;orders&quot;: 1,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　06328ed317114e058ef9e2707d4badc2</small>
+    </div></details><details ><summary><span>12</span>
+    <b>复核单个地区</b><small>批次 5 · region-4</small></summary>
+    <div class="inside"><code>check_region</code><p>根据有效订单重新计算该地区金额，与汇总交叉核对。</p>
+    <small>可用工具　check_region</small><br>
+    <small>决策 0 ms　·　工具 0.01 ms　·　local</small>
+    <p>第 2 轮 · 批次 5 · 计划 v2  <code>region-4</code>　已完成</p><pre>{
+  &quot;orders&quot;: 2,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　7c23b8c5d08a4fa58e0e277b9ed23f03</small>
+    </div></details><details ><summary><span>13</span>
+    <b>复核单个地区</b><small>批次 5 · region-5</small></summary>
+    <div class="inside"><code>check_region</code><p>根据有效订单重新计算该地区金额，与汇总交叉核对。</p>
+    <small>可用工具　check_region</small><br>
+    <small>决策 0 ms　·　工具 0.0 ms　·　local</small>
+    <p>第 2 轮 · 批次 5 · 计划 v2  <code>region-5</code>　已完成</p><pre>{
+  &quot;orders&quot;: 1,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　9737d3693c24484bb7cbd2ee291d8b8c</small>
+    </div></details><details ><summary><span>14</span>
+    <b>复核单个地区</b><small>批次 5 · region-6</small></summary>
+    <div class="inside"><code>check_region</code><p>根据有效订单重新计算该地区金额，与汇总交叉核对。</p>
+    <small>可用工具　check_region</small><br>
+    <small>决策 0 ms　·　工具 0.01 ms　·　local</small>
+    <p>第 2 轮 · 批次 5 · 计划 v2  <code>region-6</code>　已完成</p><pre>{
+  &quot;orders&quot;: 1,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　ba9e0b2d3e2b4fedb7ab1ec94f5c30d9</small>
+    </div></details><details ><summary><span>15</span>
+    <b>复核单个地区</b><small>批次 6 · region-7</small></summary>
+    <div class="inside"><code>check_region</code><p>根据有效订单重新计算该地区金额，与汇总交叉核对。</p>
+    <small>可用工具　check_region</small><br>
+    <small>决策 0 ms　·　工具 0.01 ms　·　local</small>
+    <p>第 2 轮 · 批次 6 · 计划 v2  <code>region-7</code>　已完成</p><pre>{
+  &quot;orders&quot;: 1,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　e1d1133c281a4a16b1b7ac4ffaa6f244</small>
+    </div></details><details ><summary><span>16</span>
+    <b>复核单个地区</b><small>批次 6 · region-8</small></summary>
+    <div class="inside"><code>check_region</code><p>根据有效订单重新计算该地区金额，与汇总交叉核对。</p>
+    <small>可用工具　check_region</small><br>
+    <small>决策 0 ms　·　工具 0.0 ms　·　local</small>
+    <p>第 2 轮 · 批次 6 · 计划 v2  <code>region-8</code>　已完成</p><pre>{
+  &quot;orders&quot;: 1,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　720310caeb5d45568e14ed7aac1b111f</small>
+    </div></details><details ><summary><span>17</span>
+    <b>复核单个地区</b><small>批次 6 · region-9</small></summary>
+    <div class="inside"><code>check_region</code><p>根据有效订单重新计算该地区金额，与汇总交叉核对。</p>
+    <small>可用工具　check_region</small><br>
+    <small>决策 0 ms　·　工具 0.0 ms　·　local</small>
+    <p>第 2 轮 · 批次 6 · 计划 v2  <code>region-9</code>　已完成</p><pre>{
+  &quot;orders&quot;: 1,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　1cc19df0d1314369923ad9c1233106b6</small>
+    </div></details><details ><summary><span>18</span>
+    <b>复核单个地区</b><small>批次 6 · region-10</small></summary>
+    <div class="inside"><code>check_region</code><p>根据有效订单重新计算该地区金额，与汇总交叉核对。</p>
+    <small>可用工具　check_region</small><br>
+    <small>决策 0 ms　·　工具 0.01 ms　·　local</small>
+    <p>第 2 轮 · 批次 6 · 计划 v2  <code>region-10</code>　已完成</p><pre>{
+  &quot;orders&quot;: 1,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　91fa280a1cdd43dcbf83dd9b5e5d98a3</small>
+    </div></details><details ><summary><span>19</span>
+    <b>复核单个地区</b><small>批次 7 · region-11</small></summary>
+    <div class="inside"><code>check_region</code><p>根据有效订单重新计算该地区金额，与汇总交叉核对。</p>
+    <small>可用工具　check_region</small><br>
+    <small>决策 0 ms　·　工具 0.01 ms　·　local</small>
+    <p>第 2 轮 · 批次 7 · 计划 v2  <code>region-11</code>　已完成</p><pre>{
+  &quot;orders&quot;: 1,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　3ee02e9416e6447587492693a550d8f2</small>
+    </div></details><details ><summary><span>20</span>
+    <b>复核单个地区</b><small>批次 7 · region-12</small></summary>
+    <div class="inside"><code>check_region</code><p>根据有效订单重新计算该地区金额，与汇总交叉核对。</p>
+    <small>可用工具　check_region</small><br>
+    <small>决策 0 ms　·　工具 0.01 ms　·　local</small>
+    <p>第 2 轮 · 批次 7 · 计划 v2  <code>region-12</code>　已完成</p><pre>{
+  &quot;orders&quot;: 2,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　772e84d376224aeb8a1335a60861de45</small>
+    </div></details><details ><summary><span>21</span>
+    <b>绘制地区图表</b><small>批次 7 · chart</small></summary>
+    <div class="inside"><code>draw_chart</code><p>只传递地区汇总值。图表暂存在检查点，审批后才导出。</p>
+    <small>可用工具　draw_chart</small><br>
+    <small>决策 0 ms　·　工具 719.56 ms　·　mcp</small>
+    <p>第 2 轮 · 批次 7 · 计划 v2  <code>chart</code>　已完成</p><pre>{
+  &quot;regions_drawn&quot;: 12
+}</pre><small class="wide">调用 ID　f531daab963c4436add6a958bd4e2985</small>
+    </div></details><details ><summary><span>22</span>
+    <b>核对分区结果</b><small>批次 8 · regions</small></summary>
+    <div class="inside"><code>reconcile</code><p>核对所有地区订单数与总额。</p>
+    <small>可用工具　reconcile</small><br>
+    <small>决策 0 ms　·　工具 0.01 ms　·　local</small>
+    <p>第 2 轮 · 批次 8 · 计划 v2  <code>regions</code>　已完成</p><pre>{
+  &quot;regions&quot;: 12,
+  &quot;matched&quot;: true
+}</pre><small class="wide">调用 ID　ece88923d16a4d11b1d766e0b8e92e35</small>
+    </div></details><details ><summary><span>23</span>
+    <b>合并报告</b><small>批次 9 · report</small></summary>
+    <div class="inside"><code>compose_report</code><p>只合并当前计划所需的输出，等待审批。</p>
+    <small>可用工具　compose_report</small><br>
+    <small>决策 0 ms　·　工具 0.21 ms　·　local</small>
+    <p>第 2 轮 · 批次 9 · 计划 v2  <code>report</code>　已完成</p><pre>{
+  &quot;sections&quot;: [
+    &quot;sales&quot;,
+    &quot;regions&quot;,
+    &quot;chart&quot;,
+    &quot;levels&quot;,
+    &quot;errors&quot;,
+    &quot;quality&quot;,
+    &quot;issues&quot;
+  ]
+}</pre><small class="wide">调用 ID　5e011a89e8d448f39abbaa9e66e23367</small>
+    </div></details></article>
+    <aside><h2>任务检查点</h2><section><div class="event">输入已保存<small>17:02:21 UTC</small></div><div class="event">等待人工确认<small>17:02:28 UTC</small></div><div class="event">已批准导出<small>17:02:29 UTC</small></div><div class="event">完成<small>17:02:31 UTC</small></div></section><h2>导出核验</h2>
+    <section><small>预览内容的 SHA-256 前缀</small><p><b>report.md</b><br><code>cb1d4b739c15a8aa2587274f…</code></p><p><b>sales.svg</b><br><code>db8d2156a945484ca5126665…</code></p>
+    <p>恢复时核验了已存在的文件，保留匹配的内容。</p></section><h2>跨任务学习</h2><section><p>证据规则　</p><p>创建　<code>plan-threshold</code> v1<br><small>证据调用　55c0fad4ae…</small></p><p>创建　<code>plan-recovery</code> v1<br><small>证据调用　5e011a89e8…</small></p><p>累计独立完成记录　<code>1</code></p></section></aside></div>
+    <footer>本地只读快照。点击步骤查看选择、用时和结果摘要。核验状态以生成回放时为准。</footer>
+    </main></html>

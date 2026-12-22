@@ -1,0 +1,187 @@
+{
+  "contract": {
+    "version": 1,
+    "repeats": 3,
+    "cases": [
+      {
+        "name": "probe-zero",
+        "suite": "core",
+        "task": "logs",
+        "question": "请把相同的错误消息合并起来。",
+        "goals": [
+          "errors"
+        ],
+        "source": "eb3d99e9e22ec919b7b19de40348bdb1937a8ff6a559651a3d1a2d1b9ca7fd1d",
+        "gold": {
+          "errors": {}
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "probe",
+        "smoke": false,
+        "id": "core-probe-zero"
+      },
+      {
+        "name": "probe-lower",
+        "suite": "core",
+        "task": "logs",
+        "question": "仅对 error 的具体消息做归类计数。",
+        "goals": [
+          "errors"
+        ],
+        "source": "eb3d99e9e22ec919b7b19de40348bdb1937a8ff6a559651a3d1a2d1b9ca7fd1d",
+        "gold": {
+          "errors": {}
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "probe",
+        "smoke": false,
+        "id": "core-probe-lower"
+      },
+      {
+        "name": "probe-empty",
+        "suite": "core",
+        "task": "logs",
+        "question": "按报错内容分组统计。",
+        "goals": [
+          "errors"
+        ],
+        "source": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gold": {
+          "errors": {}
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "probe",
+        "smoke": false,
+        "id": "core-probe-empty"
+      },
+      {
+        "name": "probe-repeated",
+        "suite": "core",
+        "task": "logs",
+        "question": "请把ERROR消息按文本聚合。",
+        "goals": [
+          "errors"
+        ],
+        "source": "72533e0ff2f4d3150c5301cc2d4df2fd85b89d64018bd56ac37d7f7285b91802",
+        "gold": {
+          "errors": {
+            "timeout": 2,
+            "lost": 1
+          }
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "probe",
+        "smoke": false,
+        "id": "core-probe-repeated"
+      },
+      {
+        "name": "probe-negative",
+        "suite": "core",
+        "task": "logs",
+        "question": "不用按 ERROR 分组，我只想知道各级别有几条日志。",
+        "goals": [
+          "levels"
+        ],
+        "source": "eb3d99e9e22ec919b7b19de40348bdb1937a8ff6a559651a3d1a2d1b9ca7fd1d",
+        "gold": {
+          "levels": {
+            "INFO": 2,
+            "WARN": 1
+          }
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "probe",
+        "smoke": false,
+        "id": "core-probe-negative"
+      },
+      {
+        "name": "probe-all",
+        "suite": "core",
+        "task": "logs",
+        "question": "统计 INFO、WARN、ERROR 各多少次。",
+        "goals": [
+          "levels"
+        ],
+        "source": "72533e0ff2f4d3150c5301cc2d4df2fd85b89d64018bd56ac37d7f7285b91802",
+        "gold": {
+          "levels": {
+            "INFO": 2,
+            "WARN": 1,
+            "ERROR": 3
+          }
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "probe",
+        "smoke": false,
+        "id": "core-probe-all"
+      },
+      {
+        "name": "probe-severity",
+        "suite": "core",
+        "task": "logs",
+        "question": "所有消息按严重性分组统计。",
+        "goals": [
+          "levels"
+        ],
+        "source": "72533e0ff2f4d3150c5301cc2d4df2fd85b89d64018bd56ac37d7f7285b91802",
+        "gold": {
+          "levels": {
+            "INFO": 2,
+            "WARN": 1,
+            "ERROR": 3
+          }
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "probe",
+        "smoke": false,
+        "id": "core-probe-severity"
+      },
+      {
+        "name": "probe-empty-levels",
+        "suite": "core",
+        "task": "logs",
+        "question": "按日志级别统计条数。",
+        "goals": [
+          "levels"
+        ],
+        "source": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gold": {
+          "levels": {}
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "probe",
+        "smoke": false,
+        "id": "core-probe-empty-levels"
+      }
+    ],
+    "logs": "51756bcb6801b717634ec4c46a1f3b055131f4d2b18f143c00e25eabe85c9388",
+    "small": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+    "model": "Qwen3-0.6B-Q8_0",
+    "temperature": 0,
+    "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "engine": "6da0582d2ddf3761b6242b27ed802cbc6facf536b5dbea565150e78ebed394c7",
+    "evaluator": {
+      "bench_cases.py": "e73c9ceb9dbb6fe5ce87554aec46491a1206dd4f8e9aa4995bc71fbc26cf85b2",
+      "bench_trial.py": "2cbd8ff0de4fc2889f1d664e042e64f9be9d26d7a51ebe2960ff5c63fc27803b",
+      "evaluate.py": "75e93b422e683813ce0709e4f035ab0d80c365cdf1a09d8500fadc005e747f67",
+      "local.py": "e0b78107dcf2aa60fde195dda011c637ad297bea5fedc4e731c80f491b2b918f"
+    }
+  },
+  "digest": "eba7376aa760d38de63436710736eddea200f6dafed7e1d9bb5d7e91bdb9d824",
+  "runtime": "92519e1bbce35bb1a163807656b5221b68bd59abeb3ad3239dc5c386e19150a3",
+  "python": "3.14.7",
+  "packages": {
+    "deepagents": "0.7.54",
+    "langgraph": "1.3.5",
+    "langchain-core": "1.9.6",
+    "langchain-openai": "1.8.11"
+  }
+}

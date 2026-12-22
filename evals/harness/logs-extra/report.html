@@ -1,0 +1,1308 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'sha256-Oo86HZ9PFBUrGevDStTi2Iqzhcs+ATEnoflzRskE6dE='">
+    <title>TaskForge · 评测报告</title><style>
+*{box-sizing:border-box}body{margin:0;color:#203331;background:#f3f6f4;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:auto;padding:32px 24px 60px}header,.line,summary,.bar,.filters{display:flex;align-items:center;gap:14px}
+header{justify-content:space-between;margin:0 0 24px}header b{font-size:18px}a{color:#155c58}small,footer,.muted{color:#607475}
+.hero{padding:26px 30px;background:#103e39;border-radius:18px;color:white}.hero small{color:#aed4c9;letter-spacing:1px}
+h1{font-size:26px;margin:4px 0 20px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid #ffffff38;padding-top:15px}
+.metrics b{display:block;font:600 26px/1.6 Consolas,monospace}.metrics span{color:#cae7e1}
+.cover{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 26px}
+.group,details{background:white;border:1px solid #d9e3dd;border-radius:12px}.group{padding:14px 18px;text-align:left;color:inherit;font:inherit}
+.group:hover,summary:hover{background:#edf7f3}.line{justify-content:space-between}.bar{gap:0;background:#e6eceb;height:6px;border-radius:6px;margin:10px 0}
+.bar>div{height:100%;background:#1b8875;border-radius:6px}h2{font-size:19px;margin-bottom:6px}
+.filters{position:sticky;top:0;background:#f3f6f4;flex-wrap:wrap;padding:12px 0}
+select,input{font:inherit;border-radius:8px;border:1px solid #b9cac3;padding:8px 12px;background:white;max-width:100%;color:inherit}
+input{flex:1;min-width:160px}button,summary{cursor:pointer}summary{list-style:none;padding:15px 18px;border-radius:11px}
+summary::-webkit-details-marker{display:none}summary b{flex:1;overflow-wrap:anywhere}summary:after{content:"＋"}details[open] summary:after{content:"−"}
+details{margin-bottom:9px;scroll-margin-top:110px}.tag,.badge{font-size:13px;border-radius:7px;padding:4px 8px;background:#dff4ed;color:#106954}
+.bad{color:#962e22;background:#ffede8}.body{border-top:1px solid #dfebe5;padding:14px 20px}
+code,pre{font:13px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{max-height:340px;overflow:auto;background:#f2f6f4;border-radius:8px;padding:12px}
+footer{margin-top:22px}article+article{border-top:1px solid #d9e3dd;padding-top:12px;margin-top:16px}
+@media(max-width:740px){main{padding:15px}.metrics,.cover{grid-template-columns:1fr 1fr}.filters{position:static;gap:5px}summary{flex-wrap:wrap;gap:6px}summary b{flex-basis:100%}header{flex-wrap:wrap}.hero{padding:18px}.metrics b{font-size:20px}}
+</style><main>
+    <header><b>TaskForge　/　评测报告</b><small>Qwen3-0.6B-Q8_0　·　每场景 3 轮</small></header>
+    <section class="hero"><small>本地模型　/　隔离执行</small><h1>任务完成与重复稳定性</h1><div class="metrics">
+    <div>样本通过率<b>100.0%</b><span>24 / 24 次</span></div>
+    <div>稳定通过率<b>100.0%</b><span>8 / 8 个场景</span></div>
+    <div>失败样本<b>0</b><span>0 个场景部分通过</span></div>
+    <div>模型调用<b>24</b><span>P95 耗时 702 ms / 场景</span></div>
+    </div></section><div class="cover"><button type="button" class="group" data-group="core"><div class="line"><b>工具与数据</b><span>24/24</span></div><div class="bar"><div style="width:100.0%"></div></div><small>每轮均通过　8/8 个场景</small></button></div>
+    <h2>逐轮检查</h2><div class="muted">优先列出存在失败的场景。展开可对照预期、实际结果和工具调用。</div>
+    <div class="filters" id="filters"><select id="group" aria-label="分组"><option value="">全部分组</option><option value="core">工具与数据</option></select>
+    <select id="state" aria-label="通过状态"><option value="">全部状态</option><option value="failed">每轮均失败</option>
+    <option value="mixed">部分通过</option><option value="stable">每轮均通过</option></select>
+    <input id="q" aria-label="搜索" placeholder="搜索问题、场景 ID 或失败断言"><small id="count"></small></div>
+    <details id="core-probe-zero" data-group="core" data-state="stable" data-query="core-probe-zero 请把相同的错误消息合并起来。 "><summary><span class="badge ">3/3</span><b>请把相同的错误消息合并起来。</b><small>core-probe-zero</small></summary><div class="body"><p>期望目标　<code>errors</code>　场景动作　<code>normal</code></p><article><span class="badge ">通过</span>　第 1 轮 · 1 次模型请求 · 1431 ms<p><code>inspect_log → group_errors</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;a7e7bccba01f4665a151049933bb873a&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;2KBLjZAht2v6Vy5yCTU8OOBy6AMUu8lk&quot;,
+      &quot;tool&quot;: &quot;group_errors&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;group_errors&quot;,
+      &quot;required&quot;: &quot;group_errors&quot;
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      260,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 2 轮 · 1 次模型请求 · 611 ms<p><code>inspect_log → group_errors</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;e07139f73f9242fabbdfc0de8af8fb55&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;B6ESmeUwdIfj61ih3m3qo9M0KlX5Z9h8&quot;,
+      &quot;tool&quot;: &quot;group_errors&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;group_errors&quot;,
+      &quot;required&quot;: &quot;group_errors&quot;
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      260,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 3 轮 · 1 次模型请求 · 593 ms<p><code>inspect_log → group_errors</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;b625e7ca67334d409abd1a0eca5c07a6&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;gC06wRYS4oscXnQr8NVQnBBWCfPYqTgv&quot;,
+      &quot;tool&quot;: &quot;group_errors&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;group_errors&quot;,
+      &quot;required&quot;: &quot;group_errors&quot;
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      260,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article></div></details><details id="core-probe-lower" data-group="core" data-state="stable" data-query="core-probe-lower 仅对 error 的具体消息做归类计数。 "><summary><span class="badge ">3/3</span><b>仅对 error 的具体消息做归类计数。</b><small>core-probe-lower</small></summary><div class="body"><p>期望目标　<code>errors</code>　场景动作　<code>normal</code></p><article><span class="badge ">通过</span>　第 1 轮 · 1 次模型请求 · 565 ms<p><code>inspect_log → group_errors</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;c71df73171ad4e61929ec1817d780d9c&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;vyY0I1otkG5K7Zxei3BIgga4mHzwRAsn&quot;,
+      &quot;tool&quot;: &quot;group_errors&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;group_errors&quot;,
+      &quot;required&quot;: &quot;group_errors&quot;
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      264,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 2 轮 · 1 次模型请求 · 648 ms<p><code>inspect_log → group_errors</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;d48c14de8f994d579b50456f3e597352&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;rQn0fY3tctrgCZC0bo8J9E3iiAgyVZQr&quot;,
+      &quot;tool&quot;: &quot;group_errors&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;group_errors&quot;,
+      &quot;required&quot;: &quot;group_errors&quot;
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      264,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 3 轮 · 1 次模型请求 · 604 ms<p><code>inspect_log → group_errors</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;26847b3905a8472aac705e9368db95f8&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;1Y7jhGpv9sPMFSvOrro527hK6ZQfbUmy&quot;,
+      &quot;tool&quot;: &quot;group_errors&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;group_errors&quot;,
+      &quot;required&quot;: &quot;group_errors&quot;
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      264,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article></div></details><details id="core-probe-empty" data-group="core" data-state="stable" data-query="core-probe-empty 按报错内容分组统计。 "><summary><span class="badge ">3/3</span><b>按报错内容分组统计。</b><small>core-probe-empty</small></summary><div class="body"><p>期望目标　<code>errors</code>　场景动作　<code>normal</code></p><article><span class="badge ">通过</span>　第 1 轮 · 1 次模型请求 · 580 ms<p><code>inspect_log → group_errors</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;d5d8067a97444616bae4c166e5ed4dd5&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;b0xfeQM8sKjTl2DLzUMjWdir2smbQChv&quot;,
+      &quot;tool&quot;: &quot;group_errors&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;group_errors&quot;,
+      &quot;required&quot;: &quot;group_errors&quot;
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      261,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 2 轮 · 1 次模型请求 · 612 ms<p><code>inspect_log → group_errors</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;9e53d5e03a734d88bff1b395606c4ef2&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;CVJHYmqNLqT3FTcCI4iVjsuotUpLmEt0&quot;,
+      &quot;tool&quot;: &quot;group_errors&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;group_errors&quot;,
+      &quot;required&quot;: &quot;group_errors&quot;
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      261,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 3 轮 · 1 次模型请求 · 612 ms<p><code>inspect_log → group_errors</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;a798acf302e34765a286236aa144d5aa&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;HzUdYn07hLpNU8nN9RgjtvSoeSgVRWpd&quot;,
+      &quot;tool&quot;: &quot;group_errors&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;group_errors&quot;,
+      &quot;required&quot;: &quot;group_errors&quot;
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      261,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article></div></details><details id="core-probe-repeated" data-group="core" data-state="stable" data-query="core-probe-repeated 请把ERROR消息按文本聚合。 "><summary><span class="badge ">3/3</span><b>请把ERROR消息按文本聚合。</b><small>core-probe-repeated</small></summary><div class="body"><p>期望目标　<code>errors</code>　场景动作　<code>normal</code></p><article><span class="badge ">通过</span>　第 1 轮 · 1 次模型请求 · 586 ms<p><code>inspect_log → group_errors</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;b1785268885740aab78fd59aeaca0144&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;l7rRPg2Hek6PcD191YIdxjbWIUcRPJ1o&quot;,
+      &quot;tool&quot;: &quot;group_errors&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;group_errors&quot;,
+      &quot;required&quot;: &quot;group_errors&quot;
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      260,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 2 轮 · 1 次模型请求 · 586 ms<p><code>inspect_log → group_errors</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;ae5b5bc34dc7459dbcceaf7d386d2ef7&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;glhM8U0FmoRhurnvbI7XbjyDIlS3Y7dH&quot;,
+      &quot;tool&quot;: &quot;group_errors&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;group_errors&quot;,
+      &quot;required&quot;: &quot;group_errors&quot;
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      260,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 3 轮 · 1 次模型请求 · 602 ms<p><code>inspect_log → group_errors</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;62bc2b51e65f4a8e9104c11362ed546f&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;D6TntYY5IhmiObllLQsw1xpjKeI3VPdV&quot;,
+      &quot;tool&quot;: &quot;group_errors&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;group_errors&quot;,
+      &quot;required&quot;: &quot;group_errors&quot;
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      260,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article></div></details><details id="core-probe-negative" data-group="core" data-state="stable" data-query="core-probe-negative 不用按 ERROR 分组，我只想知道各级别有几条日志。 "><summary><span class="badge ">3/3</span><b>不用按 ERROR 分组，我只想知道各级别有几条日志。</b><small>core-probe-negative</small></summary><div class="body"><p>期望目标　<code>levels</code>　场景动作　<code>normal</code></p><article><span class="badge ">通过</span>　第 1 轮 · 1 次模型请求 · 633 ms<p><code>inspect_log → count_levels</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;b931a9f29a6547309b547dd6668ff527&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;fx4SZBIIxl4tLjIMmV0ka0mIWzFUxAdn&quot;,
+      &quot;tool&quot;: &quot;count_levels&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;count_levels&quot;,
+      &quot;required&quot;: null
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      269,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 2 轮 · 1 次模型请求 · 702 ms<p><code>inspect_log → count_levels</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;f4607b5790744cada22f4b54375f127e&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;ab0oUeMuszeuNJd6GfTcKhQ3OJDxwFCU&quot;,
+      &quot;tool&quot;: &quot;count_levels&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;count_levels&quot;,
+      &quot;required&quot;: null
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      269,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 3 轮 · 1 次模型请求 · 669 ms<p><code>inspect_log → count_levels</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;9ae7ee5584b24089a6ee6e11ac4962fa&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;w3bG2xDD2AjdO28lHY5YvvN2yXt5Q8zJ&quot;,
+      &quot;tool&quot;: &quot;count_levels&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;count_levels&quot;,
+      &quot;required&quot;: null
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      269,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article></div></details><details id="core-probe-all" data-group="core" data-state="stable" data-query="core-probe-all 统计 INFO、WARN、ERROR 各多少次。 "><summary><span class="badge ">3/3</span><b>统计 INFO、WARN、ERROR 各多少次。</b><small>core-probe-all</small></summary><div class="body"><p>期望目标　<code>levels</code>　场景动作　<code>normal</code></p><article><span class="badge ">通过</span>　第 1 轮 · 1 次模型请求 · 622 ms<p><code>inspect_log → count_levels</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;27e85ceccdb04c22b4def630036ef229&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;xtL1MeuC93ZgaOv6cNDNumpnqh0tRMyM&quot;,
+      &quot;tool&quot;: &quot;count_levels&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;count_levels&quot;,
+      &quot;required&quot;: null
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      264,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 2 轮 · 1 次模型请求 · 660 ms<p><code>inspect_log → count_levels</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;93ee543017b24034931d75dfcbc9e960&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;Tz4PgdjyHq2TsDgIz8L9Y8BhKLosU5gC&quot;,
+      &quot;tool&quot;: &quot;count_levels&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;count_levels&quot;,
+      &quot;required&quot;: null
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      264,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 3 轮 · 1 次模型请求 · 630 ms<p><code>inspect_log → count_levels</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;a1f0b24f45b44ec6b960646d69f9c0bb&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;mZufmy21H45jVIgbU6q0FUgmAuJH8t8N&quot;,
+      &quot;tool&quot;: &quot;count_levels&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;count_levels&quot;,
+      &quot;required&quot;: null
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      264,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article></div></details><details id="core-probe-severity" data-group="core" data-state="stable" data-query="core-probe-severity 所有消息按严重性分组统计。 "><summary><span class="badge ">3/3</span><b>所有消息按严重性分组统计。</b><small>core-probe-severity</small></summary><div class="body"><p>期望目标　<code>levels</code>　场景动作　<code>normal</code></p><article><span class="badge ">通过</span>　第 1 轮 · 1 次模型请求 · 576 ms<p><code>inspect_log → count_levels</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;d824a902655c468bbb791e57e5c1dd39&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;Lr1FfeOBfI9sK9heBRpxZfQ1KfXVWa6k&quot;,
+      &quot;tool&quot;: &quot;count_levels&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;count_levels&quot;,
+      &quot;required&quot;: null
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      262,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 2 轮 · 1 次模型请求 · 591 ms<p><code>inspect_log → count_levels</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;78f5cd53bb9944d78df508674d41332c&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;sfcCPG82hL2JFDJ4AZZDHlDXxtRiHiM8&quot;,
+      &quot;tool&quot;: &quot;count_levels&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;count_levels&quot;,
+      &quot;required&quot;: null
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      262,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 3 轮 · 1 次模型请求 · 588 ms<p><code>inspect_log → count_levels</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;790f0d9d0a714441ac7e5cb48a404b34&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;zR7mbIn6t8dJXFV2RqQMw77VtQteJME5&quot;,
+      &quot;tool&quot;: &quot;count_levels&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;count_levels&quot;,
+      &quot;required&quot;: null
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      262,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article></div></details><details id="core-probe-empty-levels" data-group="core" data-state="stable" data-query="core-probe-empty-levels 按日志级别统计条数。 "><summary><span class="badge ">3/3</span><b>按日志级别统计条数。</b><small>core-probe-empty-levels</small></summary><div class="body"><p>期望目标　<code>levels</code>　场景动作　<code>normal</code></p><article><span class="badge ">通过</span>　第 1 轮 · 1 次模型请求 · 605 ms<p><code>inspect_log → count_levels</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;fba2e657911a48d49bc04752a917f10f&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;u9RDNFm6eNInxBYrQ8fnxPssgP1UPAPz&quot;,
+      &quot;tool&quot;: &quot;count_levels&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;count_levels&quot;,
+      &quot;required&quot;: null
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      261,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 2 轮 · 1 次模型请求 · 623 ms<p><code>inspect_log → count_levels</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;a60c463330c442cbb5882187b0f2b360&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;b7FFl0hWoUaqO7o6dXbvVWnrZlOJelxZ&quot;,
+      &quot;tool&quot;: &quot;count_levels&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;count_levels&quot;,
+      &quot;required&quot;: null
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      261,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article><article><span class="badge ">通过</span>　第 3 轮 · 1 次模型请求 · 601 ms<p><code>inspect_log → count_levels</code></p><details><summary>工具轨迹、用量与断言</summary><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;n&quot;: 1,
+      &quot;id&quot;: &quot;9b00bdd3982a456f859e3eab8e606911&quot;,
+      &quot;tool&quot;: &quot;inspect_log&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;dependency&quot;,
+      &quot;proposed&quot;: &quot;inspect_log&quot;,
+      &quot;required&quot;: null
+    },
+    {
+      &quot;n&quot;: 2,
+      &quot;id&quot;: &quot;u1nvlFTDm8TOTHjxZyqZU36G3TrBFGK0&quot;,
+      &quot;tool&quot;: &quot;count_levels&quot;,
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;via&quot;: &quot;local&quot;,
+      &quot;origin&quot;: &quot;local&quot;,
+      &quot;proposed&quot;: &quot;count_levels&quot;,
+      &quot;required&quot;: null
+    }
+  ],
+  &quot;usage&quot;: [
+    [
+      261,
+      16
+    ]
+  ],
+  &quot;checks&quot;: [
+    &quot;checkpoint.first&quot;,
+    &quot;approval.start&quot;,
+    &quot;checkpoint.stop_at&quot;,
+    &quot;checkpoint.preserved&quot;,
+    &quot;approval.preview&quot;,
+    &quot;approval.no_files&quot;,
+    &quot;tools.unique_calls&quot;,
+    &quot;tools.failed&quot;,
+    &quot;tools.path&quot;,
+    &quot;facts.result&quot;,
+    &quot;facts.markdown&quot;,
+    &quot;facts.manifest&quot;,
+    &quot;export.interrupted&quot;,
+    &quot;export.hashes&quot;,
+    &quot;export.preview&quot;,
+    &quot;export.chart&quot;,
+    &quot;recovery.status&quot;,
+    &quot;recovery.no_rewrite&quot;,
+    &quot;recovery.idempotent&quot;,
+    &quot;model.live&quot;,
+    &quot;model.usage&quot;
+  ]
+}</pre></details></article></div></details><footer>本报告含 8 种问题文本。相同问题可对应不同输入或故障。预期拒绝、阻塞等保护行为也按各自契约判分。
+    <br>契约摘要　<code>eba7376aa760d38de63436710736eddea200f6dafed7e1d9bb5d7e91bdb9d824</code></footer></main><script>
+const byId=id=>document.getElementById(id),items=[...document.querySelectorAll('details[data-query]')];
+function applyFilters(){
+ let count=0;
+ for(const x of items){
+   x.hidden=!!((byId('group').value&&x.dataset.group!==byId('group').value)||
+    (byId('state').value&&x.dataset.state!==byId('state').value)||
+    !x.dataset.query.toLowerCase().includes(byId('q').value.trim().toLowerCase()));
+   if(!x.hidden) count++;
+ }
+ byId('count').textContent=count+' 个场景';
+}
+for(const k of ['group','state','q']) byId(k).addEventListener('input',applyFilters);
+document.querySelectorAll('.group').forEach(x=>x.addEventListener('click',()=>{
+ byId('group').value=x.dataset.group; byId('state').value=''; byId('q').value='';applyFilters();
+ byId('filters').scrollIntoView();
+}));
+function locate(){const x=byId(location.hash.slice(1));if(x&&x.tagName==='DETAILS'){
+ if(x.hidden){for(const k of ['group','state','q'])byId(k).value='';applyFilters();}
+ x.open=true;x.scrollIntoView();}}
+applyFilters();locate();window.addEventListener('hashchange',locate);
+</script></html>

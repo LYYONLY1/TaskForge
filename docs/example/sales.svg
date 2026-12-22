@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 678" role="img">
+<title>各地区销售额（元），按金额从高到低，最多显示十二个地区</title>
+<rect width="760" height="678" fill="#f4f7f7" rx="14"/>
+<g font-family="Microsoft YaHei, sans-serif" fill="#193b42" font-size="15">
+<text x="28" y="42" font-size="21" font-weight="bold">地区销售额</text>
+<text x="732" y="42" text-anchor="end">金额（元）</text>
+<text x="28" y="86">扬州</text>
+<rect x="170" y="70" width="350" height="19" rx="4" fill="#deeaeb"/>
+<rect x="170" y="70" width="350.00" height="19" rx="4" fill="#107a75"/>
+<text x="732" y="86" text-anchor="end">1,200.00</text>
+<text x="28" y="133">芜湖</text>
+<rect x="170" y="117" width="350" height="19" rx="4" fill="#deeaeb"/>
+<rect x="170" y="117" width="320.83" height="19" rx="4" fill="#107a75"/>
+<text x="732" y="133" text-anchor="end">1,100.00</text>
+<text x="28" y="180">南通</text>
+<rect x="170" y="164" width="350" height="19" rx="4" fill="#deeaeb"/>
+<rect x="170" y="164" width="291.67" height="19" rx="4" fill="#107a75"/>
+<text x="732" y="180" text-anchor="end">1,000.00</text>
+<text x="28" y="227">徐州</text>
+<rect x="170" y="211" width="350" height="19" rx="4" fill="#deeaeb"/>
+<rect x="170" y="211" width="262.50" height="19" rx="4" fill="#107a75"/>
+<text x="732" y="227" text-anchor="end">900.00</text>
+<text x="28" y="274">常州</text>
+<rect x="170" y="258" width="350" height="19" rx="4" fill="#deeaeb"/>
+<rect x="170" y="258" width="233.33" height="19" rx="4" fill="#107a75"/>
+<text x="732" y="274" text-anchor="end">800.00</text>
+<text x="28" y="321">无锡</text>
+<rect x="170" y="305" width="350" height="19" rx="4" fill="#deeaeb"/>
+<rect x="170" y="305" width="204.17" height="19" rx="4" fill="#107a75"/>
+<text x="732" y="321" text-anchor="end">700.00</text>
+<text x="28" y="368">宁波</text>
+<rect x="170" y="352" width="350" height="19" rx="4" fill="#deeaeb"/>
+<rect x="170" y="352" width="175.00" height="19" rx="4" fill="#107a75"/>
+<text x="732" y="368" text-anchor="end">600.00</text>
+<text x="28" y="415">杭州</text>
+<rect x="170" y="399" width="350" height="19" rx="4" fill="#deeaeb"/>
+<rect x="170" y="399" width="145.83" height="19" rx="4" fill="#107a75"/>
+<text x="732" y="415" text-anchor="end">500.00</text>
+<text x="28" y="462">上海</text>
+<rect x="170" y="446" width="350" height="19" rx="4" fill="#deeaeb"/>
+<rect x="170" y="446" width="116.67" height="19" rx="4" fill="#107a75"/>
+<text x="732" y="462" text-anchor="end">400.00</text>
+<text x="28" y="509">合肥</text>
+<rect x="170" y="493" width="350" height="19" rx="4" fill="#deeaeb"/>
+<rect x="170" y="493" width="91.16" height="19" rx="4" fill="#107a75"/>
+<text x="732" y="509" text-anchor="end">312.55</text>
+<text x="28" y="556">南京</text>
+<rect x="170" y="540" width="350" height="19" rx="4" fill="#deeaeb"/>
+<rect x="170" y="540" width="61.25" height="19" rx="4" fill="#107a75"/>
+<text x="732" y="556" text-anchor="end">210.00</text>
+<text x="28" y="603">苏州</text>
+<rect x="170" y="587" width="350" height="19" rx="4" fill="#deeaeb"/>
+<rect x="170" y="587" width="36.01" height="19" rx="4" fill="#107a75"/>
+<text x="732" y="603" text-anchor="end">123.45</text>
+</g></svg>

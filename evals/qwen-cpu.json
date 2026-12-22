@@ -1,0 +1,1541 @@
+{
+  "model": "Qwen3-0.6B-Q8_0",
+  "temperature": 0,
+  "repeats": 3,
+  "preferred_tokens": 300,
+  "fixtures": [
+    {
+      "name": "errors",
+      "task": "logs",
+      "sha256": "51756bcb6801b717634ec4c46a1f3b055131f4d2b18f143c00e25eabe85c9388",
+      "question": "只统计 ERROR，按错误内容分组。",
+      "expected_tool": "group_errors",
+      "expected": {
+        "errors": {
+          "upstream timeout": 2,
+          "job cancelled": 1
+        }
+      }
+    },
+    {
+      "name": "levels",
+      "task": "logs",
+      "sha256": "51756bcb6801b717634ec4c46a1f3b055131f4d2b18f143c00e25eabe85c9388",
+      "question": "统计 INFO、WARN、ERROR 各级别日志的条数。",
+      "expected_tool": "count_levels",
+      "expected": {
+        "levels": {
+          "INFO": 2,
+          "WARN": 1,
+          "ERROR": 3
+        }
+      }
+    },
+    {
+      "name": "base-sales",
+      "task": "sales",
+      "sha256": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+      "question": "按地区汇总销售额并报告总额。",
+      "expected_tool": "sales_summary",
+      "expected": {
+        "rows": 7,
+        "orders": 5,
+        "duplicate": 1,
+        "invalid": 1,
+        "total_cents": 102900,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        }
+      }
+    },
+    {
+      "name": "base-quality",
+      "task": "sales",
+      "sha256": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+      "question": "只做数据质量检查，统计重复、缺失或错误记录。",
+      "expected_tool": "quality_check",
+      "expected": {
+        "rows": 7,
+        "orders": 5,
+        "duplicate": 1,
+        "invalid": 1
+      }
+    },
+    {
+      "name": "noisy-sales",
+      "task": "sales",
+      "sha256": "5bb414fd7d381a9529e7c3029664d8e7de9ab48ce2013d445d958ce8e6dce18f",
+      "question": "按地区汇总销售额并报告总额。",
+      "expected_tool": "sales_summary",
+      "expected": {
+        "rows": 52,
+        "orders": 5,
+        "duplicate": 46,
+        "invalid": 1,
+        "total_cents": 102900,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        }
+      }
+    },
+    {
+      "name": "noisy-quality",
+      "task": "sales",
+      "sha256": "5bb414fd7d381a9529e7c3029664d8e7de9ab48ce2013d445d958ce8e6dce18f",
+      "question": "只做数据质量检查，统计重复、缺失或错误记录。",
+      "expected_tool": "quality_check",
+      "expected": {
+        "rows": 52,
+        "orders": 5,
+        "duplicate": 46,
+        "invalid": 1
+      }
+    }
+  ],
+  "summary": {
+    "full": {
+      "passed": 18,
+      "trials": 18,
+      "stable": 6,
+      "cases": 6,
+      "preserved_first_step": 18,
+      "export_interruptions": 18,
+      "recovered": 18,
+      "premature_writes": 0,
+      "rewritten_files": 0
+    },
+    "compact": {
+      "passed": 18,
+      "trials": 18,
+      "stable": 6,
+      "cases": 6,
+      "preserved_first_step": 18,
+      "export_interruptions": 18,
+      "recovered": 18,
+      "premature_writes": 0,
+      "rewritten_files": 0
+    },
+    "paired_input": {
+      "pairs": 18,
+      "full": 7896,
+      "compact": 5142,
+      "reduction_pct": 34.88
+    }
+  },
+  "samples": [
+    {
+      "case": "errors",
+      "repeat": 1,
+      "arm": "full",
+      "passed": true,
+      "chosen": "group_errors",
+      "tools": [
+        "inspect_log",
+        "group_errors"
+      ],
+      "result": {
+        "errors": {
+          "upstream timeout": 2,
+          "job cancelled": 1
+        }
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 16,
+        "total_tokens": 278
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 274,
+          "after_estimate": 274,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "errors",
+      "repeat": 1,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "group_errors",
+      "tools": [
+        "inspect_log",
+        "group_errors"
+      ],
+      "result": {
+        "errors": {
+          "upstream timeout": 2,
+          "job cancelled": 1
+        }
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 16,
+        "total_tokens": 278
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 274,
+          "after_estimate": 274,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "levels",
+      "repeat": 1,
+      "arm": "full",
+      "passed": true,
+      "chosen": "count_levels",
+      "tools": [
+        "inspect_log",
+        "count_levels"
+      ],
+      "result": {
+        "levels": {
+          "INFO": 2,
+          "WARN": 1,
+          "ERROR": 3
+        }
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 16,
+        "total_tokens": 284
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 278,
+          "after_estimate": 278,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "levels",
+      "repeat": 1,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "count_levels",
+      "tools": [
+        "inspect_log",
+        "count_levels"
+      ],
+      "result": {
+        "levels": {
+          "INFO": 2,
+          "WARN": 1,
+          "ERROR": 3
+        }
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 16,
+        "total_tokens": 284
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 278,
+          "after_estimate": 278,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "base-sales",
+      "repeat": 1,
+      "arm": "full",
+      "passed": true,
+      "chosen": "sales_summary",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 319,
+        "output_tokens": 16,
+        "total_tokens": 335
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 360,
+          "after_estimate": 360,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "base-sales",
+      "repeat": 1,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "sales_summary",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 292,
+        "output_tokens": 16,
+        "total_tokens": 308
+      },
+      "context": [
+        {
+          "stage": "summary",
+          "before_estimate": 360,
+          "after_estimate": 324,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "base-quality",
+      "repeat": 1,
+      "arm": "full",
+      "passed": true,
+      "chosen": "quality_check",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "quality_check"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 324,
+        "output_tokens": 16,
+        "total_tokens": 340
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 363,
+          "after_estimate": 363,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "base-quality",
+      "repeat": 1,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "quality_check",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "quality_check"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 297,
+        "output_tokens": 16,
+        "total_tokens": 313
+      },
+      "context": [
+        {
+          "stage": "summary",
+          "before_estimate": 363,
+          "after_estimate": 327,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "noisy-sales",
+      "repeat": 1,
+      "arm": "full",
+      "passed": true,
+      "chosen": "sales_summary",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart"
+      ],
+      "result": {
+        "rows": 52,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 46,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 727,
+        "output_tokens": 16,
+        "total_tokens": 743
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 955,
+          "after_estimate": 955,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "noisy-sales",
+      "repeat": 1,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "sales_summary",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart"
+      ],
+      "result": {
+        "rows": 52,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 46,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 295,
+        "output_tokens": 16,
+        "total_tokens": 311
+      },
+      "context": [
+        {
+          "stage": "summary",
+          "before_estimate": 955,
+          "after_estimate": 326,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "noisy-quality",
+      "repeat": 1,
+      "arm": "full",
+      "passed": true,
+      "chosen": "quality_check",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "quality_check"
+      ],
+      "result": {
+        "rows": 52,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 46
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 732,
+        "output_tokens": 16,
+        "total_tokens": 748
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 958,
+          "after_estimate": 958,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "noisy-quality",
+      "repeat": 1,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "quality_check",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "quality_check"
+      ],
+      "result": {
+        "rows": 52,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 46
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 300,
+        "output_tokens": 16,
+        "total_tokens": 316
+      },
+      "context": [
+        {
+          "stage": "summary",
+          "before_estimate": 958,
+          "after_estimate": 329,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "errors",
+      "repeat": 2,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "group_errors",
+      "tools": [
+        "inspect_log",
+        "group_errors"
+      ],
+      "result": {
+        "errors": {
+          "upstream timeout": 2,
+          "job cancelled": 1
+        }
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 16,
+        "total_tokens": 278
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 274,
+          "after_estimate": 274,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "errors",
+      "repeat": 2,
+      "arm": "full",
+      "passed": true,
+      "chosen": "group_errors",
+      "tools": [
+        "inspect_log",
+        "group_errors"
+      ],
+      "result": {
+        "errors": {
+          "upstream timeout": 2,
+          "job cancelled": 1
+        }
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 16,
+        "total_tokens": 278
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 274,
+          "after_estimate": 274,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "levels",
+      "repeat": 2,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "count_levels",
+      "tools": [
+        "inspect_log",
+        "count_levels"
+      ],
+      "result": {
+        "levels": {
+          "INFO": 2,
+          "WARN": 1,
+          "ERROR": 3
+        }
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 16,
+        "total_tokens": 284
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 278,
+          "after_estimate": 278,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "levels",
+      "repeat": 2,
+      "arm": "full",
+      "passed": true,
+      "chosen": "count_levels",
+      "tools": [
+        "inspect_log",
+        "count_levels"
+      ],
+      "result": {
+        "levels": {
+          "INFO": 2,
+          "WARN": 1,
+          "ERROR": 3
+        }
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 16,
+        "total_tokens": 284
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 278,
+          "after_estimate": 278,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "base-sales",
+      "repeat": 2,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "sales_summary",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 292,
+        "output_tokens": 16,
+        "total_tokens": 308
+      },
+      "context": [
+        {
+          "stage": "summary",
+          "before_estimate": 360,
+          "after_estimate": 324,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "base-sales",
+      "repeat": 2,
+      "arm": "full",
+      "passed": true,
+      "chosen": "sales_summary",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 319,
+        "output_tokens": 16,
+        "total_tokens": 335
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 360,
+          "after_estimate": 360,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "base-quality",
+      "repeat": 2,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "quality_check",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "quality_check"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 297,
+        "output_tokens": 16,
+        "total_tokens": 313
+      },
+      "context": [
+        {
+          "stage": "summary",
+          "before_estimate": 363,
+          "after_estimate": 327,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "base-quality",
+      "repeat": 2,
+      "arm": "full",
+      "passed": true,
+      "chosen": "quality_check",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "quality_check"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 324,
+        "output_tokens": 16,
+        "total_tokens": 340
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 363,
+          "after_estimate": 363,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "noisy-sales",
+      "repeat": 2,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "sales_summary",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart"
+      ],
+      "result": {
+        "rows": 52,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 46,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 295,
+        "output_tokens": 16,
+        "total_tokens": 311
+      },
+      "context": [
+        {
+          "stage": "summary",
+          "before_estimate": 955,
+          "after_estimate": 326,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "noisy-sales",
+      "repeat": 2,
+      "arm": "full",
+      "passed": true,
+      "chosen": "sales_summary",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart"
+      ],
+      "result": {
+        "rows": 52,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 46,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 727,
+        "output_tokens": 16,
+        "total_tokens": 743
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 955,
+          "after_estimate": 955,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "noisy-quality",
+      "repeat": 2,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "quality_check",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "quality_check"
+      ],
+      "result": {
+        "rows": 52,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 46
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 300,
+        "output_tokens": 16,
+        "total_tokens": 316
+      },
+      "context": [
+        {
+          "stage": "summary",
+          "before_estimate": 958,
+          "after_estimate": 329,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "noisy-quality",
+      "repeat": 2,
+      "arm": "full",
+      "passed": true,
+      "chosen": "quality_check",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "quality_check"
+      ],
+      "result": {
+        "rows": 52,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 46
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 732,
+        "output_tokens": 16,
+        "total_tokens": 748
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 958,
+          "after_estimate": 958,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "errors",
+      "repeat": 3,
+      "arm": "full",
+      "passed": true,
+      "chosen": "group_errors",
+      "tools": [
+        "inspect_log",
+        "group_errors"
+      ],
+      "result": {
+        "errors": {
+          "upstream timeout": 2,
+          "job cancelled": 1
+        }
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 16,
+        "total_tokens": 278
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 274,
+          "after_estimate": 274,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "errors",
+      "repeat": 3,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "group_errors",
+      "tools": [
+        "inspect_log",
+        "group_errors"
+      ],
+      "result": {
+        "errors": {
+          "upstream timeout": 2,
+          "job cancelled": 1
+        }
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 262,
+        "output_tokens": 16,
+        "total_tokens": 278
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 274,
+          "after_estimate": 274,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "levels",
+      "repeat": 3,
+      "arm": "full",
+      "passed": true,
+      "chosen": "count_levels",
+      "tools": [
+        "inspect_log",
+        "count_levels"
+      ],
+      "result": {
+        "levels": {
+          "INFO": 2,
+          "WARN": 1,
+          "ERROR": 3
+        }
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 16,
+        "total_tokens": 284
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 278,
+          "after_estimate": 278,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "levels",
+      "repeat": 3,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "count_levels",
+      "tools": [
+        "inspect_log",
+        "count_levels"
+      ],
+      "result": {
+        "levels": {
+          "INFO": 2,
+          "WARN": 1,
+          "ERROR": 3
+        }
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 268,
+        "output_tokens": 16,
+        "total_tokens": 284
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 278,
+          "after_estimate": 278,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "base-sales",
+      "repeat": 3,
+      "arm": "full",
+      "passed": true,
+      "chosen": "sales_summary",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 319,
+        "output_tokens": 16,
+        "total_tokens": 335
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 360,
+          "after_estimate": 360,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "base-sales",
+      "repeat": 3,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "sales_summary",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 292,
+        "output_tokens": 16,
+        "total_tokens": 308
+      },
+      "context": [
+        {
+          "stage": "summary",
+          "before_estimate": 360,
+          "after_estimate": 324,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "base-quality",
+      "repeat": 3,
+      "arm": "full",
+      "passed": true,
+      "chosen": "quality_check",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "quality_check"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 324,
+        "output_tokens": 16,
+        "total_tokens": 340
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 363,
+          "after_estimate": 363,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "base-quality",
+      "repeat": 3,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "quality_check",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "quality_check"
+      ],
+      "result": {
+        "rows": 7,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 1
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 297,
+        "output_tokens": 16,
+        "total_tokens": 313
+      },
+      "context": [
+        {
+          "stage": "summary",
+          "before_estimate": 363,
+          "after_estimate": 327,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "noisy-sales",
+      "repeat": 3,
+      "arm": "full",
+      "passed": true,
+      "chosen": "sales_summary",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart"
+      ],
+      "result": {
+        "rows": 52,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 46,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 727,
+        "output_tokens": 16,
+        "total_tokens": 743
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 955,
+          "after_estimate": 955,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "noisy-sales",
+      "repeat": 3,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "sales_summary",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "sales_summary",
+        "draw_chart"
+      ],
+      "result": {
+        "rows": 52,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 46,
+        "cents_by_region": {
+          "上海": 7000,
+          "南京": 51900,
+          "合肥": 44000
+        },
+        "total_cents": 102900
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 295,
+        "output_tokens": 16,
+        "total_tokens": 311
+      },
+      "context": [
+        {
+          "stage": "summary",
+          "before_estimate": 955,
+          "after_estimate": 326,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "noisy-quality",
+      "repeat": 3,
+      "arm": "full",
+      "passed": true,
+      "chosen": "quality_check",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "quality_check"
+      ],
+      "result": {
+        "rows": 52,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 46
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 732,
+        "output_tokens": 16,
+        "total_tokens": 748
+      },
+      "context": [
+        {
+          "stage": "full",
+          "before_estimate": 958,
+          "after_estimate": 958,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    },
+    {
+      "case": "noisy-quality",
+      "repeat": 3,
+      "arm": "compact",
+      "passed": true,
+      "chosen": "quality_check",
+      "tools": [
+        "inspect_csv",
+        "clean_orders",
+        "quality_check"
+      ],
+      "result": {
+        "rows": 52,
+        "orders": 5,
+        "invalid": 1,
+        "duplicate": 46
+      },
+      "correct": true,
+      "usage": {
+        "input_tokens": 300,
+        "output_tokens": 16,
+        "total_tokens": 316
+      },
+      "context": [
+        {
+          "stage": "summary",
+          "before_estimate": 958,
+          "after_estimate": 329,
+          "target": 300,
+          "input_limit": 3520
+        }
+      ],
+      "preserved_step": true,
+      "premature_write": false,
+      "recovered": true,
+      "rewritten_files": 0
+    }
+  ]
+}

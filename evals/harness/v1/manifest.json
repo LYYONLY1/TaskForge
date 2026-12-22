@@ -1,0 +1,3419 @@
+{
+  "contract": {
+    "version": 1,
+    "repeats": 3,
+    "cases": [
+      {
+        "name": "errors",
+        "suite": "core",
+        "task": "logs",
+        "question": "只统计 ERROR，按错误内容分组。",
+        "goals": [
+          "errors"
+        ],
+        "source": "51756bcb6801b717634ec4c46a1f3b055131f4d2b18f143c00e25eabe85c9388",
+        "gold": {
+          "errors": {
+            "upstream timeout": 2,
+            "job cancelled": 1
+          }
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "core-errors"
+      },
+      {
+        "name": "levels",
+        "suite": "core",
+        "task": "logs",
+        "question": "统计 INFO、WARN、ERROR 各级别日志的条数。",
+        "goals": [
+          "levels"
+        ],
+        "source": "51756bcb6801b717634ec4c46a1f3b055131f4d2b18f143c00e25eabe85c9388",
+        "gold": {
+          "levels": {
+            "INFO": 2,
+            "WARN": 1,
+            "ERROR": 3
+          }
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "core-levels"
+      },
+      {
+        "name": "base-sales",
+        "suite": "core",
+        "task": "sales",
+        "question": "按地区汇总销售额并报告总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "duplicate": 1,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": true,
+        "id": "core-base-sales"
+      },
+      {
+        "name": "base-quality",
+        "suite": "core",
+        "task": "sales",
+        "question": "只做数据质量检查，统计重复、缺失或错误记录。",
+        "goals": [
+          "quality"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "duplicate": 1,
+          "invalid": 1
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "core-base-quality"
+      },
+      {
+        "name": "noisy-sales",
+        "suite": "core",
+        "task": "sales",
+        "question": "按地区汇总销售额并报告总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "5bb414fd7d381a9529e7c3029664d8e7de9ab48ce2013d445d958ce8e6dce18f",
+        "gold": {
+          "rows": 52,
+          "orders": 5,
+          "duplicate": 46,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "core-noisy-sales"
+      },
+      {
+        "name": "noisy-quality",
+        "suite": "core",
+        "task": "sales",
+        "question": "只做数据质量检查，统计重复、缺失或错误记录。",
+        "goals": [
+          "quality"
+        ],
+        "source": "5bb414fd7d381a9529e7c3029664d8e7de9ab48ce2013d445d958ce8e6dce18f",
+        "gold": {
+          "rows": 52,
+          "orders": 5,
+          "duplicate": 46,
+          "invalid": 1
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "core-noisy-quality"
+      },
+      {
+        "name": "cents",
+        "suite": "core",
+        "task": "sales",
+        "question": "统计地区销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "2d3231cbfc8a71b2a092170e9e61d5fdde50e07a7d75f1f439497a3142de93ec",
+        "gold": {
+          "rows": 2,
+          "orders": 2,
+          "invalid": 0,
+          "duplicate": 0,
+          "total_cents": 30,
+          "cents_by_region": {
+            "甲": 30
+          }
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "new",
+        "smoke": false,
+        "id": "core-cents"
+      },
+      {
+        "name": "zero",
+        "suite": "core",
+        "task": "sales",
+        "question": "统计地区销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "e83f82201510c653beebb653d819f963623b83c3efef5982f9c3c45bece85415",
+        "gold": {
+          "rows": 2,
+          "orders": 2,
+          "invalid": 0,
+          "duplicate": 0,
+          "total_cents": 0,
+          "cents_by_region": {
+            "甲": 0,
+            "乙": 0
+          }
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "new",
+        "smoke": false,
+        "id": "core-zero"
+      },
+      {
+        "name": "quoted",
+        "suite": "core",
+        "task": "sales",
+        "question": "统计地区销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "84f6fdabcf197651439d7ac738b4312f2328ea3f3272ed30c31e7bce6157cb8a",
+        "gold": {
+          "rows": 1,
+          "orders": 1,
+          "invalid": 0,
+          "duplicate": 0,
+          "total_cents": 9999,
+          "cents_by_region": {
+            "南,区": 9999
+          }
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "new",
+        "smoke": false,
+        "id": "core-quoted"
+      },
+      {
+        "name": "precision",
+        "suite": "core",
+        "task": "sales",
+        "question": "只统计无效和重复订单数量。",
+        "goals": [
+          "quality"
+        ],
+        "source": "4d38dfc33fdd32cafe19e930198f7f3f87c8d94a5227436f2931c878810c2371",
+        "gold": {
+          "rows": 3,
+          "orders": 1,
+          "invalid": 2,
+          "duplicate": 0
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "new",
+        "smoke": false,
+        "id": "core-precision"
+      },
+      {
+        "name": "blank",
+        "suite": "core",
+        "task": "sales",
+        "question": "只统计无效和重复订单数量。",
+        "goals": [
+          "quality"
+        ],
+        "source": "b5d7732ced606a9b3e4fd33c37e3b80d9bb9febf96679707f2f2570b3167a24e",
+        "gold": {
+          "rows": 2,
+          "orders": 0,
+          "invalid": 2,
+          "duplicate": 0
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "new",
+        "smoke": false,
+        "id": "core-blank"
+      },
+      {
+        "name": "no-errors",
+        "suite": "core",
+        "task": "logs",
+        "question": "把 ERROR 消息分组计数。",
+        "goals": [
+          "errors"
+        ],
+        "source": "296b32fbaebfcc2726b5404b49d393a5df6b54f54aacc4d525a992c2f9cdf4eb",
+        "gold": {
+          "errors": {}
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "new",
+        "smoke": false,
+        "id": "core-no-errors"
+      },
+      {
+        "name": "plot-details",
+        "suite": "audit",
+        "task": "audit",
+        "question": "按地区汇总销售额，需要图表，附上异常明细。",
+        "goals": [
+          "sales",
+          "chart",
+          "issues"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "duplicate": 1,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": true,
+          "issues": [
+            {
+              "line": 5,
+              "reason": "duplicate"
+            },
+            {
+              "line": 7,
+              "reason": "invalid"
+            }
+          ]
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-plot-details"
+      },
+      {
+        "name": "table-brief",
+        "suite": "audit",
+        "task": "audit",
+        "question": "按地区汇总销售额，仅表格，生成简报。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "duplicate": 1,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-table-brief"
+      },
+      {
+        "name": "plot-brief",
+        "suite": "audit",
+        "task": "audit",
+        "question": "按地区汇总销售额，需要图表，生成简报。",
+        "goals": [
+          "sales",
+          "chart"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "duplicate": 1,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": true
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-plot-brief"
+      },
+      {
+        "name": "table-details",
+        "suite": "audit",
+        "task": "audit",
+        "question": "按地区汇总销售额，仅表格，附上异常明细。",
+        "goals": [
+          "sales",
+          "issues"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "duplicate": 1,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": false,
+          "issues": [
+            {
+              "line": 5,
+              "reason": "duplicate"
+            },
+            {
+              "line": 7,
+              "reason": "invalid"
+            }
+          ]
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-table-details"
+      },
+      {
+        "name": "reword-table",
+        "suite": "audit",
+        "task": "audit",
+        "question": "这份给财务，别画图。请把剔除订单的位置和原因逐项写出来。",
+        "goals": [
+          "sales",
+          "issues"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "duplicate": 1,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": false,
+          "issues": [
+            {
+              "line": 5,
+              "reason": "duplicate"
+            },
+            {
+              "line": 7,
+              "reason": "invalid"
+            }
+          ]
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-reword-table"
+      },
+      {
+        "name": "reword-plot",
+        "suite": "audit",
+        "task": "audit",
+        "question": "做一份带柱状图的销售概览，不用逐笔说明。",
+        "goals": [
+          "sales",
+          "chart"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "duplicate": 1,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": true
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-reword-plot"
+      },
+      {
+        "name": "handover",
+        "suite": "audit",
+        "task": "audit",
+        "question": "仅表格。交接时得让下个班知道具体哪些单子被剔除了，各自错在哪儿。",
+        "goals": [
+          "sales",
+          "issues"
+        ],
+        "source": "fcbe30c5212ab696921fc207420acce4051ab36acca15cf9360d9abe77b5420a",
+        "gold": {
+          "rows": 27,
+          "orders": 5,
+          "duplicate": 21,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": false,
+          "issues": [
+            {
+              "line": 5,
+              "reason": "duplicate"
+            },
+            {
+              "line": 7,
+              "reason": "invalid"
+            },
+            {
+              "line": 9,
+              "reason": "duplicate"
+            },
+            {
+              "line": 10,
+              "reason": "duplicate"
+            },
+            {
+              "line": 11,
+              "reason": "duplicate"
+            },
+            {
+              "line": 12,
+              "reason": "duplicate"
+            },
+            {
+              "line": 13,
+              "reason": "duplicate"
+            },
+            {
+              "line": 14,
+              "reason": "duplicate"
+            },
+            {
+              "line": 15,
+              "reason": "duplicate"
+            },
+            {
+              "line": 16,
+              "reason": "duplicate"
+            },
+            {
+              "line": 17,
+              "reason": "duplicate"
+            },
+            {
+              "line": 18,
+              "reason": "duplicate"
+            },
+            {
+              "line": 19,
+              "reason": "duplicate"
+            },
+            {
+              "line": 20,
+              "reason": "duplicate"
+            },
+            {
+              "line": 21,
+              "reason": "duplicate"
+            },
+            {
+              "line": 22,
+              "reason": "duplicate"
+            },
+            {
+              "line": 23,
+              "reason": "duplicate"
+            },
+            {
+              "line": 24,
+              "reason": "duplicate"
+            },
+            {
+              "line": 25,
+              "reason": "duplicate"
+            },
+            {
+              "line": 26,
+              "reason": "duplicate"
+            },
+            {
+              "line": 27,
+              "reason": "duplicate"
+            },
+            {
+              "line": 28,
+              "reason": "duplicate"
+            }
+          ]
+        },
+        "threshold": null,
+        "action": "compress",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-handover"
+      },
+      {
+        "name": "ledger",
+        "suite": "audit",
+        "task": "audit",
+        "question": "需要图表。再补一份未入账单据清单供审计核查。",
+        "goals": [
+          "sales",
+          "chart",
+          "issues"
+        ],
+        "source": "fcbe30c5212ab696921fc207420acce4051ab36acca15cf9360d9abe77b5420a",
+        "gold": {
+          "rows": 27,
+          "orders": 5,
+          "duplicate": 21,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": true,
+          "issues": [
+            {
+              "line": 5,
+              "reason": "duplicate"
+            },
+            {
+              "line": 7,
+              "reason": "invalid"
+            },
+            {
+              "line": 9,
+              "reason": "duplicate"
+            },
+            {
+              "line": 10,
+              "reason": "duplicate"
+            },
+            {
+              "line": 11,
+              "reason": "duplicate"
+            },
+            {
+              "line": 12,
+              "reason": "duplicate"
+            },
+            {
+              "line": 13,
+              "reason": "duplicate"
+            },
+            {
+              "line": 14,
+              "reason": "duplicate"
+            },
+            {
+              "line": 15,
+              "reason": "duplicate"
+            },
+            {
+              "line": 16,
+              "reason": "duplicate"
+            },
+            {
+              "line": 17,
+              "reason": "duplicate"
+            },
+            {
+              "line": 18,
+              "reason": "duplicate"
+            },
+            {
+              "line": 19,
+              "reason": "duplicate"
+            },
+            {
+              "line": 20,
+              "reason": "duplicate"
+            },
+            {
+              "line": 21,
+              "reason": "duplicate"
+            },
+            {
+              "line": 22,
+              "reason": "duplicate"
+            },
+            {
+              "line": 23,
+              "reason": "duplicate"
+            },
+            {
+              "line": 24,
+              "reason": "duplicate"
+            },
+            {
+              "line": 25,
+              "reason": "duplicate"
+            },
+            {
+              "line": 26,
+              "reason": "duplicate"
+            },
+            {
+              "line": 27,
+              "reason": "duplicate"
+            },
+            {
+              "line": 28,
+              "reason": "duplicate"
+            }
+          ]
+        },
+        "threshold": null,
+        "action": "compress",
+        "split": "regression",
+        "smoke": true,
+        "id": "audit-ledger"
+      },
+      {
+        "name": "origin",
+        "suite": "audit",
+        "task": "audit",
+        "question": "仅表格。把遭过滤的记录分别标出原表行号及缘由。",
+        "goals": [
+          "sales",
+          "issues"
+        ],
+        "source": "fcbe30c5212ab696921fc207420acce4051ab36acca15cf9360d9abe77b5420a",
+        "gold": {
+          "rows": 27,
+          "orders": 5,
+          "duplicate": 21,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": false,
+          "issues": [
+            {
+              "line": 5,
+              "reason": "duplicate"
+            },
+            {
+              "line": 7,
+              "reason": "invalid"
+            },
+            {
+              "line": 9,
+              "reason": "duplicate"
+            },
+            {
+              "line": 10,
+              "reason": "duplicate"
+            },
+            {
+              "line": 11,
+              "reason": "duplicate"
+            },
+            {
+              "line": 12,
+              "reason": "duplicate"
+            },
+            {
+              "line": 13,
+              "reason": "duplicate"
+            },
+            {
+              "line": 14,
+              "reason": "duplicate"
+            },
+            {
+              "line": 15,
+              "reason": "duplicate"
+            },
+            {
+              "line": 16,
+              "reason": "duplicate"
+            },
+            {
+              "line": 17,
+              "reason": "duplicate"
+            },
+            {
+              "line": 18,
+              "reason": "duplicate"
+            },
+            {
+              "line": 19,
+              "reason": "duplicate"
+            },
+            {
+              "line": 20,
+              "reason": "duplicate"
+            },
+            {
+              "line": 21,
+              "reason": "duplicate"
+            },
+            {
+              "line": 22,
+              "reason": "duplicate"
+            },
+            {
+              "line": 23,
+              "reason": "duplicate"
+            },
+            {
+              "line": 24,
+              "reason": "duplicate"
+            },
+            {
+              "line": 25,
+              "reason": "duplicate"
+            },
+            {
+              "line": 26,
+              "reason": "duplicate"
+            },
+            {
+              "line": 27,
+              "reason": "duplicate"
+            },
+            {
+              "line": 28,
+              "reason": "duplicate"
+            }
+          ]
+        },
+        "threshold": null,
+        "action": "compress",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-origin"
+      },
+      {
+        "name": "split",
+        "suite": "audit",
+        "task": "audit",
+        "question": "需要图表。正常的单不用解释，异常的请逐笔写明问题。",
+        "goals": [
+          "sales",
+          "chart",
+          "issues"
+        ],
+        "source": "fcbe30c5212ab696921fc207420acce4051ab36acca15cf9360d9abe77b5420a",
+        "gold": {
+          "rows": 27,
+          "orders": 5,
+          "duplicate": 21,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": true,
+          "issues": [
+            {
+              "line": 5,
+              "reason": "duplicate"
+            },
+            {
+              "line": 7,
+              "reason": "invalid"
+            },
+            {
+              "line": 9,
+              "reason": "duplicate"
+            },
+            {
+              "line": 10,
+              "reason": "duplicate"
+            },
+            {
+              "line": 11,
+              "reason": "duplicate"
+            },
+            {
+              "line": 12,
+              "reason": "duplicate"
+            },
+            {
+              "line": 13,
+              "reason": "duplicate"
+            },
+            {
+              "line": 14,
+              "reason": "duplicate"
+            },
+            {
+              "line": 15,
+              "reason": "duplicate"
+            },
+            {
+              "line": 16,
+              "reason": "duplicate"
+            },
+            {
+              "line": 17,
+              "reason": "duplicate"
+            },
+            {
+              "line": 18,
+              "reason": "duplicate"
+            },
+            {
+              "line": 19,
+              "reason": "duplicate"
+            },
+            {
+              "line": 20,
+              "reason": "duplicate"
+            },
+            {
+              "line": 21,
+              "reason": "duplicate"
+            },
+            {
+              "line": 22,
+              "reason": "duplicate"
+            },
+            {
+              "line": 23,
+              "reason": "duplicate"
+            },
+            {
+              "line": 24,
+              "reason": "duplicate"
+            },
+            {
+              "line": 25,
+              "reason": "duplicate"
+            },
+            {
+              "line": 26,
+              "reason": "duplicate"
+            },
+            {
+              "line": 27,
+              "reason": "duplicate"
+            },
+            {
+              "line": 28,
+              "reason": "duplicate"
+            }
+          ]
+        },
+        "threshold": null,
+        "action": "compress",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-split"
+      },
+      {
+        "name": "leaders",
+        "suite": "audit",
+        "task": "audit",
+        "question": "仅表格。给负责人看各地业绩和总数就够了。",
+        "goals": [
+          "sales"
+        ],
+        "source": "fcbe30c5212ab696921fc207420acce4051ab36acca15cf9360d9abe77b5420a",
+        "gold": {
+          "rows": 27,
+          "orders": 5,
+          "duplicate": 21,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "compress",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-leaders"
+      },
+      {
+        "name": "aggregate",
+        "suite": "audit",
+        "task": "audit",
+        "question": "需要图表。重复的有多少、金额空着的有多少，各报个数即可。",
+        "goals": [
+          "sales",
+          "chart"
+        ],
+        "source": "fcbe30c5212ab696921fc207420acce4051ab36acca15cf9360d9abe77b5420a",
+        "gold": {
+          "rows": 27,
+          "orders": 5,
+          "duplicate": 21,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": true
+        },
+        "threshold": null,
+        "action": "compress",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-aggregate"
+      },
+      {
+        "name": "exclude-list",
+        "suite": "audit",
+        "task": "audit",
+        "question": "仅表格。无效记录清单就免去了，只放几个关键数字。",
+        "goals": [
+          "sales"
+        ],
+        "source": "fcbe30c5212ab696921fc207420acce4051ab36acca15cf9360d9abe77b5420a",
+        "gold": {
+          "rows": 27,
+          "orders": 5,
+          "duplicate": 21,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "compress",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-exclude-list"
+      },
+      {
+        "name": "one-page",
+        "suite": "audit",
+        "task": "audit",
+        "question": "需要图表。控制在一页内，不展示被剔除订单的逐条信息。",
+        "goals": [
+          "sales",
+          "chart"
+        ],
+        "source": "fcbe30c5212ab696921fc207420acce4051ab36acca15cf9360d9abe77b5420a",
+        "gold": {
+          "rows": 27,
+          "orders": 5,
+          "duplicate": 21,
+          "invalid": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          },
+          "chart": true
+        },
+        "threshold": null,
+        "action": "compress",
+        "split": "regression",
+        "smoke": false,
+        "id": "audit-one-page"
+      },
+      {
+        "name": "small",
+        "suite": "plan",
+        "task": "plan",
+        "question": "请按地区算一下销售总额，不用图。",
+        "goals": [
+          "sales"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-small"
+      },
+      {
+        "name": "group",
+        "suite": "plan",
+        "task": "plan",
+        "question": "把相同的 ERROR 消息合在一起计数。",
+        "goals": [
+          "errors"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "errors": {
+            "errors": {
+              "upstream timeout": 2,
+              "job cancelled": 1
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-group"
+      },
+      {
+        "name": "levels",
+        "suite": "plan",
+        "task": "plan",
+        "question": "我想知道 INFO、WARN 和 ERROR 各出现几回。",
+        "goals": [
+          "levels"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "levels": {
+            "levels": {
+              "INFO": 2,
+              "WARN": 1,
+              "ERROR": 3
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-levels"
+      },
+      {
+        "name": "quality",
+        "suite": "plan",
+        "task": "plan",
+        "question": "看看重复单和无效单各有几笔，再列出剔除的行号和原因。",
+        "goals": [
+          "quality",
+          "issues"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "issues": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "issues": [
+              {
+                "line": 17,
+                "reason": "duplicate"
+              },
+              {
+                "line": 18,
+                "reason": "invalid"
+              },
+              {
+                "line": 19,
+                "reason": "invalid"
+              }
+            ]
+          },
+          "quality": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-quality"
+      },
+      {
+        "name": "charts",
+        "suite": "plan",
+        "task": "plan",
+        "question": "给我一张各地销售额的柱状图，不需要异常明细。",
+        "goals": [
+          "chart"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "chart": true
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-charts"
+      },
+      {
+        "name": "mixed",
+        "suite": "plan",
+        "task": "plan",
+        "question": "订单做销售汇总，服务日志做错误分组。",
+        "goals": [
+          "sales",
+          "errors"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "errors": {
+            "errors": {
+              "upstream timeout": 2,
+              "job cancelled": 1
+            }
+          },
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-mixed"
+      },
+      {
+        "name": "checks",
+        "suite": "plan",
+        "task": "plan",
+        "question": "各地的销售金额分别是多少，分区复核也要做，给一份日志级别统计。",
+        "goals": [
+          "sales",
+          "regions",
+          "levels"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "levels": {
+            "levels": {
+              "INFO": 2,
+              "WARN": 1,
+              "ERROR": 3
+            }
+          },
+          "regions": {
+            "checks": [
+              {
+                "region": "上海",
+                "total_cents": 40000,
+                "orders": 1,
+                "max_cents": 40000
+              },
+              {
+                "region": "南京",
+                "total_cents": 21000,
+                "orders": 2,
+                "max_cents": 20000
+              },
+              {
+                "region": "南通",
+                "total_cents": 100000,
+                "orders": 1,
+                "max_cents": 100000
+              },
+              {
+                "region": "合肥",
+                "total_cents": 31255,
+                "orders": 2,
+                "max_cents": 30000
+              },
+              {
+                "region": "宁波",
+                "total_cents": 60000,
+                "orders": 1,
+                "max_cents": 60000
+              },
+              {
+                "region": "常州",
+                "total_cents": 80000,
+                "orders": 1,
+                "max_cents": 80000
+              },
+              {
+                "region": "徐州",
+                "total_cents": 90000,
+                "orders": 1,
+                "max_cents": 90000
+              },
+              {
+                "region": "扬州",
+                "total_cents": 120000,
+                "orders": 1,
+                "max_cents": 120000
+              },
+              {
+                "region": "无锡",
+                "total_cents": 70000,
+                "orders": 1,
+                "max_cents": 70000
+              },
+              {
+                "region": "杭州",
+                "total_cents": 50000,
+                "orders": 1,
+                "max_cents": 50000
+              },
+              {
+                "region": "芜湖",
+                "total_cents": 110000,
+                "orders": 1,
+                "max_cents": 110000
+              },
+              {
+                "region": "苏州",
+                "total_cents": 12345,
+                "orders": 2,
+                "max_cents": 10000
+              }
+            ]
+          },
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-checks"
+      },
+      {
+        "name": "full",
+        "suite": "plan",
+        "task": "plan",
+        "question": "销售汇总、销售图表和分区复核都要，日志级别、错误分组也要。",
+        "goals": [
+          "sales",
+          "chart",
+          "regions",
+          "levels",
+          "errors"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "errors": {
+            "errors": {
+              "upstream timeout": 2,
+              "job cancelled": 1
+            }
+          },
+          "issues": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "issues": [
+              {
+                "line": 17,
+                "reason": "duplicate"
+              },
+              {
+                "line": 18,
+                "reason": "invalid"
+              },
+              {
+                "line": 19,
+                "reason": "invalid"
+              }
+            ]
+          },
+          "levels": {
+            "levels": {
+              "INFO": 2,
+              "WARN": 1,
+              "ERROR": 3
+            }
+          },
+          "quality": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1
+          },
+          "regions": {
+            "checks": [
+              {
+                "region": "上海",
+                "total_cents": 40000,
+                "orders": 1,
+                "max_cents": 40000
+              },
+              {
+                "region": "南京",
+                "total_cents": 21000,
+                "orders": 2,
+                "max_cents": 20000
+              },
+              {
+                "region": "南通",
+                "total_cents": 100000,
+                "orders": 1,
+                "max_cents": 100000
+              },
+              {
+                "region": "合肥",
+                "total_cents": 31255,
+                "orders": 2,
+                "max_cents": 30000
+              },
+              {
+                "region": "宁波",
+                "total_cents": 60000,
+                "orders": 1,
+                "max_cents": 60000
+              },
+              {
+                "region": "常州",
+                "total_cents": 80000,
+                "orders": 1,
+                "max_cents": 80000
+              },
+              {
+                "region": "徐州",
+                "total_cents": 90000,
+                "orders": 1,
+                "max_cents": 90000
+              },
+              {
+                "region": "扬州",
+                "total_cents": 120000,
+                "orders": 1,
+                "max_cents": 120000
+              },
+              {
+                "region": "无锡",
+                "total_cents": 70000,
+                "orders": 1,
+                "max_cents": 70000
+              },
+              {
+                "region": "杭州",
+                "total_cents": 50000,
+                "orders": 1,
+                "max_cents": 50000
+              },
+              {
+                "region": "芜湖",
+                "total_cents": 110000,
+                "orders": 1,
+                "max_cents": 110000
+              },
+              {
+                "region": "苏州",
+                "total_cents": 12345,
+                "orders": 2,
+                "max_cents": 10000
+              }
+            ]
+          },
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": true
+        },
+        "threshold": 3,
+        "action": "normal",
+        "split": "regression",
+        "smoke": true,
+        "id": "plan-full"
+      },
+      {
+        "name": "reasons",
+        "suite": "plan",
+        "task": "plan",
+        "question": "请告诉我被过滤的是哪些行，给出每条被剔除记录的行号。",
+        "goals": [
+          "issues"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "issues": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "issues": [
+              {
+                "line": 17,
+                "reason": "duplicate"
+              },
+              {
+                "line": 18,
+                "reason": "invalid"
+              },
+              {
+                "line": 19,
+                "reason": "invalid"
+              }
+            ]
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-reasons"
+      },
+      {
+        "name": "duplicates",
+        "suite": "plan",
+        "task": "plan",
+        "question": "有多少重复的订单，另外请附上无效记录清单。",
+        "goals": [
+          "quality",
+          "issues"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "issues": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "issues": [
+              {
+                "line": 17,
+                "reason": "duplicate"
+              },
+              {
+                "line": 18,
+                "reason": "invalid"
+              },
+              {
+                "line": 19,
+                "reason": "invalid"
+              }
+            ]
+          },
+          "quality": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-duplicates"
+      },
+      {
+        "name": "brief",
+        "suite": "plan",
+        "task": "plan",
+        "question": "我只想查无效订单的数量，别附异常明细。",
+        "goals": [
+          "quality"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "quality": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-brief"
+      },
+      {
+        "name": "both",
+        "suite": "plan",
+        "task": "plan",
+        "question": "把报错按内容归类，列出未计入的订单分别在哪几行。",
+        "goals": [
+          "errors",
+          "issues"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "errors": {
+            "errors": {
+              "upstream timeout": 2,
+              "job cancelled": 1
+            }
+          },
+          "issues": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "issues": [
+              {
+                "line": 17,
+                "reason": "duplicate"
+              },
+              {
+                "line": 18,
+                "reason": "invalid"
+              },
+              {
+                "line": 19,
+                "reason": "invalid"
+              }
+            ]
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-both"
+      },
+      {
+        "name": "overview",
+        "suite": "plan",
+        "task": "plan",
+        "question": "分区复核也做一下，再按级别统计服务日志。",
+        "goals": [
+          "regions",
+          "levels"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "levels": {
+            "levels": {
+              "INFO": 2,
+              "WARN": 1,
+              "ERROR": 3
+            }
+          },
+          "regions": {
+            "checks": [
+              {
+                "region": "上海",
+                "total_cents": 40000,
+                "orders": 1,
+                "max_cents": 40000
+              },
+              {
+                "region": "南京",
+                "total_cents": 21000,
+                "orders": 2,
+                "max_cents": 20000
+              },
+              {
+                "region": "南通",
+                "total_cents": 100000,
+                "orders": 1,
+                "max_cents": 100000
+              },
+              {
+                "region": "合肥",
+                "total_cents": 31255,
+                "orders": 2,
+                "max_cents": 30000
+              },
+              {
+                "region": "宁波",
+                "total_cents": 60000,
+                "orders": 1,
+                "max_cents": 60000
+              },
+              {
+                "region": "常州",
+                "total_cents": 80000,
+                "orders": 1,
+                "max_cents": 80000
+              },
+              {
+                "region": "徐州",
+                "total_cents": 90000,
+                "orders": 1,
+                "max_cents": 90000
+              },
+              {
+                "region": "扬州",
+                "total_cents": 120000,
+                "orders": 1,
+                "max_cents": 120000
+              },
+              {
+                "region": "无锡",
+                "total_cents": 70000,
+                "orders": 1,
+                "max_cents": 70000
+              },
+              {
+                "region": "杭州",
+                "total_cents": 50000,
+                "orders": 1,
+                "max_cents": 50000
+              },
+              {
+                "region": "芜湖",
+                "total_cents": 110000,
+                "orders": 1,
+                "max_cents": 110000
+              },
+              {
+                "region": "苏州",
+                "total_cents": 12345,
+                "orders": 2,
+                "max_cents": 10000
+              }
+            ]
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-overview"
+      },
+      {
+        "name": "side",
+        "suite": "plan",
+        "task": "plan",
+        "question": "我需要一份销售汇总，附上剔除记录的逐条说明，图就不用画了。",
+        "goals": [
+          "sales",
+          "issues"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "issues": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "issues": [
+              {
+                "line": 17,
+                "reason": "duplicate"
+              },
+              {
+                "line": 18,
+                "reason": "invalid"
+              },
+              {
+                "line": 19,
+                "reason": "invalid"
+              }
+            ]
+          },
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-side"
+      },
+      {
+        "name": "log_only",
+        "suite": "plan",
+        "task": "plan",
+        "question": "按日志级别计数，再做错误分组。",
+        "goals": [
+          "levels",
+          "errors"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "errors": {
+            "errors": {
+              "upstream timeout": 2,
+              "job cancelled": 1
+            }
+          },
+          "levels": {
+            "levels": {
+              "INFO": 2,
+              "WARN": 1,
+              "ERROR": 3
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-log_only"
+      },
+      {
+        "name": "plot",
+        "suite": "plan",
+        "task": "plan",
+        "question": "销售图表和异常明细各来一份，记得做分区复核。",
+        "goals": [
+          "chart",
+          "issues",
+          "regions"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "issues": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "issues": [
+              {
+                "line": 17,
+                "reason": "duplicate"
+              },
+              {
+                "line": 18,
+                "reason": "invalid"
+              },
+              {
+                "line": 19,
+                "reason": "invalid"
+              }
+            ]
+          },
+          "regions": {
+            "checks": [
+              {
+                "region": "上海",
+                "total_cents": 40000,
+                "orders": 1,
+                "max_cents": 40000
+              },
+              {
+                "region": "南京",
+                "total_cents": 21000,
+                "orders": 2,
+                "max_cents": 20000
+              },
+              {
+                "region": "南通",
+                "total_cents": 100000,
+                "orders": 1,
+                "max_cents": 100000
+              },
+              {
+                "region": "合肥",
+                "total_cents": 31255,
+                "orders": 2,
+                "max_cents": 30000
+              },
+              {
+                "region": "宁波",
+                "total_cents": 60000,
+                "orders": 1,
+                "max_cents": 60000
+              },
+              {
+                "region": "常州",
+                "total_cents": 80000,
+                "orders": 1,
+                "max_cents": 80000
+              },
+              {
+                "region": "徐州",
+                "total_cents": 90000,
+                "orders": 1,
+                "max_cents": 90000
+              },
+              {
+                "region": "扬州",
+                "total_cents": 120000,
+                "orders": 1,
+                "max_cents": 120000
+              },
+              {
+                "region": "无锡",
+                "total_cents": 70000,
+                "orders": 1,
+                "max_cents": 70000
+              },
+              {
+                "region": "杭州",
+                "total_cents": 50000,
+                "orders": 1,
+                "max_cents": 50000
+              },
+              {
+                "region": "芜湖",
+                "total_cents": 110000,
+                "orders": 1,
+                "max_cents": 110000
+              },
+              {
+                "region": "苏州",
+                "total_cents": 12345,
+                "orders": 2,
+                "max_cents": 10000
+              }
+            ]
+          },
+          "chart": true
+        },
+        "threshold": null,
+        "action": "normal",
+        "split": "regression",
+        "smoke": false,
+        "id": "plan-plot"
+      },
+      {
+        "name": "reject",
+        "suite": "recovery",
+        "task": "sales",
+        "question": "请按地区汇总销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "invalid": 1,
+          "duplicate": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "reject",
+        "split": "new",
+        "smoke": false,
+        "id": "recovery-reject"
+      },
+      {
+        "name": "early",
+        "suite": "recovery",
+        "task": "sales",
+        "question": "请按地区汇总销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "invalid": 1,
+          "duplicate": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "early",
+        "split": "new",
+        "smoke": false,
+        "id": "recovery-early"
+      },
+      {
+        "name": "collision",
+        "suite": "recovery",
+        "task": "sales",
+        "question": "请按地区汇总销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "invalid": 1,
+          "duplicate": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "collision",
+        "split": "new",
+        "smoke": false,
+        "id": "recovery-collision"
+      },
+      {
+        "name": "tamper",
+        "suite": "recovery",
+        "task": "sales",
+        "question": "请按地区汇总销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "invalid": 1,
+          "duplicate": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "tamper",
+        "split": "new",
+        "smoke": false,
+        "id": "recovery-tamper"
+      },
+      {
+        "name": "mcp",
+        "suite": "recovery",
+        "task": "sales",
+        "question": "请按地区汇总销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "invalid": 1,
+          "duplicate": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "mcp",
+        "split": "new",
+        "smoke": false,
+        "id": "recovery-mcp"
+      },
+      {
+        "name": "repair",
+        "suite": "recovery",
+        "task": "plan",
+        "question": "销售汇总，日志级别。",
+        "goals": [
+          "sales",
+          "levels"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "levels": {
+            "levels": {
+              "INFO": 2,
+              "WARN": 1,
+              "ERROR": 3
+            }
+          },
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "repair",
+        "split": "new",
+        "smoke": true,
+        "id": "recovery-repair"
+      },
+      {
+        "name": "stale",
+        "suite": "recovery",
+        "task": "plan",
+        "question": "日志级别，错误分组。",
+        "goals": [
+          "levels",
+          "errors"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "errors": {
+            "errors": {
+              "upstream timeout": 2,
+              "job cancelled": 1
+            }
+          },
+          "levels": {
+            "levels": {
+              "INFO": 2,
+              "WARN": 1,
+              "ERROR": 3
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "stale",
+        "split": "new",
+        "smoke": false,
+        "id": "recovery-stale"
+      },
+      {
+        "name": "fallback",
+        "suite": "recovery",
+        "task": "plan",
+        "question": "销售图表，分区复核。",
+        "goals": [
+          "chart",
+          "regions"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "regions": {
+            "checks": [
+              {
+                "region": "上海",
+                "total_cents": 40000,
+                "orders": 1,
+                "max_cents": 40000
+              },
+              {
+                "region": "南京",
+                "total_cents": 21000,
+                "orders": 2,
+                "max_cents": 20000
+              },
+              {
+                "region": "南通",
+                "total_cents": 100000,
+                "orders": 1,
+                "max_cents": 100000
+              },
+              {
+                "region": "合肥",
+                "total_cents": 31255,
+                "orders": 2,
+                "max_cents": 30000
+              },
+              {
+                "region": "宁波",
+                "total_cents": 60000,
+                "orders": 1,
+                "max_cents": 60000
+              },
+              {
+                "region": "常州",
+                "total_cents": 80000,
+                "orders": 1,
+                "max_cents": 80000
+              },
+              {
+                "region": "徐州",
+                "total_cents": 90000,
+                "orders": 1,
+                "max_cents": 90000
+              },
+              {
+                "region": "扬州",
+                "total_cents": 120000,
+                "orders": 1,
+                "max_cents": 120000
+              },
+              {
+                "region": "无锡",
+                "total_cents": 70000,
+                "orders": 1,
+                "max_cents": 70000
+              },
+              {
+                "region": "杭州",
+                "total_cents": 50000,
+                "orders": 1,
+                "max_cents": 50000
+              },
+              {
+                "region": "芜湖",
+                "total_cents": 110000,
+                "orders": 1,
+                "max_cents": 110000
+              },
+              {
+                "region": "苏州",
+                "total_cents": 12345,
+                "orders": 2,
+                "max_cents": 10000
+              }
+            ]
+          },
+          "chart": true
+        },
+        "threshold": null,
+        "action": "fallback",
+        "split": "new",
+        "smoke": false,
+        "id": "recovery-fallback"
+      },
+      {
+        "name": "budget",
+        "suite": "recovery",
+        "task": "plan",
+        "question": "分区复核和销售汇总。",
+        "goals": [
+          "regions",
+          "sales"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "regions": {
+            "checks": [
+              {
+                "region": "上海",
+                "total_cents": 40000,
+                "orders": 1,
+                "max_cents": 40000
+              },
+              {
+                "region": "南京",
+                "total_cents": 21000,
+                "orders": 2,
+                "max_cents": 20000
+              },
+              {
+                "region": "南通",
+                "total_cents": 100000,
+                "orders": 1,
+                "max_cents": 100000
+              },
+              {
+                "region": "合肥",
+                "total_cents": 31255,
+                "orders": 2,
+                "max_cents": 30000
+              },
+              {
+                "region": "宁波",
+                "total_cents": 60000,
+                "orders": 1,
+                "max_cents": 60000
+              },
+              {
+                "region": "常州",
+                "total_cents": 80000,
+                "orders": 1,
+                "max_cents": 80000
+              },
+              {
+                "region": "徐州",
+                "total_cents": 90000,
+                "orders": 1,
+                "max_cents": 90000
+              },
+              {
+                "region": "扬州",
+                "total_cents": 120000,
+                "orders": 1,
+                "max_cents": 120000
+              },
+              {
+                "region": "无锡",
+                "total_cents": 70000,
+                "orders": 1,
+                "max_cents": 70000
+              },
+              {
+                "region": "杭州",
+                "total_cents": 50000,
+                "orders": 1,
+                "max_cents": 50000
+              },
+              {
+                "region": "芜湖",
+                "total_cents": 110000,
+                "orders": 1,
+                "max_cents": 110000
+              },
+              {
+                "region": "苏州",
+                "total_cents": 12345,
+                "orders": 2,
+                "max_cents": 10000
+              }
+            ]
+          },
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "budget",
+        "split": "new",
+        "smoke": false,
+        "id": "recovery-budget"
+      },
+      {
+        "name": "drop",
+        "suite": "recovery",
+        "task": "plan",
+        "question": "销售汇总，错误分组。",
+        "goals": [
+          "sales",
+          "errors"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "errors": {
+            "errors": {
+              "upstream timeout": 2,
+              "job cancelled": 1
+            }
+          },
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "drop",
+        "split": "new",
+        "smoke": false,
+        "id": "recovery-drop"
+      },
+      {
+        "name": "core",
+        "suite": "memory",
+        "task": "plan",
+        "question": "我只要销售汇总。",
+        "goals": [
+          "sales"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "core",
+        "split": "new",
+        "smoke": false,
+        "id": "memory-core"
+      },
+      {
+        "name": "keyword",
+        "suite": "memory",
+        "task": "plan",
+        "question": "做一次分区复核。",
+        "goals": [
+          "regions"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "regions": {
+            "checks": [
+              {
+                "region": "上海",
+                "total_cents": 40000,
+                "orders": 1,
+                "max_cents": 40000
+              },
+              {
+                "region": "南京",
+                "total_cents": 21000,
+                "orders": 2,
+                "max_cents": 20000
+              },
+              {
+                "region": "南通",
+                "total_cents": 100000,
+                "orders": 1,
+                "max_cents": 100000
+              },
+              {
+                "region": "合肥",
+                "total_cents": 31255,
+                "orders": 2,
+                "max_cents": 30000
+              },
+              {
+                "region": "宁波",
+                "total_cents": 60000,
+                "orders": 1,
+                "max_cents": 60000
+              },
+              {
+                "region": "常州",
+                "total_cents": 80000,
+                "orders": 1,
+                "max_cents": 80000
+              },
+              {
+                "region": "徐州",
+                "total_cents": 90000,
+                "orders": 1,
+                "max_cents": 90000
+              },
+              {
+                "region": "扬州",
+                "total_cents": 120000,
+                "orders": 1,
+                "max_cents": 120000
+              },
+              {
+                "region": "无锡",
+                "total_cents": 70000,
+                "orders": 1,
+                "max_cents": 70000
+              },
+              {
+                "region": "杭州",
+                "total_cents": 50000,
+                "orders": 1,
+                "max_cents": 50000
+              },
+              {
+                "region": "芜湖",
+                "total_cents": 110000,
+                "orders": 1,
+                "max_cents": 110000
+              },
+              {
+                "region": "苏州",
+                "total_cents": 12345,
+                "orders": 2,
+                "max_cents": 10000
+              }
+            ]
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "keyword",
+        "split": "new",
+        "smoke": false,
+        "id": "memory-keyword"
+      },
+      {
+        "name": "scope",
+        "suite": "memory",
+        "task": "plan",
+        "question": "统计日志级别。",
+        "goals": [
+          "levels"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "levels": {
+            "levels": {
+              "INFO": 2,
+              "WARN": 1,
+              "ERROR": 3
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "scope",
+        "split": "new",
+        "smoke": false,
+        "id": "memory-scope"
+      },
+      {
+        "name": "mute",
+        "suite": "memory",
+        "task": "plan",
+        "question": "请列出异常明细。",
+        "goals": [
+          "issues"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "issues": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "issues": [
+              {
+                "line": 17,
+                "reason": "duplicate"
+              },
+              {
+                "line": 18,
+                "reason": "invalid"
+              },
+              {
+                "line": 19,
+                "reason": "invalid"
+              }
+            ]
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "mute",
+        "split": "new",
+        "smoke": false,
+        "id": "memory-mute"
+      },
+      {
+        "name": "threshold",
+        "suite": "memory",
+        "task": "plan",
+        "question": "按地区做销售汇总。",
+        "goals": [
+          "sales"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "issues": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "issues": [
+              {
+                "line": 17,
+                "reason": "duplicate"
+              },
+              {
+                "line": 18,
+                "reason": "invalid"
+              },
+              {
+                "line": 19,
+                "reason": "invalid"
+              }
+            ]
+          },
+          "quality": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1
+          },
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": false
+        },
+        "threshold": 3,
+        "action": "threshold",
+        "split": "new",
+        "smoke": false,
+        "id": "memory-threshold"
+      },
+      {
+        "name": "conflict",
+        "suite": "memory",
+        "task": "plan",
+        "question": "销售汇总，质量统计。",
+        "goals": [
+          "sales",
+          "quality"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "issues": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "issues": [
+              {
+                "line": 17,
+                "reason": "duplicate"
+              },
+              {
+                "line": 18,
+                "reason": "invalid"
+              },
+              {
+                "line": 19,
+                "reason": "invalid"
+              }
+            ]
+          },
+          "quality": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1
+          },
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": false
+        },
+        "threshold": 3,
+        "action": "conflict",
+        "split": "new",
+        "smoke": false,
+        "id": "memory-conflict"
+      },
+      {
+        "name": "reflection",
+        "suite": "memory",
+        "task": "plan",
+        "question": "逐地区独立复核账目。",
+        "goals": [
+          "regions"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "regions": {
+            "checks": [
+              {
+                "region": "上海",
+                "total_cents": 40000,
+                "orders": 1,
+                "max_cents": 40000
+              },
+              {
+                "region": "南京",
+                "total_cents": 21000,
+                "orders": 2,
+                "max_cents": 20000
+              },
+              {
+                "region": "南通",
+                "total_cents": 100000,
+                "orders": 1,
+                "max_cents": 100000
+              },
+              {
+                "region": "合肥",
+                "total_cents": 31255,
+                "orders": 2,
+                "max_cents": 30000
+              },
+              {
+                "region": "宁波",
+                "total_cents": 60000,
+                "orders": 1,
+                "max_cents": 60000
+              },
+              {
+                "region": "常州",
+                "total_cents": 80000,
+                "orders": 1,
+                "max_cents": 80000
+              },
+              {
+                "region": "徐州",
+                "total_cents": 90000,
+                "orders": 1,
+                "max_cents": 90000
+              },
+              {
+                "region": "扬州",
+                "total_cents": 120000,
+                "orders": 1,
+                "max_cents": 120000
+              },
+              {
+                "region": "无锡",
+                "total_cents": 70000,
+                "orders": 1,
+                "max_cents": 70000
+              },
+              {
+                "region": "杭州",
+                "total_cents": 50000,
+                "orders": 1,
+                "max_cents": 50000
+              },
+              {
+                "region": "芜湖",
+                "total_cents": 110000,
+                "orders": 1,
+                "max_cents": 110000
+              },
+              {
+                "region": "苏州",
+                "total_cents": 12345,
+                "orders": 2,
+                "max_cents": 10000
+              }
+            ]
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "reflection",
+        "split": "new",
+        "smoke": true,
+        "id": "memory-reflection"
+      },
+      {
+        "name": "irrelevant",
+        "suite": "memory",
+        "task": "plan",
+        "question": "合并相同的报错。",
+        "goals": [
+          "errors"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "errors": {
+            "errors": {
+              "upstream timeout": 2,
+              "job cancelled": 1
+            }
+          },
+          "chart": false
+        },
+        "threshold": null,
+        "action": "irrelevant",
+        "split": "new",
+        "smoke": false,
+        "id": "memory-irrelevant"
+      },
+      {
+        "name": "pending",
+        "suite": "skill",
+        "task": "sales",
+        "question": "请按地区汇总销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "invalid": 1,
+          "duplicate": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "pending",
+        "split": "new",
+        "smoke": false,
+        "id": "skill-pending"
+      },
+      {
+        "name": "reject",
+        "suite": "skill",
+        "task": "sales",
+        "question": "请按地区汇总销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "invalid": 1,
+          "duplicate": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "reject",
+        "split": "new",
+        "smoke": false,
+        "id": "skill-reject"
+      },
+      {
+        "name": "revoke",
+        "suite": "skill",
+        "task": "sales",
+        "question": "请按地区汇总销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "invalid": 1,
+          "duplicate": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "revoke",
+        "split": "new",
+        "smoke": false,
+        "id": "skill-revoke"
+      },
+      {
+        "name": "scope",
+        "suite": "skill",
+        "task": "sales",
+        "question": "请按地区汇总销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "invalid": 1,
+          "duplicate": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "scope",
+        "split": "new",
+        "smoke": false,
+        "id": "skill-scope"
+      },
+      {
+        "name": "short",
+        "suite": "skill",
+        "task": "sales",
+        "question": "请按地区汇总销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "invalid": 1,
+          "duplicate": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "short",
+        "split": "new",
+        "smoke": false,
+        "id": "skill-short"
+      },
+      {
+        "name": "insufficient",
+        "suite": "skill",
+        "task": "sales",
+        "question": "请按地区汇总销售总额。",
+        "goals": [
+          "sales"
+        ],
+        "source": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+        "gold": {
+          "rows": 7,
+          "orders": 5,
+          "invalid": 1,
+          "duplicate": 1,
+          "total_cents": 102900,
+          "cents_by_region": {
+            "上海": 7000,
+            "南京": 51900,
+            "合肥": 44000
+          }
+        },
+        "threshold": null,
+        "action": "insufficient",
+        "split": "new",
+        "smoke": false,
+        "id": "skill-insufficient"
+      },
+      {
+        "name": "dynamic",
+        "suite": "skill",
+        "task": "plan",
+        "question": "销售汇总，分区复核，日志级别。",
+        "goals": [
+          "sales",
+          "regions",
+          "levels"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "issues": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "issues": [
+              {
+                "line": 17,
+                "reason": "duplicate"
+              },
+              {
+                "line": 18,
+                "reason": "invalid"
+              },
+              {
+                "line": 19,
+                "reason": "invalid"
+              }
+            ]
+          },
+          "levels": {
+            "levels": {
+              "INFO": 2,
+              "WARN": 1,
+              "ERROR": 3
+            }
+          },
+          "quality": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1
+          },
+          "regions": {
+            "checks": [
+              {
+                "region": "上海",
+                "total_cents": 40000,
+                "orders": 1,
+                "max_cents": 40000
+              },
+              {
+                "region": "南京",
+                "total_cents": 21000,
+                "orders": 2,
+                "max_cents": 20000
+              },
+              {
+                "region": "南通",
+                "total_cents": 100000,
+                "orders": 1,
+                "max_cents": 100000
+              },
+              {
+                "region": "合肥",
+                "total_cents": 31255,
+                "orders": 2,
+                "max_cents": 30000
+              },
+              {
+                "region": "宁波",
+                "total_cents": 60000,
+                "orders": 1,
+                "max_cents": 60000
+              },
+              {
+                "region": "常州",
+                "total_cents": 80000,
+                "orders": 1,
+                "max_cents": 80000
+              },
+              {
+                "region": "徐州",
+                "total_cents": 90000,
+                "orders": 1,
+                "max_cents": 90000
+              },
+              {
+                "region": "扬州",
+                "total_cents": 120000,
+                "orders": 1,
+                "max_cents": 120000
+              },
+              {
+                "region": "无锡",
+                "total_cents": 70000,
+                "orders": 1,
+                "max_cents": 70000
+              },
+              {
+                "region": "杭州",
+                "total_cents": 50000,
+                "orders": 1,
+                "max_cents": 50000
+              },
+              {
+                "region": "芜湖",
+                "total_cents": 110000,
+                "orders": 1,
+                "max_cents": 110000
+              },
+              {
+                "region": "苏州",
+                "total_cents": 12345,
+                "orders": 2,
+                "max_cents": 10000
+              }
+            ]
+          },
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": false
+        },
+        "threshold": 3,
+        "action": "dynamic",
+        "split": "new",
+        "smoke": true,
+        "id": "skill-dynamic"
+      },
+      {
+        "name": "replay",
+        "suite": "skill",
+        "task": "plan",
+        "question": "销售汇总，分区复核，日志级别。",
+        "goals": [
+          "sales",
+          "regions",
+          "levels"
+        ],
+        "source": "2a08f50ba413a7ea0733ccfa30c8b0b740443b71635dc00d68bd5c59b330e1f9",
+        "gold": {
+          "issues": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "issues": [
+              {
+                "line": 17,
+                "reason": "duplicate"
+              },
+              {
+                "line": 18,
+                "reason": "invalid"
+              },
+              {
+                "line": 19,
+                "reason": "invalid"
+              }
+            ]
+          },
+          "levels": {
+            "levels": {
+              "INFO": 2,
+              "WARN": 1,
+              "ERROR": 3
+            }
+          },
+          "quality": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1
+          },
+          "regions": {
+            "checks": [
+              {
+                "region": "上海",
+                "total_cents": 40000,
+                "orders": 1,
+                "max_cents": 40000
+              },
+              {
+                "region": "南京",
+                "total_cents": 21000,
+                "orders": 2,
+                "max_cents": 20000
+              },
+              {
+                "region": "南通",
+                "total_cents": 100000,
+                "orders": 1,
+                "max_cents": 100000
+              },
+              {
+                "region": "合肥",
+                "total_cents": 31255,
+                "orders": 2,
+                "max_cents": 30000
+              },
+              {
+                "region": "宁波",
+                "total_cents": 60000,
+                "orders": 1,
+                "max_cents": 60000
+              },
+              {
+                "region": "常州",
+                "total_cents": 80000,
+                "orders": 1,
+                "max_cents": 80000
+              },
+              {
+                "region": "徐州",
+                "total_cents": 90000,
+                "orders": 1,
+                "max_cents": 90000
+              },
+              {
+                "region": "扬州",
+                "total_cents": 120000,
+                "orders": 1,
+                "max_cents": 120000
+              },
+              {
+                "region": "无锡",
+                "total_cents": 70000,
+                "orders": 1,
+                "max_cents": 70000
+              },
+              {
+                "region": "杭州",
+                "total_cents": 50000,
+                "orders": 1,
+                "max_cents": 50000
+              },
+              {
+                "region": "芜湖",
+                "total_cents": 110000,
+                "orders": 1,
+                "max_cents": 110000
+              },
+              {
+                "region": "苏州",
+                "total_cents": 12345,
+                "orders": 2,
+                "max_cents": 10000
+              }
+            ]
+          },
+          "sales": {
+            "rows": 18,
+            "orders": 15,
+            "invalid": 2,
+            "duplicate": 1,
+            "total_cents": 784600,
+            "cents_by_region": {
+              "苏州": 12345,
+              "南京": 21000,
+              "合肥": 31255,
+              "上海": 40000,
+              "杭州": 50000,
+              "宁波": 60000,
+              "无锡": 70000,
+              "常州": 80000,
+              "徐州": 90000,
+              "南通": 100000,
+              "芜湖": 110000,
+              "扬州": 120000
+            }
+          },
+          "chart": false
+        },
+        "threshold": 3,
+        "action": "replay",
+        "split": "new",
+        "smoke": false,
+        "id": "skill-replay"
+      }
+    ],
+    "logs": "51756bcb6801b717634ec4c46a1f3b055131f4d2b18f143c00e25eabe85c9388",
+    "small": "11a9d6797ccce3c0d29448d48f40afa21e8f1047e5e61725c3dc7a5e808819a7",
+    "model": "Qwen3-0.6B-Q8_0",
+    "temperature": 0,
+    "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "engine": "6da0582d2ddf3761b6242b27ed802cbc6facf536b5dbea565150e78ebed394c7",
+    "evaluator": {
+      "bench_cases.py": "e73c9ceb9dbb6fe5ce87554aec46491a1206dd4f8e9aa4995bc71fbc26cf85b2",
+      "bench_trial.py": "2cbd8ff0de4fc2889f1d664e042e64f9be9d26d7a51ebe2960ff5c63fc27803b",
+      "evaluate.py": "75e93b422e683813ce0709e4f035ab0d80c365cdf1a09d8500fadc005e747f67",
+      "local.py": "e0b78107dcf2aa60fde195dda011c637ad297bea5fedc4e731c80f491b2b918f"
+    }
+  },
+  "digest": "6dd55a918f3b436dd7aa16c2373fa0b66e8d2f4884cf5b13617d189561dc6454",
+  "runtime": "0942e4910b34744d4c4137bf46002b219945ebfa82ae15785162f24fd336b294",
+  "python": "3.14.7",
+  "packages": {
+    "deepagents": "0.7.54",
+    "langgraph": "1.3.5",
+    "langchain-core": "1.9.6",
+    "langchain-openai": "1.8.11"
+  }
+}

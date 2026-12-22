@@ -1,0 +1,6 @@
+2026-01-15T08:02:30 INFO  worker started
+2026-01-15T08:04:10 WARN  queue delayed
+2026-01-15T08:04:11 ERROR upstream timeout
+2026-01-15T08:04:13 ERROR upstream timeout
+2026-01-15T08:04:26 INFO  service ready
+2026-01-15T08:04:32 ERROR job cancelled

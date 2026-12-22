@@ -1,0 +1,81 @@
+# TaskForge
+
+**面向长任务的本地 Agent 执行框架** · Python · Deep Agents · LangGraph · SQLite · MCP
+
+一份联合分析要读订单、核对每个地区的账目、汇总日志并生成图表。如果第 10 步意外中断，哪些结果可以保留？如果报告已写出，但进程来不及登记完成状态，重试时怎样避免覆盖文件？
+
+TaskForge 把模型选择、工具执行、人工审批和文件发布分开记录。使用任务 ID 就能恢复进度、修订计划并检查每次工具调用。当前以订单 CSV 和服务日志为例，支持七个可组合的分析目标。
+
+[使用手册](docs/USAGE.md) · [23 步离线回放](docs/regional-report.html) · [示例报告](docs/example/report.md) · [评测结果](evals/harness/v3/report.md) · [失败案例](evals/README.md)
+
+![一次真实本地推理的执行记录，展开 12 个地区后共 23 步，分 9 批完成](docs/run.png)
+
+## 先跑一次中断恢复
+
+在仓库根目录使用 Python 3.11～3.14 和 uv。下列命令使用示例输入与确定性分支，安装依赖后可离线执行，无需模型或 API Key。重复试跑请更换任务 ID。
+
+```sh
+uv sync --frozen
+uv run --frozen python -m taskforge start --id walk1 --pause-after 2 --mcp
+uv run --frozen python -m taskforge resume walk1
+```
+
+查看第二条任务命令的 `preview`，应有 5 笔有效订单，销售额 1,029.00 元。此时状态为 `awaiting_approval`，尚未发布。核对后可在示例中模拟写后中断。第一行预期返回退出码 **3**，请逐行执行。
+
+```sh
+uv run --frozen python -m taskforge approve walk1 --stop-after-write
+uv run --frozen python -m taskforge resume walk1
+uv run --frozen python -m taskforge trace walk1 --html var/walk1.html --notes
+```
+
+恢复后检查 `publication` 是否为 `verified_existing`。结果在 `var/runs/walk1/`。打开 `var/walk1.html` 查看工具轨迹，或阅读 [23 步长任务的复现命令](docs/USAGE.md#长任务演示)。本地模型模式需另备 [llama.cpp 和 Qwen 权重](docs/USAGE.md#本地模型准备)。
+
+## 执行路径
+
+```mermaid
+flowchart LR
+    A[问题与输入快照] --> B{任务类型}
+    B -->|短任务| C[受限工具循环]
+    B -->|长任务| D[目标选择与依赖图]
+    C --> E[持久化工具结果]
+    D --> E
+    E --> F[预览与文件摘要]
+    F --> G{人工审批}
+    G -->|拒绝| H[终止]
+    G -->|批准| I[发布或核验已有文件]
+    I --> J[反思与候选技能]
+```
+
+| 设计问题 | 实现与证据 |
+|---|---|
+| 模型可以做哪些决定？ | [短任务](taskforge/decision.py) 只开放当前可用的工具。[长任务](taskforge/planner.py) 保留原始目标建议，由代码补全依赖、排除循环并生成执行顺序。 |
+| 历史过长怎么办？ | [上下文管理](taskforge/context.py) 先裁剪诊断样本，再压缩早期工具历史。原始事实仍保存在检查点中，明细展示要求单独从原始请求判定。 |
+| 修改输入后如何恢复？ | [调度器](taskforge/plan_runtime.py) 按输入、操作、参数与上游指纹复用结果。每批最多并发执行 4 个只读工具，运行时按地区和异常数量展开新节点。 |
+| 写文件时进程退出怎么办？ | [审批与发布](taskforge/workflow.py) 按清单核对 SHA-256。已有文件一致则复用，缺失则补写，冲突则进入人工核查。[进程强制退出测试](tests/test_runs.py) 覆盖部分发布。 |
+| 如何积累可复用经验？ | [记忆库](taskforge/library.py) 按任务和关键词召回版本化偏好。三个不同任务的核验记录具有相同流程时，[技能提取](taskforge/recipes.py) 生成待审模板。人工批准后才可复用，换输入重新计算，导出仍需审批。 |
+
+## 如何读评测结果
+
+在 Windows CPU 上运行 Qwen3-0.6B-Q8_0。六组 **68 个合成场景、52 种问题文本**，每场景独立执行 3 次。复用模型进程，每次新建任务和记忆库。通过条件包括正确拒绝、停止和恢复。
+
+| 实验 | 样本通过 | 三轮均通过的场景 | 可核对的证据 |
+|---|---:|---:|---|
+| 首次执行 | 201/204 | 67/68 | [空错误集误选了日志级别统计](evals/harness/v1/report.md) |
+| 修复后回归 | 204/204 | 68/68 | [同场景逐轮差异](evals/harness/v2/comparison.json) |
+| 加固后复跑 | 204/204 | 68/68 | [原始记录](evals/harness/v3/samples.jsonl) · [断言覆盖](evals/harness/v3/report.md) |
+| 独立追加的日志场景 | 24/24 | 8/8 | [单独计分](evals/harness/logs-extra/report.md) |
+
+最新一轮包含 333 次模型请求。短任务的 153 次决策中，明确约束纠正了 9 次选择。长任务原始目标集合命中 84/93。固定回归衡量整套系统在既定输入上的表现，无法推断开放任务准确率。详见[评测方法与压缩对照](evals/README.md)。
+
+```sh
+uv run --frozen python -m pytest -q
+uv run --frozen python -m taskforge bench-report evals/harness/v3 --baseline evals/harness/v2 --strict
+```
+
+以上命令运行自动化测试并从归档复算结果。真实模型重跑使用 [bench 命令](docs/USAGE.md#评测与复现)。HTML 回放与筛选报告需下载或克隆后用浏览器打开。
+
+## 使用边界与参考
+
+- 适用于单用户、可信的本地工作目录。模型和后台 Worker 无导出权限。运行记录含输入快照及业务数据，`var/` 默认由 Git 忽略。请勿加载来源不明的 SQLite 检查点。
+- 文件发布依赖本地硬链接，逐文件生效。多文件发布期间可能短暂只看到部分结果。对外部写入服务应单独设计幂等键与结果核验。
+- 短任务依托 [Deep Agents](https://github.com/langchain-ai/deepagents) 工具循环，状态持久化与调度使用 [LangGraph](https://github.com/langchain-ai/langgraph)。长任务恢复、记忆与评测设计参考了 [TaskMind](https://github.com/Tassel9/TaskMind/tree/d45efc0970e3940105cca84579b9a0aa0554c775) 的公开说明。场景、断言和统计口径见本仓库的[评测定义](taskforge/bench_cases.py)。

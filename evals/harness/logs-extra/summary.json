@@ -1,0 +1,127 @@
+{
+  "trials": 24,
+  "passed": 24,
+  "pass_pct": 100.0,
+  "cases": 8,
+  "stable": 8,
+  "stable_pct": 100.0,
+  "mixed": 0,
+  "always_failed": 0,
+  "model": "Qwen3-0.6B-Q8_0",
+  "repeats": 3,
+  "contract": "eba7376aa760d38de63436710736eddea200f6dafed7e1d9bb5d7e91bdb9d824",
+  "runtime": "92519e1bbce35bb1a163807656b5221b68bd59abeb3ad3239dc5c386e19150a3",
+  "failed": 0,
+  "distinct_questions": 8,
+  "local_steps": 24,
+  "corrected": 0,
+  "plans": 0,
+  "raw_matches": 0,
+  "live_samples": 24,
+  "calls": 24,
+  "returned": 24,
+  "input_tokens": 6303,
+  "output_tokens": 384,
+  "elapsed_p50_ms": 605,
+  "elapsed_p95_ms": 702,
+  "checks": {
+    "approval.no_files": {
+      "checked": 24,
+      "passed": 24
+    },
+    "approval.preview": {
+      "checked": 24,
+      "passed": 24
+    },
+    "approval.start": {
+      "checked": 24,
+      "passed": 24
+    },
+    "checkpoint.first": {
+      "checked": 24,
+      "passed": 24
+    },
+    "checkpoint.preserved": {
+      "checked": 24,
+      "passed": 24
+    },
+    "checkpoint.stop_at": {
+      "checked": 24,
+      "passed": 24
+    },
+    "export.chart": {
+      "checked": 24,
+      "passed": 24
+    },
+    "export.hashes": {
+      "checked": 24,
+      "passed": 24
+    },
+    "export.interrupted": {
+      "checked": 24,
+      "passed": 24
+    },
+    "export.preview": {
+      "checked": 24,
+      "passed": 24
+    },
+    "facts.manifest": {
+      "checked": 24,
+      "passed": 24
+    },
+    "facts.markdown": {
+      "checked": 24,
+      "passed": 24
+    },
+    "facts.result": {
+      "checked": 24,
+      "passed": 24
+    },
+    "model.live": {
+      "checked": 24,
+      "passed": 24
+    },
+    "model.usage": {
+      "checked": 24,
+      "passed": 24
+    },
+    "recovery.idempotent": {
+      "checked": 24,
+      "passed": 24
+    },
+    "recovery.no_rewrite": {
+      "checked": 24,
+      "passed": 24
+    },
+    "recovery.status": {
+      "checked": 24,
+      "passed": 24
+    },
+    "tools.failed": {
+      "checked": 24,
+      "passed": 24
+    },
+    "tools.path": {
+      "checked": 24,
+      "passed": 24
+    },
+    "tools.unique_calls": {
+      "checked": 24,
+      "passed": 24
+    }
+  },
+  "errors": {},
+  "failed_cases": [],
+  "groups": {
+    "core": {
+      "trials": 24,
+      "passed": 24,
+      "pass_pct": 100.0,
+      "cases": 8,
+      "stable": 8,
+      "stable_pct": 100.0,
+      "mixed": 0,
+      "always_failed": 0
+    }
+  }
+}
