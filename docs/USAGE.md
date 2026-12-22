@@ -11,8 +11,36 @@ TaskForge 是单机多步任务执行框架。用户提交问题和文件，框�
 | `ci` 测试记录分析 | 3 | 1 | 同版本测试波动，或测试时长 P95 排名 |
 | `audit` 报表定制 | 5 | 2 | 先决定是否绘图，再选择是否附异常清单，核对明确的格式要求 |
 | `plan` 跨文件长任务 | 示例 23 | 示例 5 次分句推理 | 模型提议目标，依赖调度、动态分区、人工修订、按步骤恢复 |
+| `agent` 逐轮调查 | 随数据变化 | local 每轮 1 次 | 查看当前证据与缺项，重选操作，核对结果后再审批 |
 
 短任务在固定流程的分支调用模型。`plan` 从七项可组合目标推导工具依赖，再根据运行结果调整。当前验证范围为单机、注册工具和示例数据。
+
+## 逐轮调查
+
+默认读取[四份合成表格](../examples/investigation/)。按[本地模型准备](#本地模型准备)配置后运行以下命令。首次使用请从仓库根目录启动。查看 `preview` 确认来源后再批准。若只需演示恢复和取证工具，换成 `--mode demo` 并省略 `--question`。两种策略互不回退。
+
+```sh
+uv run --frozen python -m taskforge agent --id investigate1 --mode local --question "查工单影响、负责人和累计耗时，先找负责人。" --pause-after 3
+uv run --frozen python -m taskforge progress investigate1
+uv run --frozen python -m taskforge resume investigate1
+uv run --frozen python -m taskforge trace investigate1 --html var/investigate1.html --notes
+uv run --frozen python -m taskforge approve investigate1
+```
+
+以下命令展示如何替换数据。按命令行顺序编号 T1、T2、T3，输入在启动时一起保存，恢复时不重新打开原路径。提交任一自定义输入后，必须同时指定起始键和交付字段。自然语言问题用于引导选择，验收以明确指定的字段为准。
+
+```sh
+uv run --frozen python -m taskforge agent --id custom1 --input examples/investigation/tickets.csv --input examples/investigation/roster.csv --input examples/investigation/teams.csv --key ticket_id=INC-72 --need impact --need owner
+```
+
+- 每次 1～6 份 UTF-8 CSV，序列化快照合计至多 5 MB，每表 2～12 列、最多 20,000 条数据，单元格至多 256 个可打印字符。第一列为查询键，列名唯一且至多 24 字符。跨表同名字段须有相同业务含义。键按原字符串精确匹配，每个字段只绑定一个值。
+- 用 1～6 个 `--need` 指定交付字段。普通字段只取单行或匹配的所有行一致且非空的值。用 `--need sum:minutes` 汇总该键下的全部匹配记录，含重复行。数值允许符号、至多 12 位整数与两位小数。规范千分位须经独立工具检查，空白、非法分组或坏值阻止部分求和。这里不执行订单去重。
+- 模型每轮看到问题、字段名、可用操作、缺项、已有字段和最近四次反馈，启用 `--with-memory` 时还有本地经验。表中原始行和已查到的键值保存在本地。操作如 `sum:T2:F4` 中的 F4 指按全局首次出现顺序分配的字段编号。模型无法传入文件路径或自行发布报告。
+- `--max-steps` 默认 16，最多 40，含无效选择与验收轮次。local 可加 `--token-limit 4096`。在轮次之间按累计输入输出量停止新请求，最后一次调用可能越过阈值。请求中断或缺用量时按窗口上限记账。暂停和恢复均保留计数。连续 3 次非法或重复决策会阻塞，相同只读动作遇到暂时性错误最多再试 1 次。
+- `agent.sqlite` 先存待决策状态，再存已选动作与调用 ID，最后将观察与证据一起提交。未提交的只读动作可重放。每轮检查已取证字段与已尝试的操作，模型可改变暂定后继。验收检查必需字段和**已知关联键能匹配的表**中的矛盾，无法代替对缺失数据源或所有潜在关联的人工查证。
+- `blocked` 表示无可用路径、数据冲突或连续决策失效，`budget_exhausted` 表示预算用尽。确认输入、目标或预算后使用新 ID 重开。现有 `revise` 命令仅用于 `plan`。调查通过审批后可以提取有依据的经验，按本次表号生成的动作序列不参与固定技能学习。
+
+[执行循环](../taskforge/agent_loop.py)通过 Workspace 接口接收宿主提供的只读工具、合法操作、反馈和验收逻辑。[已接入的工具集](../taskforge/investigation.py)处理跨表调查。[策略](../taskforge/agent_policy.py)分别提供本地模型与确定性演示。[故障测试](../tests/test_agent.py)还用小型搜索与阅读替身检查执行器能否脱离表格工具工作。对照 [TaskMind 的循环入口](https://github.com/Tassel9/TaskMind/blob/d45efc0970e3940105cca84579b9a0aa0554c775/backend/app/agent/loop.py)时，重点看观察反馈、检查点时机与预算。两边的工具集和评测场景不同。
 
 ## 增加另一类任务
 
@@ -194,7 +222,7 @@ uv run --frozen --extra semantic python -m taskforge plan --id mem1 --mode local
 
 ## 评测与复现
 
-当前版本的实测结果见 [v4 汇总](../evals/harness/v4/report.md) 与 [离线筛选报告](../evals/harness/v4/report.html)。下面保留早期版本用于故障对照。
+当前版本的实测结果见 [v5 汇总](../evals/harness/v5/report.md)、[离线筛选报告](../evals/harness/v5/report.html)及[独立调查实验](../evals/agent/README.md)。下面保留早期版本用于故障对照。
 
 查看 [修复前 3 次失败](../evals/harness/v1/report.html#core-no-errors)、[修复后交互报告](../evals/harness/v2/report.html) 和 [日志追加测试](../evals/harness/logs-extra/report.md)。HTML 下载到本地后可以离线搜索问题、场景 ID 和失败断言，展开每轮工具轨迹。GitHub 上直接看 [Markdown 汇总](../evals/harness/v2/report.md)。详细说明见 [评测口径](../evals/README.md)。
 

@@ -31,4 +31,6 @@ jobs:
       - run: uv sync --locked
       - run: uv run --frozen python -m pytest -q
       - name: Recompute archived results
-        run: uv run --frozen python -m taskforge bench-report evals/harness/v4 --baseline evals/harness/v3 --strict
+        run: uv run --frozen python -m taskforge bench-report evals/harness/v5 --baseline evals/harness/v4 --strict
+      - name: Verify decision-loop samples
+        run: uv run --frozen python -m taskforge.bench_agent --verify evals/agent/v1

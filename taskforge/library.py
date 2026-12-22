@@ -122,9 +122,9 @@ def reflect(root, result, *, use_model=False, model=None):
     with library(root) as db:
         if previous := history(db, run_id):
             return previous
-    recipe = recipes.extract(result)
+    recipe = None if result["task"] == "agent" else recipes.extract(result)
     # A skill replay is not independent evidence for the procedure it was given.
-    key = None if result.get("skill") else recipes.signature(recipe)
+    key = None if not recipe or result.get("skill") else recipes.signature(recipe)
     found = experience.signals(result)
     picks, selector = experience.choose(found, use_model, model)
     facts = dict(task=result["task"], tool=result["tool"], steps=len(result["steps"]),
@@ -145,6 +145,8 @@ def reflect(root, result, *, use_model=False, model=None):
                    for t in picks]
         experience.maintain(db)
         mining = recipes.mine(db, recipe, key) if key else dict(action="skip_replay")
+        if recipe is None:
+            mining = dict(action="skip_dynamic")
         details = dict(selector=selector, signals=list(found), changes=changes, skill=mining)
         db.execute("UPDATE reflections SET details=? WHERE run_id=?", (json.dumps(details), run_id))
         return details

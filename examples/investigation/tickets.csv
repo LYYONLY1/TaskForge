@@ -1,0 +1,3 @@
+ticket_id,service_id,impact
+INC-72,S-3,部分构建任务排队
+INC-91,S-6,监控延迟

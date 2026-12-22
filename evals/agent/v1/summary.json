@@ -1,0 +1,14 @@
+{
+  "model": "Qwen3-0.6B-Q8_0",
+  "trials": 30,
+  "passed": 30,
+  "failures": [],
+  "published_correctly": 18,
+  "stopped_correctly": 12,
+  "recovered_from_shape_or_format": 9,
+  "calls": 117,
+  "multiple_read_options": 54,
+  "early_finish_rejections": 6,
+  "input_tokens": 30768,
+  "output_tokens": 2874
+}

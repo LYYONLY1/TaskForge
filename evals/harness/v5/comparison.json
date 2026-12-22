@@ -1,0 +1,8 @@
+{
+  "old_runtime": "918045a2727990b22822101014c6e4bd194717a1ed85af6e5cd8276c889bc129",
+  "new_runtime": "bdc5df585682303e3fd5482baedb6fca1f97be2d094b7faf1befe60023993ef6",
+  "pass_delta": 0.0,
+  "stable_delta": 0.0,
+  "improved": [],
+  "regressed": []
+}

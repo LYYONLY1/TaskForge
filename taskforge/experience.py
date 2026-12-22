@@ -10,6 +10,7 @@ from .local import MODEL, local_model
 
 # Each experience is scoped to its task and matched by intent, not by the most recent run alone.
 TOPICS = {
+    "replan": (r"取证|调查|重规划|纠错", "调查中曾切换工具完成取证。多行只采信一致字段，数值格式需逐行核对。"),
     "threshold": (r"阈值|剔除|明细|质量|异常|重复|无效", "上次显式使用的剔除阈值为 {} 条。新任务需确认是否沿用。"),
     "fallback": (r"图|mcp|绘制", "MCP 绘图曾失败，本地绘图已通过核验。必要时检查备用绘图路径。"),
     "recovery": (r"恢复|重试|中断|核验|导出", "写后恢复曾核验已有文件。重试应先核对当前审批摘要。"),
@@ -53,6 +54,11 @@ def signals(result):
             add("orders", recovered)
     if result["publication"] == "verified_existing":
         add("recovery", steps[-1])
+    if result["task"] == "agent":
+        for step in steps:
+            if step["tool"] in ("sum_grouped", "common"):
+                add("replan", step)
+                break
     for s in steps:
         if s.get("proposed") and s["proposed"] != s["tool"]:
             add("format", s)

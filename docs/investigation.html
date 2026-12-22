@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+    <title>执行回放 · investigation-loop</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f1;color:#193630;font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1020px;padding:30px 24px 64px;margin:auto}header,summary,.flex{display:flex;align-items:center;gap:16px}
+header{justify-content:space-between;padding-bottom:23px}b{font-weight:650}.mark{display:inline-grid;place-items:center;background:#135b4d;color:white;border-radius:8px;width:36px;height:36px;margin-right:10px}
+.hero{background:#123b34;color:#ecfff5;padding:26px 32px;border-radius:19px}.hero small{color:#9bd4c3;letter-spacing:2px}
+h1{font-size:29px;line-height:1.3;margin:12px 0 22px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;border-top:1px solid #ffffff35;padding-top:17px}
+.metrics span{display:block;color:#b5d9cd;font-size:13px}.metrics b{font:600 23px/1.6 Consolas,monospace}
+.grid{display:grid;grid-template-columns:2.05fr 1fr;gap:24px}h2{font-size:18px;margin:25px 0 13px}
+aside>section,details{background:white;border:1px solid #dae3dd;border-radius:13px;margin-bottom:10px}
+details[open]{border:1px solid #77ad98}summary{cursor:pointer;padding:16px;list-style:none}summary::-webkit-details-marker{display:none}
+summary:hover{background:#f8fcfa;border-radius:13px}summary span:first-child{font:600 14px Consolas;color:#24755e}
+summary small{margin-left:auto;color:#437469}summary:after{content:"＋"}details[open] summary:after{content:"−"}
+.inside{padding:0 20px 20px}p{margin:8px 0 14px}code,pre{font:13px/1.65 Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+pre{padding:14px;background:#f2f6f3;border-radius:8px;margin-bottom:8px}small,footer{color:#59736a}
+aside>section{padding:19px 20px}.event{padding:0 0 18px 15px;border-left:2px solid #dbeae4;position:relative}.event:before{position:absolute;content:"";left:-5px;top:8px;border-radius:5px;background:#24795f;width:8px;height:8px}
+.event:last-child{padding-bottom:0}.event small{display:block}.badge{background:#dcf1e7;padding:3px 9px;border-radius:7px;color:#145748}
+footer{font-size:13px;margin-top:25px}.wide{overflow-wrap:anywhere}.note{padding:15px;background:#faf3dc;border-radius:10px}
+@media(max-width:700px){main{padding:18px 12px}.grid{grid-template-columns:1fr;gap:0}.hero{padding:22px 17px}h1{font-size:23px}.metrics b{font-size:18px}summary{gap:8px}header{flex-wrap:wrap}}
+</style>
+    <main><header><b><span class="mark">TF</span>TaskForge　/　执行回放</b><span class="badge">等待人工确认</span></header>
+    <section class="hero"><small>RUN　/　AGENT</small><h1 class="wide">investigation-loop</h1>
+    <div class="metrics"><div><span>完成步骤</span><b>5</b></div>
+    <div><span>模型决策</span><b>8</b></div>
+    <div><span>输入 Token</span><b>2257</b></div></div></section>
+    <div class="grid"><article><h2>逐轮决策与计划修订</h2><aside><section><p>已使用 8 / 16 轮，其中 4 轮有多个取证动作可选。箭头左侧为上轮暂定动作，右侧为本轮实际选择。</p><div class="event"><b>v1 · 第 1 轮</b>　首次选择　<code>待观察 → lookup:T1</code><small>沿用 0 次已提交的取证结果</small></div><div class="event"><b>v2 · 第 3 轮</b>　单行查询命中多行　<code>待观察 → common:T3</code><small>沿用 1 次已提交的取证结果</small></div><div class="event"><b>v3 · 第 4 轮</b>　调整暂定动作　<code>finish → lookup:T4</code><small>沿用 2 次已提交的取证结果</small></div><div class="event"><b>v4 · 第 5 轮</b>　调整暂定动作　<code>common:T4 → sum:T2:F4</code><small>沿用 3 次已提交的取证结果</small></div><div class="event"><b>v5 · 第 6 轮</b>　发现数字分组符　<code>common:T4 → finish</code><small>沿用 3 次已提交的取证结果</small></div><div class="event"><b>v6 · 第 7 轮</b>　验收发现缺项　<code>finish → sum_grouped:T2:F4</code><small>沿用 3 次已提交的取证结果</small></div></section></aside><h2>工具执行记录</h2><details open><summary><span>01</span>
+    <b>单行查询</b><small>本地模型</small></summary>
+    <div class="inside"><code>lookup</code><p>精确匹配键，多条记录需要改用其他工具。</p>
+    <small>可用工具　lookup:T1 / sum:T2:F4 / finish</small><br>
+    <small>决策 2266.56 ms　·　工具 0.04 ms　·　local</small>
+    <p><code>lookup:T1</code>　·　ok　·　暂定下一步 <code>observe</code></p><p>实测输入 264 Token，输出 25 Token。</p><small>上下文估算 286 → 286 · full</small><pre>{
+  &quot;code&quot;: &quot;ok&quot;,
+  &quot;rows&quot;: 1,
+  &quot;added&quot;: [
+    &quot;F2&quot;,
+    &quot;F3&quot;
+  ],
+  &quot;missing&quot;: [
+    &quot;F7&quot;,
+    &quot;sum:F4&quot;
+  ]
+}</pre><small class="wide">调用 ID　8c8539314d3842b99e682ac8cf6684a8</small>
+    </div></details><details open><summary><span>02</span>
+    <b>单行查询 · 未通过</b><small>本地模型</small></summary>
+    <div class="inside"><code>lookup</code><p>精确匹配键，多条记录需要改用其他工具。</p>
+    <small>可用工具　sum:T2:F4 / lookup:T3 / finish</small><br>
+    <small>决策 979.36 ms　·　工具 0.03 ms　·　local</small>
+    <p><code>lookup:T3</code>　·　multiple_rows　·　暂定下一步 <code>observe</code></p><p>实测输入 272 Token，输出 25 Token。</p><small>上下文估算 295 → 295 · full</small><pre>{
+  &quot;code&quot;: &quot;multiple_rows&quot;,
+  &quot;rows&quot;: 2,
+  &quot;added&quot;: [],
+  &quot;missing&quot;: [
+    &quot;F7&quot;,
+    &quot;sum:F4&quot;
+  ]
+}</pre><small class="wide">调用 ID　68287673e03f4d509498dd03db168e14</small>
+    </div></details><details open><summary><span>03</span>
+    <b>取多行一致字段</b><small>本地模型</small></summary>
+    <div class="inside"><code>common</code><p>仅保留所有匹配行中相同且非空的字段。</p>
+    <small>可用工具　sum:T2:F4 / common:T3 / finish</small><br>
+    <small>决策 817.55 ms　·　工具 0.03 ms　·　local</small>
+    <p><code>common:T3</code>　·　ok　·　暂定下一步 <code>finish</code></p><p>实测输入 279 Token，输出 25 Token。</p><small>上下文估算 310 → 310 · full</small><pre>{
+  &quot;code&quot;: &quot;ok&quot;,
+  &quot;rows&quot;: 2,
+  &quot;added&quot;: [
+    &quot;F5&quot;
+  ],
+  &quot;missing&quot;: [
+    &quot;F7&quot;,
+    &quot;sum:F4&quot;
+  ]
+}</pre><small class="wide">调用 ID　14050fd9430c40e38fc50e4453414ae9</small>
+    </div></details><details open><summary><span>04</span>
+    <b>单行查询</b><small>本地模型</small></summary>
+    <div class="inside"><code>lookup</code><p>精确匹配键，多条记录需要改用其他工具。</p>
+    <small>可用工具　sum:T2:F4 / lookup:T4 / finish</small><br>
+    <small>决策 1641.01 ms　·　工具 0.03 ms　·　local</small>
+    <p><code>lookup:T4</code>　·　ok　·　暂定下一步 <code>common:T4</code></p><p>实测输入 287 Token，输出 25 Token。</p><small>上下文估算 323 → 323 · full</small><pre>{
+  &quot;code&quot;: &quot;ok&quot;,
+  &quot;rows&quot;: 1,
+  &quot;added&quot;: [
+    &quot;F7&quot;
+  ],
+  &quot;missing&quot;: [
+    &quot;sum:F4&quot;
+  ]
+}</pre><small class="wide">调用 ID　7d0af404045e4cc28d56161ee3ea00bf</small>
+    </div></details><details open><summary><span>05</span>
+    <b>精确求和 · 未通过</b><small>本地模型</small></summary>
+    <div class="inside"><code>sum</code><p>逐行核对格式，缺失与异常值不计作零。</p>
+    <small>可用工具　sum:T2:F4 / finish</small><br>
+    <small>决策 1119.18 ms　·　工具 0.22 ms　·　local</small>
+    <p><code>sum:T2:F4</code>　·　grouped_number　·　暂定下一步 <code>common:T4</code></p><p>实测输入 289 Token，输出 29 Token。</p><small>上下文估算 323 → 323 · full</small><pre>{
+  &quot;code&quot;: &quot;grouped_number&quot;,
+  &quot;rows&quot;: 2,
+  &quot;added&quot;: [],
+  &quot;missing&quot;: [
+    &quot;sum:F4&quot;
+  ]
+}</pre><small class="wide">调用 ID　5335b5a6084444a9af0fea908d15ac28</small>
+    </div></details><details open><summary><span>06</span>
+    <b>申请验收 · 未通过</b><small>本地模型</small></summary>
+    <div class="inside"><code>finish</code><p>检查交付项与已关联表的冲突。通过后仍需审批。</p>
+    <small>可用工具　sum_grouped:T2:F4 / finish</small><br>
+    <small>决策 724.69 ms　·　工具 — ms　·　local</small>
+    <p><code>finish</code>　·　missing_evidence　·　暂定下一步 <code>finish</code></p><p>实测输入 295 Token，输出 21 Token。</p><small>上下文估算 343 → 333 · recent</small><pre>{
+  &quot;code&quot;: &quot;missing_evidence&quot;,
+  &quot;missing&quot;: [
+    &quot;sum:F4&quot;
+  ]
+}</pre><small class="wide">调用 ID　63b8a9330cde4a449edfbda6e1451892</small>
+    </div></details><details open><summary><span>07</span>
+    <b>核对千分位并求和</b><small>本地模型</small></summary>
+    <div class="inside"><code>sum_grouped</code><p>检查分组合法性，使用十进制数重新求和。</p>
+    <small>可用工具　sum_grouped:T2:F4</small><br>
+    <small>决策 877.54 ms　·　工具 0.08 ms　·　local</small>
+    <p><code>sum_grouped:T2:F4</code>　·　ok　·　暂定下一步 <code>finish</code></p><p>实测输入 288 Token，输出 29 Token。</p><small>上下文估算 349 → 325 · recent</small><pre>{
+  &quot;code&quot;: &quot;ok&quot;,
+  &quot;rows&quot;: 2,
+  &quot;added&quot;: [
+    &quot;sum:F4&quot;
+  ],
+  &quot;missing&quot;: []
+}</pre><small class="wide">调用 ID　238a7fa45d974b089a4c5f7608adbc24</small>
+    </div></details><details open><summary><span>08</span>
+    <b>申请验收</b><small>本地模型</small></summary>
+    <div class="inside"><code>finish</code><p>检查交付项与已关联表的冲突。通过后仍需审批。</p>
+    <small>可用工具　finish</small><br>
+    <small>决策 841.03 ms　·　工具 — ms　·　local</small>
+    <p><code>finish</code>　·　ok　·　暂定下一步 <code>finish</code></p><p>实测输入 283 Token，输出 21 Token。</p><small>上下文估算 353 → 319 · recent</small><pre>{
+  &quot;code&quot;: &quot;ok&quot;,
+  &quot;missing&quot;: []
+}</pre><small class="wide">调用 ID　79838ea8fbe74a9e86919705a997fd68</small>
+    </div></details></article>
+    <aside><h2>任务检查点</h2><section><div class="event">输入已保存<small>18:06:49 UTC</small></div><div class="event">等待人工确认<small>18:07:04 UTC</small></div></section><h2>导出核验</h2>
+    <section><small>预览内容的 SHA-256 前缀</small><p><b>report.md</b><br><code>341b5127dfc5ca7be8f4a89f…</code></p>
+    <p></p></section></aside></div>
+    <footer>本地只读快照。点击步骤查看选择、用时和结果摘要。核验状态以生成回放时为准。</footer>
+    </main></html>

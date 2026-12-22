@@ -26,6 +26,16 @@ def run_note(folder: Path, action, result):
     steps = result.get("steps", [])
     state = result["status"]
     lines = [f"\n## {action} · {state} · {timestamp()}\n"]
+    if investigation := result.get("agent"):
+        lines.append(f"调查已用 {len(steps)}/{investigation['limit']} 轮，"
+                     f"其中 {sum(len(set(s['choices']) - {'finish'}) > 1 for s in steps)} 轮有多个取证动作可选。")
+        for event in investigation["events"]:
+            lines.append(f"- v{event['revision']} 第 {event['step']} 轮 {event['cause']}　"
+                         f"{event['previous']} → {event['action']}，继承 {len(event['reused'])} 次取证。")
+        for step in steps:
+            if step["status"] == "failed":
+                lines.append(f"- 第 {step['step']} 轮 {step['action']} 未通过，原因 {step['output']['code']}。")
+        lines.append("复盘问题　哪些动作由模型改选，哪些仅剩一个合法选项？提前申请结束时，验收器拦住了什么？")
     if info := result.get("memory_search"):
         lines.append(f"记忆检索采用 {info['used']}，候选 {info['candidates']} 条，"
                      f"含核心及默认偏好共召回 {len(result['memory'])} 条。")

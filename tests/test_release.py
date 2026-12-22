@@ -74,7 +74,7 @@ def test_modified_snapshot_cannot_be_consumed(tmp_path):
     assert execute(tmp_path, "p", "resume")["status"] == "awaiting_approval"
 
 
-@pytest.mark.parametrize("name", ["state.sqlite", "plan.sqlite-wal", "run.lock", "lease.sqlite"])
+@pytest.mark.parametrize("name", ["state.sqlite", "plan.sqlite-wal", "run.lock", "lease.sqlite", "agent.sqlite-shm"])
 def test_reject_linked_files_before_sqlite_or_lock(tmp_path, name):
     run = tmp_path / "safe"
     run.mkdir()

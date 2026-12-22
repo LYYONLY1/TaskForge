@@ -37,6 +37,8 @@ def extract(source):
     if not source or source["status"] != "completed" or not source.get("steps"):
         raise ValueError("只从导出已核验、有完整调用轨迹的任务提取技能。")
     task = source["task"]
+    if task == "agent":
+        raise ValueError("调查动作依赖本次证据，不能保存成可直接重放的技能。")
     done = {s["call_id"]: s for s in source["steps"] if s["status"] == "done"}
     if task == "plan":
         plan = source["plan"]

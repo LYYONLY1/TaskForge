@@ -14,6 +14,8 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 from .context import BudgetExceeded
+from .agent_loop import progress as agent_progress, run_agent
+from .investigation import Investigation
 from .library import for_inference, recall, reflect, reflection, skill, threshold_version, validate_name
 from .decision import Paused, run_analysis, saved_trace
 from .plan_runtime import run_plan, progress, revise
@@ -45,6 +47,7 @@ class Job(TypedDict, total=False):
     audit_detail_history: bool
     compact: bool
     max_steps: int
+    token_limit: int
     memory: list
     memory_search: dict
     skill: dict
@@ -134,7 +137,12 @@ def build_graph(folder: Path, saver, stop_after_write: bool, pause_after, model,
     def prepare(state: Job):
         # The tool loop owns its checkpoint namespace independently of the approval graph.
         try:
-            if state.get("task") == "plan":
+            if state.get("task") == "agent":
+                analysis, preview, figures = Context().run(
+                    run_agent, folder, state, Investigation(state["source"]),
+                    pause_after=pause_after, model=model, guard=guard,
+                )
+            elif state.get("task") == "plan":
                 analysis, preview, figures = Context().run(
                     run_plan, folder, state, pause_after=pause_after, model=model, guard=guard,
                 )
@@ -179,7 +187,12 @@ def describe(folder: Path, snapshot) -> dict:
         summary["sha256"] = state["digest"]
         summary["files"] = manifest(state)
     else:
-        if state.get("task") == "plan":
+        if state.get("task") == "agent":
+            summary["steps"] = []
+            summary.update(agent_progress(folder))
+            if reason := summary.get("agent", {}).get("reason"):
+                summary["reason"] = reason
+        elif state.get("task") == "plan":
             summary["steps"] = []
             summary.update(progress(folder))
             if missing := summary.get("plan", {}).get("missing_inputs"):
@@ -190,8 +203,9 @@ def describe(folder: Path, snapshot) -> dict:
         if "reason" in state:
             summary["reason"] = state["reason"]
         elif snapshot.next:
-            summary["status"] = "blocked" if summary.get("plan", {}).get("status") == "blocked" else "paused"
-            if summary.get("plan", {}).get("status") == "running":
+            stage = summary.get("agent", summary.get("plan", {})).get("status")
+            summary["status"] = "blocked" if stage == "blocked" else "paused"
+            if stage == "running":
                 summary["status"] = "interrupted"
             if any(t.error and "Paused(" not in t.error for t in snapshot.tasks):
                 summary["status"] = "interrupted"
@@ -232,11 +246,20 @@ def execute(root: Path, run_id: str, action: str, *, job: Job | None = None,
         if not job.get("question", "").strip():
             raise ValueError("请提供任务问题。")
         planning = job.get("task") == "plan"
-        limit = 128 if planning else 20
+        investigating = job.get("task") == "agent"
+        limit = 128 if planning else (40 if investigating else 20)
         if not 1 <= job.get("max_steps", 8) <= limit or not 1 <= job.get("context_budget", 900) <= 3520:
             raise ValueError(f"轮次范围为 1～{limit}，上下文软预算范围为 1～3520。")
         allowed = {"source", "mode", "task", "question", "mcp", "max_steps", "hybrid_memory"}
-        if planning:
+        if investigating:
+            allowed = {"source", "mode", "task", "question", "max_steps", "token_limit", "recall"}
+            if (type(job.get("token_limit", 1)) is not int or job.get("token_limit", 1) < 1
+                    or ("token_limit" in job and job["mode"] != "local")):
+                raise ValueError("累计 Token 阈值只适用于 local 且必须为正整数。")
+            if job["mode"] == "codex" or len(job["question"]) > 256:
+                raise ValueError("调查模式支持 demo 和 local，问题最多 256 字符。")
+            Investigation(job["source"])
+        elif planning:
             allowed.update({"log_source", "goals", "issues_at", "skill_name", "recall", "reuse_threshold",
                             "missing_sources", "using_examples"})
             if set(job.get("missing_sources", ())) - {"sales", "logs"}:
@@ -256,7 +279,7 @@ def execute(root: Path, run_id: str, action: str, *, job: Job | None = None,
             raise ValueError("任务包含不允许从外部设置的字段。")
         job = dict(job)
         task = job.get("task", "sales")
-        if task != "plan" and task not in REGISTRY:
+        if task not in ("plan", "agent") and task not in REGISTRY:
             raise ValueError("任务类型无效。")
         if not planning and job.get("mcp") and not REGISTRY[task].chart:
             raise ValueError("此任务不支持 MCP 绘图。")
@@ -295,6 +318,8 @@ def execute(root: Path, run_id: str, action: str, *, job: Job | None = None,
     elif not database.is_file():
         raise ValueError("未找到任务。")
     if action == "progress":
+        if data := agent_progress(directory):
+            return {"run_id": run_id, "status": data["agent"]["status"], "agent": data["agent"]}
         data = progress(directory)
         if not data:
             raise ValueError("当前任务没有已保存的长任务计划。")
@@ -345,6 +370,8 @@ def execute(root: Path, run_id: str, action: str, *, job: Job | None = None,
                 return describe(directory, state)
             payload = None
         elif action == "resume":
+            if switch_mode is not None and state.values.get("task") == "agent":
+                raise ValueError("调查任务请沿用已保存的决策方式，恢复时省略 --mode。")
             if switch_mode is not None and state.values.get("task") == "plan":
                 raise ValueError("已保存的规划无需切换模型，请直接恢复或修订目标。")
             if switch_mode is not None and switch_mode != state.values["mode"]:

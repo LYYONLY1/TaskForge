@@ -34,5 +34,5 @@ def check_run(folder):
     check_folder(folder.parent)
     check_local(folder, directory=True)
     check_local(folder / "run.lock")
-    for name in ("state", "loop", "plan", "lease"):
+    for name in ("state", "loop", "plan", "lease", "agent"):
         check_database(folder / f"{name}.sqlite")

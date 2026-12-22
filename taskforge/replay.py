@@ -4,6 +4,12 @@ import json
 from html import escape
 
 LABELS = {
+    "lookup": ("单行查询", "精确匹配键，多条记录需要改用其他工具。"),
+    "common": ("取多行一致字段", "仅保留所有匹配行中相同且非空的字段。"),
+    "sum": ("精确求和", "逐行核对格式，缺失与异常值不计作零。"),
+    "sum_grouped": ("核对千分位并求和", "检查分组合法性，使用十进制数重新求和。"),
+    "finish": ("申请验收", "检查交付项与已关联表的冲突。通过后仍需审批。"),
+    "decision": ("决策未执行", "决策中断、重复或不在当前可用操作中。"),
     "inspect_ci": ("读取测试记录", "校验版本、执行编号、测试名、状态和毫秒数。"),
     "group_ci": ("按版本分组", "同一版本、同一测试的执行才可互相比较。"),
     "find_unstable": ("定位波动", "同一组至少一次通过、一次失败。"),
@@ -59,6 +65,11 @@ def card(step, opened):
     output = json.dumps(step.get("output", "等待工具结果"), ensure_ascii=False, indent=2)
     origin = ORIGINS[step["origin"]]
     tokens = ""
+    if "action" in step:
+        tokens = (f'<p><code>{escape(step["action"])}</code>　·　{escape(step["output"]["code"])}'
+                  f'　·　暂定下一步 <code>{escape(step.get("forecast", "—"))}</code></p>')
+        if step["status"] == "failed":
+            label += " · 未通过"
     if "wave" in step:
         tokens = (f'<p>第 {escape(str(step["run"]))} 轮 · 批次 {escape(str(step["wave"]))} · 计划 v{escape(str(step["revision"]))}  '
                   f'<code>{escape(step["node"])}</code>　{escape(STATES[step["status"]])}</p>')
@@ -103,6 +114,27 @@ def plan_panel(plan):
             f'<div class="inside"><b>{escape(plan["model"])}</b>{raw}{rows}</div></details>')
 
 
+def agent_panel(run):
+    if "agent" not in run:
+        return ""
+    data = run["agent"]
+    reasons = {"initial": "首次选择", "changed_forecast": "调整暂定动作", "multiple_rows": "单行查询命中多行",
+               "grouped_number": "发现数字分组符", "missing_evidence": "验收发现缺项", "invalid_number": "数值无效",
+               "transient": "只读工具暂时失败", "no_match": "没有匹配行", "no_consensus": "多行缺乏共同值",
+               "no_new_fact": "没有新证据", "invalid_decision": "动作不合法", "duplicate": "重复调用",
+               "decision_interrupted": "上一轮决策中断", "unavailable": "工具重试耗尽"}
+    events = ""
+    for item in data["events"]:
+        reason = reasons.get(item["cause"], item["cause"])
+        previous = item["previous"] if item["previous"] != "observe" else "待观察"
+        events += (f'<div class="event"><b>v{item["revision"]} · 第 {item["step"]} 轮</b>　'
+                   f'{escape(reason)}　<code>{escape(previous)} → {escape(item["action"])}</code>'
+                   f'<small>沿用 {len(item["reused"])} 次已提交的取证结果</small></div>')
+    choices = sum(len(set(s["choices"]) - {"finish"}) > 1 for s in run["steps"])
+    return (f'<h2>逐轮决策与计划修订</h2><aside><section><p>已使用 {len(run["steps"])} / {data["limit"]} 轮，'
+            f'其中 {choices} 轮有多个取证动作可选。箭头左侧为上轮暂定动作，右侧为本轮实际选择。</p>{events}</section></aside>')
+
+
 def learning_panel(run):
     lines = []
     if info := run.get("memory_search"):
@@ -125,6 +157,7 @@ def learning_panel(run):
                          f'<br><small>证据调用　{escape(change["evidence"][:10])}…</small></p>')
         mining = item["skill"]
         action = {"propose": "生成待审核候选", "known": "已有相同流程", "collect": "累计独立完成记录",
+                  "skip_dynamic": "调查路径依赖当前数据，跳过固定技能提取",
                   "skip_replay": "技能重放不参与提取"}[mining["action"]]
         name = escape(str(mining.get("name", mining.get("count", ""))))
         lines.append(f"<p>{action}　<code>{name}</code></p>")
@@ -161,7 +194,7 @@ def render(run):
     <div class="metrics"><div><span>完成步骤</span><b>{sum(s['status']=='done' for s in steps)}</b></div>
     <div><span>{"模型规划分句" if plan else "模型决策"}</span><b>{len(decisions)+len(plan.get("proposals", []))}</b></div>
     <div><span>输入 Token</span><b>{total or '—'}</b></div></div></section>
-    <div class="grid"><article>{plan_panel(plan)}<h2>工具执行记录</h2>{cards or "本次没有可回放的工具记录。"}</article>
+    <div class="grid"><article>{plan_panel(plan)}{agent_panel(run)}<h2>工具执行记录</h2>{cards or "本次没有可回放的工具记录。"}</article>
     <aside><h2>任务检查点</h2><section>{events}</section><h2>导出核验</h2>
     <section><small>预览内容的 SHA-256 前缀</small>{hashes or "<p>尚无预览</p>"}
     <p>{receipt}</p></section>{learning_panel(run)}</aside></div>

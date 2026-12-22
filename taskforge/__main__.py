@@ -87,6 +87,19 @@ def planning(args):
 
 
 def run(args):
+    if args.action == "agent":
+        from .investigation import bundle, example
+        custom = bool(args.input or args.key or args.need)
+        if custom and not (args.input and args.key and args.need):
+            raise ValueError("自定义调查需同时提供 --input、--key 和 --need。")
+        if args.mode == "demo" and args.question:
+            raise ValueError("demo 按确定性策略执行，指定问题请用 --mode local。")
+        source = bundle(args.input, args.key, args.need) if custom else example()
+        job = dict(task="agent", question=args.question or "核对所有指定字段并标明来源。",
+                   source=source, mode=args.mode, max_steps=args.max_steps, recall=args.with_memory)
+        if args.token_limit is not None:
+            job["token_limit"] = args.token_limit
+        return execute(ROOT, args.id, "start", job=job, pause_after=args.pause_after)
     if args.action in ("bench", "bench-report"):
         from .bench import run as run_bench
         return run_bench(args)
@@ -146,7 +159,7 @@ def main():
     memory = commands.add_parser("memory", help="本地偏好与完成记录").add_subparsers(dest="op", required=True)
     memory.add_parser("list")
     search = memory.add_parser("search", help="预览命中的核心偏好、普通偏好和历史经验")
-    search.add_argument("--task", choices=[*REGISTRY, "plan"], required=True)
+    search.add_argument("--task", choices=[*REGISTRY, "plan", "agent"], required=True)
     search.add_argument("question")
     search.add_argument("--hybrid-memory", action="store_true", help="返回匹配理由和离线语义检索状态")
     for op in ("mute", "restore"):
@@ -182,6 +195,17 @@ def main():
     start = commands.add_parser("start", help="创建并运行任务")
     start_options(start)
     start.add_argument("--pause-after", type=int, choices=range(1, 21), help="完成第 N 个工具后暂停")
+    agent = commands.add_parser("agent", help="在输入快照上逐轮选择工具，核对跨表证据")
+    agent.add_argument("--id", default=uuid4().hex[:12])
+    agent.add_argument("--mode", choices=("demo", "local"), default="demo")
+    agent.add_argument("--input", type=Path, action="append", help="可重复，表的第一列是查询键")
+    agent.add_argument("--key", help="起始键，例如 ticket_id=INC-72")
+    agent.add_argument("--need", action="append", help="必需字段，可重复，求和写 sum:列名")
+    agent.add_argument("--question", help="给模型的调查偏好，交付范围以 --need 为准")
+    agent.add_argument("--max-steps", type=int, default=16)
+    agent.add_argument("--token-limit", type=int, help="本地模型累计 Token 达到阈值后停止发起新请求")
+    agent.add_argument("--with-memory", action="store_true", help="召回调查经验作为本地模型的参考")
+    agent.add_argument("--pause-after", type=int, choices=range(1, 41), metavar="N")
     plan = commands.add_parser("plan", help="生成长任务计划，等待 resume 确认执行")
     plan.add_argument("--id", default=uuid4().hex[:12])
     plan.add_argument("--mode", choices=["demo", "local"], default="demo")
@@ -227,7 +251,7 @@ def main():
 
     try:
         outcome = run(args)
-        if args.action in ("start", "plan", "revise", "resume", "work", "approve", "reject", "reflect") or getattr(args, "notes", False):
+        if args.action in ("start", "agent", "plan", "revise", "resume", "work", "approve", "reject", "reflect") or getattr(args, "notes", False):
             record(outcome)
         if args.action == "trace" and args.html:
             outcome = {k: outcome[k] for k in ("status", "html", "study_notes") if k in outcome}
@@ -236,7 +260,7 @@ def main():
         print(f"{error} 用 python -m taskforge resume {args.id} 核验。", file=sys.stderr)
         return 3
     except (RuntimeError, ValueError, OSError, sqlite3.Error, csv.Error, subprocess.TimeoutExpired) as error:
-        if args.action in ("start", "resume"):
+        if args.action in ("start", "agent", "resume"):
             try:
                 last = execute(ROOT, args.id, "status")
                 if last["status"] == "interrupted":
