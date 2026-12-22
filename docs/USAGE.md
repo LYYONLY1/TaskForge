@@ -12,8 +12,46 @@ TaskForge 是单机多步任务执行框架。用户提交问题和文件，框�
 | `audit` 报表定制 | 5 | 2 | 先决定是否绘图，再选择是否附异常清单，核对明确的格式要求 |
 | `plan` 跨文件长任务 | 示例 23 | 示例 5 次分句推理 | 模型提议目标，依赖调度、动态分区、人工修订、按步骤恢复 |
 | `agent` 逐轮调查 | 随数据变化 | local 每轮 1 次 | 查看当前证据与缺项，重选操作，核对结果后再审批 |
+| `agent --file` 文件任务 | 随问题变化 | 每轮 1 次 | 模型填写查询参数、跨工具引用结果、压缩与回查 |
 
 短任务在固定流程的分支调用模型。`plan` 从七项可组合目标推导工具依赖，再根据运行结果调整。当前验证范围为单机、注册工具和示例数据。
+
+## 自然语言文件任务
+
+只提供文件和问题。这个入口使用[本机 Qwen](#本地模型准备)，可重复指定 `--file`，无需提供查询键或交付字段。示例在第 2 轮暂停，恢复后继续计算。可以先看[真实回放](file-tools.html)。
+
+```sh
+uv run --frozen python -m taskforge agent --id seconds1 --file examples/files/bench-a.csv --file examples/files/bench-b.csv --question "两份运行记录的 seconds 合计是多少？只给出最终总秒数。" --context-budget 455 --pause-after 2
+uv run --frozen python -m taskforge progress seconds1
+uv run --frozen python -m taskforge resume seconds1
+uv run --frozen python -m taskforge trace seconds1 --html var/seconds1.html --notes
+```
+
+预期为 50.25 秒。以实际 `preview` 和引用来源为准，确认正确才运行 `uv run --frozen python -m taskforge approve seconds1`，发现选错字段可以 `reject`。若无需模型，可从[离线评测](../evals/files/README.md)重放预录响应和真实工具。
+
+![文件快照 F1 与 F2 分别求和，结果 R1 和 R2 被计算工具引用，最后提交 R3](file-tools.png)
+
+### 参数与证据
+
+| 工具 | 模型选择什么 | 程序核对什么 |
+|---|---|---|
+| read_file、read_line、search | 文本文件、行号或关键词 | 限定在 TXT、MD、LOG 快照内。行号从 1 开始，关键词按字面匹配整行，忽略大小写 |
+| get_json | JSON 文件及点分路径 | 只允许真实存在的标量字段，数组下标从 0 开始，忽略 null |
+| lookup、count_rows、sum_column | CSV 文件、列、精确匹配值或目标列 | 同一匹配集有不同返回值时拒绝任取一条。只对整列均为十进制数的字段求和 |
+| calculate | 四则操作和两个数值结果编号 | 使用 Decimal，除法最多保留 8 位小数。无效引用、除零或非数值会失败 |
+| recall | 结果编号及关键词 | 读取完整工具产物，核对摘要后重新匹配原始行 |
+
+输入按顺序分配 F1、F2 等编号，结果按成功顺序分配 R1、R2 等编号。CSV 的查找值可用 `@R1` 精确引用上一次的值。提交与停止是独立控制动作。提交只接受至多 6 个不同的短结果编号，每项最多 320 个字符。报告直接取回引用内容与来源链，保留人审。语义问题仍有可能导致错误引用。
+
+- 输入需为 1～8 个 UTF-8 文件，每个最大 500 KB。文件名限 80 个字内的字母、数字、汉字、空格、下划线、点和短横线。CSV 最多 24 列和 20,000 行，JSON 最多 10 层和 64 条标量路径。问题至多 256 个字符。支持有限的等值筛选、单列聚合和引用运算，不支持任意脚本、联网、目录扫描或模型自行发布文件。
+- 本地运行时依据工具类型、文件结构及既有结果生成 JSON Schema，收到调用后重新校验。问题明确指出行号、计数、字段、跨源合计或操作时，再收窄可用范围。唯一字面值绑定可能扫描给定表的单元格，给模型的结果是候选列和参数。回放标出启用的约束。`--unguided` 关闭问题相关约束，保留类型、权限和结果校验。
+- 先持久化待执行动作，完整结果与观察在同一 SQLite 事务中提交。恢复时验证输入快照与参数。相同工具换参数可以继续调用，重复参数被拒。无效或重复动作连续 3 次触发停止。原文、工具参数和结果都留在本地任务库，`status` 和待审预览可能含业务数据，公开前请自行检查。
+
+### 上下文预算
+
+[工作上下文](../taskforge/working_set.py)默认使用 650 个估算 Token 的软目标，`--context-budget N` 可指定 1～3520。按长度先压缩大结果，再移除低优先级记忆与早期操作，必要时将较早正文缩为编号和来源索引。固定保留问题、工具、最近反馈和证据索引。回查从 SQLite 原文取值。目标过小时允许超过软目标，仍受硬上限控制。
+
+本地窗口为 4096，预留 192 输出和 384 安全余量。正文 UTF-8 字节数作为保守上界，与模型返回的 Token 数分开记录。`--no-compact` 仅关闭压缩。`--token-limit` 是独立的累计计量阈值。另一个跨表调查入口显式传入上下文选项也走预算管理，未指定时保留原来的四轮观察策略。参考 [TaskMind 的预算策略](https://github.com/Tassel9/TaskMind/blob/d45efc0970e3940105cca84579b9a0aa0554c775/backend/app/context/budget.py)和 [Deep Agents](https://github.com/langchain-ai/deepagents) 的长结果卸载思路。
 
 ## 逐轮调查
 
@@ -222,7 +260,7 @@ uv run --frozen --extra semantic python -m taskforge plan --id mem1 --mode local
 
 ## 评测与复现
 
-当前版本的实测结果见 [v5 汇总](../evals/harness/v5/report.md)、[离线筛选报告](../evals/harness/v5/report.html)及[独立调查实验](../evals/agent/README.md)。下面保留早期版本用于故障对照。
+当前版本的实测结果见 [v6 汇总](../evals/harness/v6/report.md)、[离线筛选报告](../evals/harness/v6/report.html)、[独立调查实验](../evals/agent/README.md)及[文件任务与压缩对照](../evals/files/README.md)。下面保留早期版本用于故障对照。
 
 查看 [修复前 3 次失败](../evals/harness/v1/report.html#core-no-errors)、[修复后交互报告](../evals/harness/v2/report.html) 和 [日志追加测试](../evals/harness/logs-extra/report.md)。HTML 下载到本地后可以离线搜索问题、场景 ID 和失败断言，展开每轮工具轨迹。GitHub 上直接看 [Markdown 汇总](../evals/harness/v2/report.md)。详细说明见 [评测口径](../evals/README.md)。
 

@@ -1,0 +1,39 @@
+{
+  "model": "Qwen3-0.6B-Q8_0",
+  "suite": "2d7f960eb027668dd554d9e2eed664dbb106f5bfee79b4a7bbf3783b31b437c1",
+  "arms": {
+    "unguided": {
+      "tasks": 8,
+      "passed": 2,
+      "failed": [
+        "canteen",
+        "tram",
+        "boxes",
+        "signals",
+        "compile",
+        "booking"
+      ],
+      "calls": 16,
+      "multiple_tools": 14,
+      "constrained_tasks": 0,
+      "correct_reports": 1,
+      "correct_abstentions": 1,
+      "input_tokens": 3712,
+      "output_tokens": 455
+    },
+    "guided": {
+      "tasks": 8,
+      "passed": 7,
+      "failed": [
+        "tram"
+      ],
+      "calls": 19,
+      "multiple_tools": 10,
+      "constrained_tasks": 5,
+      "correct_reports": 6,
+      "correct_abstentions": 1,
+      "input_tokens": 4556,
+      "output_tokens": 559
+    }
+  }
+}

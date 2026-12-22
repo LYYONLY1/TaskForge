@@ -4,6 +4,15 @@ import json
 from html import escape
 
 LABELS = {
+    "read_file": ("读取文本快照", "大结果独立保存在 SQLite，后续可以按编号回查。"),
+    "read_line": ("按行号读取", "只读取已授权文本中的一行。"),
+    "search": ("搜索原文", "按关键词作字面匹配，返回完整行。"),
+    "get_json": ("读取 JSON 字段", "路径受本次文件中的字段约束。"),
+    "count_rows": ("统计匹配记录", "按列等值筛选后计数。"),
+    "sum_column": ("列求和", "仅允许在数值列上逐行做十进制求和。"),
+    "calculate": ("引用结果计算", "操作数必须来自已保存的数值结果。"),
+    "recall": ("按编号回查原文", "核对原始结果摘要，再在完整内容中搜索。"),
+    "stop": ("停止取证", "未形成可交付答案。"),
     "lookup": ("单行查询", "精确匹配键，多条记录需要改用其他工具。"),
     "common": ("取多行一致字段", "仅保留所有匹配行中相同且非空的字段。"),
     "sum": ("精确求和", "逐行核对格式，缺失与异常值不计作零。"),
@@ -65,9 +74,23 @@ def card(step, opened):
     output = json.dumps(step.get("output", "等待工具结果"), ensure_ascii=False, indent=2)
     origin = ORIGINS[step["origin"]]
     tokens = ""
+    if "kept_results" in context:
+        if step["tool"] == "lookup":
+            label, hint = "等值查表", "多行匹配要求返回值相同，关联键可以来自上一条结果。"
+        if step["tool"] == "finish":
+            label, hint = "提交引用", "只接受已有短结果编号，提交后仍由人核对语义。"
+        refs = escape("、".join(context["offloaded"])) or "无"
+        tokens += (f'<p>可回查结果 {context["kept_results"]} 项　·　压缩正文 {refs}　·　'
+                   f'省略较早操作 {context["omitted_turns"]} 轮</p>')
+        if context.get("constraints"):
+            tokens += f'<p>问题约束　<code>{escape(" / ".join(context["constraints"]))}</code></p>'
     if "action" in step:
-        tokens = (f'<p><code>{escape(step["action"])}</code>　·　{escape(step["output"]["code"])}'
-                  f'　·　暂定下一步 <code>{escape(step.get("forecast", "—"))}</code></p>')
+        tokens += f'<p><code>{escape(step["action"])}</code>　·　{escape(step["output"]["code"])}'
+        if "forecast" in step:
+            tokens += f'　·　暂定下一步 <code>{escape(step["forecast"])}</code>'
+        if step.get("file"):
+            tokens += f'　·　<code>{escape(step["file"])}</code>'
+        tokens += "</p>"
         if step["status"] == "failed":
             label += " · 未通过"
     if "wave" in step:
@@ -118,6 +141,20 @@ def agent_panel(run):
     if "agent" not in run:
         return ""
     data = run["agent"]
+    if data.get("workspace") == "files":
+        steps = run["steps"]
+        rows = ""
+        for step in steps:
+            note = step["output"]
+            src = note.get("inputs") or note.get("refs") or [step.get("file") or "—"]
+            value = note.get("ref", note["code"])
+            rows += (f'<div class="event"><b>{step["step"]} · {escape(step["tool"])}</b>　'
+                     f'<code>{escape(" + ".join(src))} → {escape(value)}</code></div>')
+        count = sum(len(set(s["choices"])-{"finish","stop"}) > 1 for s in steps)
+        compact = sum(s["context"]["stage"] != "full" for s in steps)
+        return (f'<h2>文件与证据来源</h2><aside><section><p>已使用 {len(steps)} / {data["limit"]} 轮，'
+                f'{count} 轮可选多种查询工具，{compact} 轮触发压缩。</p>{rows}'
+                '<small>F 代表输入文件，R 代表已核验摘要的工具结果。正文仅保存在本地。</small></section></aside>')
     reasons = {"initial": "首次选择", "changed_forecast": "调整暂定动作", "multiple_rows": "单行查询命中多行",
                "grouped_number": "发现数字分组符", "missing_evidence": "验收发现缺项", "invalid_number": "数值无效",
                "transient": "只读工具暂时失败", "no_match": "没有匹配行", "no_consensus": "多行缺乏共同值",

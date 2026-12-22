@@ -8,6 +8,8 @@ from typing import Protocol
 from uuid import uuid4
 
 from . import agent_policy as policy
+from . import tool_calls
+from .file_tools import FileWorkspace
 from .context import Budget, BudgetExceeded
 from .decision import Paused
 from .local import local_model
@@ -45,9 +47,12 @@ def load(db):
 
 
 def summary(state):
-    return dict(steps=state["steps"], agent={
+    data = dict(steps=state["steps"], agent={
         k: state[k] for k in ("status", "limit", "revision", "events", "forecast", "reason", "pending",
                               "missing", "evidence", "snapshot", "stalled", "tokens", "token_limit")})
+    if state.get("workspace") == "files":
+        data["agent"].update(workspace="files", selected=state.get("selected", []))
+    return data
 
 
 def progress(directory):
@@ -137,8 +142,15 @@ def commit_action(env, state, pending):
 
 
 def choose(env, state, db, job, options, chat):
-    messages, schema, context = policy.request(env, state, job["question"], options, job.get("memory", ()))
-    choices = schema["properties"]["action"]["enum"]
+    files = isinstance(env, FileWorkspace)
+    if files:
+        messages, schema, context, choices = tool_calls.request(env, state, db, job)
+        state["offloaded"] = sorted(set(state.get("offloaded", ())) | set(context["offloaded"]))
+    else:
+        messages, schema, context = policy.request(
+            env, state, job["question"], options, job.get("memory", ()),
+            target=job.get("context_budget"), compact=job.get("compact", True))
+        choices = schema["properties"]["action"]["enum"]
     # Charge a round before sending the model request, even across abrupt process exits.
     step = dict(step=len(state["steps"]) + 1, origin=job["mode"], call_id=uuid4().hex,
                 action="unresolved", tool="decision", choices=choices, status="deciding",
@@ -146,6 +158,26 @@ def choose(env, state, db, job, options, chat):
     state["pending"] = step
     save(db, state)
     start = perf_counter()
+    if files:
+        call, usage = tool_calls.decide(chat, messages, schema)
+        step.update(ms=round((perf_counter() - start) * 1000, 2), usage=usage)
+        if not tool_calls.validate(call, schema):
+            finalize_step(state, step, "invalid_decision")
+            state["stalled"] += 1
+        else:
+            action = call["tool"]
+            signature = tool_calls.signature(call)
+            step.update(tool=action, action=action, signature=signature, file=call.get("file"))
+            if signature in state["tried"]:
+                finalize_step(state, step, "duplicate")
+                state["stalled"] += 1
+            else:
+                record_plan(state, action, "observe")
+                step.update(status="pending", revision=state["revision"])
+                state["file_call"] = call
+                state["stalled"] = 0
+        save(db, state)
+        return
     if job["mode"] == "local":
         action, forecast, usage = policy.decide(chat, messages, schema)
     else:
@@ -167,11 +199,22 @@ def choose(env, state, db, job, options, chat):
     save(db, state)
 
 
-def run_agent(folder, job, env: Workspace, *, pause_after=None, model=None, guard=None):
+def run_agent(folder, job, env: Workspace | FileWorkspace, *, pause_after=None, model=None, guard=None):
+    files = isinstance(env, FileWorkspace)
     with ExitStack() as stack:
         db = stack.enter_context(closing(sqlite3.connect(folder / "agent.sqlite")))
         db.execute("CREATE TABLE IF NOT EXISTS checkpoint(id INTEGER PRIMARY KEY, payload TEXT NOT NULL)")
+        if files:
+            tool_calls.initialize(db)
         state = load(db) or begin(env, job.get("max_steps", 16), job.get("token_limit"))
+        if files:
+            state["workspace"] = "files"
+            state.setdefault("constraints", tool_calls.scope(job["question"], env, enabled=job.get("guided", True)))
+            state.setdefault("requested_fields", [f for d in env.docs.values() for f in d.fields if f in job["question"]])
+            if job.get("policy_version", 3) >= 2 and "explicit" not in state:
+                state["explicit"] = tool_calls.explicit_fields(job["question"], env) if job.get("guided", True) else {}
+                if job.get("policy_version", 3) >= 3 and job.get("guided", True):
+                    tool_calls.refine(state, job["question"], env)
         if state["snapshot"] != env.digest:
             raise ValueError("输入快照已变化，拒绝沿用已有证据。")
         if state["pending"] and state["pending"]["status"] == "deciding":
@@ -186,7 +229,14 @@ def run_agent(folder, job, env: Workspace, *, pause_after=None, model=None, guar
                 guard()
             if state["pending"]:
                 # A crash after invoking can replay this read. Only the committed observation counts.
-                commit_action(env, state, state["pending"])
+                if files:
+                    step = state["pending"]
+                    started = perf_counter()
+                    code, details = tool_calls.commit(env, state, db, step)
+                    step["tool_ms"] = round((perf_counter() - started) * 1000, 2)
+                    finalize_step(state, step, code, **details)
+                else:
+                    commit_action(env, state, state["pending"])
                 save(db, state)
                 continue
             if state["stalled"] >= STALL_LIMIT:
@@ -198,7 +248,7 @@ def run_agent(folder, job, env: Workspace, *, pause_after=None, model=None, guar
             if state["token_limit"] and state["tokens"] >= state["token_limit"]:
                 state.update(status="budget_exhausted", reason="token_limit")
                 break
-            options = env.options(state["facts"], state["tried"])
+            options = {} if files else env.options(state["facts"], state["tried"])
             if state["missing"] and not options:
                 state.update(status="blocked", reason="no_evidence_path")
                 break
@@ -217,4 +267,5 @@ def run_agent(folder, job, env: Workspace, *, pause_after=None, model=None, guar
             raise BudgetExceeded(f"调查预算耗尽（{state['reason']}）。")
         if state["status"] != "prepared":
             raise Paused
-        return {**summary(state), "tool": "finish"}, env.report(state["facts"]), {}
+        preview = tool_calls.report(state, db) if files else env.report(state["facts"])
+        return {**summary(state), "tool": "finish"}, preview, {}

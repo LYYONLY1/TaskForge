@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+    <title>执行回放 · file-evidence</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f1;color:#193630;font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1020px;padding:30px 24px 64px;margin:auto}header,summary,.flex{display:flex;align-items:center;gap:16px}
+header{justify-content:space-between;padding-bottom:23px}b{font-weight:650}.mark{display:inline-grid;place-items:center;background:#135b4d;color:white;border-radius:8px;width:36px;height:36px;margin-right:10px}
+.hero{background:#123b34;color:#ecfff5;padding:26px 32px;border-radius:19px}.hero small{color:#9bd4c3;letter-spacing:2px}
+h1{font-size:29px;line-height:1.3;margin:12px 0 22px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;border-top:1px solid #ffffff35;padding-top:17px}
+.metrics span{display:block;color:#b5d9cd;font-size:13px}.metrics b{font:600 23px/1.6 Consolas,monospace}
+.grid{display:grid;grid-template-columns:2.05fr 1fr;gap:24px}h2{font-size:18px;margin:25px 0 13px}
+aside>section,details{background:white;border:1px solid #dae3dd;border-radius:13px;margin-bottom:10px}
+details[open]{border:1px solid #77ad98}summary{cursor:pointer;padding:16px;list-style:none}summary::-webkit-details-marker{display:none}
+summary:hover{background:#f8fcfa;border-radius:13px}summary span:first-child{font:600 14px Consolas;color:#24755e}
+summary small{margin-left:auto;color:#437469}summary:after{content:"＋"}details[open] summary:after{content:"−"}
+.inside{padding:0 20px 20px}p{margin:8px 0 14px}code,pre{font:13px/1.65 Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+pre{padding:14px;background:#f2f6f3;border-radius:8px;margin-bottom:8px}small,footer{color:#59736a}
+aside>section{padding:19px 20px}.event{padding:0 0 18px 15px;border-left:2px solid #dbeae4;position:relative}.event:before{position:absolute;content:"";left:-5px;top:8px;border-radius:5px;background:#24795f;width:8px;height:8px}
+.event:last-child{padding-bottom:0}.event small{display:block}.badge{background:#dcf1e7;padding:3px 9px;border-radius:7px;color:#145748}
+footer{font-size:13px;margin-top:25px}.wide{overflow-wrap:anywhere}.note{padding:15px;background:#faf3dc;border-radius:10px}
+@media(max-width:700px){main{padding:18px 12px}.grid{grid-template-columns:1fr;gap:0}.hero{padding:22px 17px}h1{font-size:23px}.metrics b{font-size:18px}summary{gap:8px}header{flex-wrap:wrap}}
+</style>
+    <main><header><b><span class="mark">TF</span>TaskForge　/　执行回放</b><span class="badge">等待人工确认</span></header>
+    <section class="hero"><small>RUN　/　AGENT</small><h1 class="wide">file-evidence</h1>
+    <div class="metrics"><div><span>完成步骤</span><b>4</b></div>
+    <div><span>模型决策</span><b>4</b></div>
+    <div><span>输入 Token</span><b>1141</b></div></div></section>
+    <div class="grid"><article><h2>文件与证据来源</h2><aside><section><p>已使用 4 / 16 轮，4 轮可选多种查询工具，2 轮触发压缩。</p><div class="event"><b>1 · sum_column</b>　<code>F1 → R1</code></div><div class="event"><b>2 · sum_column</b>　<code>F2 → R2</code></div><div class="event"><b>3 · calculate</b>　<code>R1 + R2 → R3</code></div><div class="event"><b>4 · finish</b>　<code>R3 → ok</code></div><small>F 代表输入文件，R 代表已核验摘要的工具结果。正文仅保存在本地。</small></section></aside><h2>工具执行记录</h2><details open><summary><span>01</span>
+    <b>列求和</b><small>本地模型</small></summary>
+    <div class="inside"><code>sum_column</code><p>仅允许在数值列上逐行做十进制求和。</p>
+    <small>可用工具　lookup / sum_column / count_rows</small><br>
+    <small>决策 1453.25 ms　·　工具 0.47 ms　·　local</small>
+    <p>可回查结果 0 项　·　压缩正文 无　·　省略较早操作 0 轮</p><p>问题约束　<code>combined / required_files / operation</code></p><p><code>sum_column</code>　·　ok　·　<code>F1</code></p><p>实测输入 246 Token，输出 26 Token。</p><small>上下文估算 469 → 469 · full</small><pre>{
+  &quot;code&quot;: &quot;ok&quot;,
+  &quot;ref&quot;: &quot;R1&quot;,
+  &quot;chars&quot;: 2,
+  &quot;inputs&quot;: []
+}</pre><small class="wide">调用 ID　413beb33732e47eea5308de045e1aeb6</small>
+    </div></details><details open><summary><span>02</span>
+    <b>列求和</b><small>本地模型</small></summary>
+    <div class="inside"><code>sum_column</code><p>仅允许在数值列上逐行做十进制求和。</p>
+    <small>可用工具　lookup / sum_column / count_rows</small><br>
+    <small>决策 1037.3 ms　·　工具 0.49 ms　·　local</small>
+    <p>可回查结果 1 项　·　压缩正文 无　·　省略较早操作 0 轮</p><p>问题约束　<code>combined / required_files / operation</code></p><p><code>sum_column</code>　·　ok　·　<code>F2</code></p><p>实测输入 279 Token，输出 27 Token。</p><small>上下文估算 516 → 516 · full</small><pre>{
+  &quot;code&quot;: &quot;ok&quot;,
+  &quot;ref&quot;: &quot;R2&quot;,
+  &quot;chars&quot;: 5,
+  &quot;inputs&quot;: []
+}</pre><small class="wide">调用 ID　2853a4da2d1b472f97310944cef9231d</small>
+    </div></details><details open><summary><span>03</span>
+    <b>引用结果计算</b><small>本地模型</small></summary>
+    <div class="inside"><code>calculate</code><p>操作数必须来自已保存的数值结果。</p>
+    <small>可用工具　lookup / count_rows / calculate</small><br>
+    <small>决策 1874.17 ms　·　工具 0.62 ms　·　local</small>
+    <p>可回查结果 2 项　·　压缩正文 R1　·　省略较早操作 1 轮</p><p>问题约束　<code>combined / required_files / operation</code></p><p><code>calculate</code>　·　ok</p><p>实测输入 290 Token，输出 30 Token。</p><small>上下文估算 553 → 535 · summary</small><pre>{
+  &quot;code&quot;: &quot;ok&quot;,
+  &quot;ref&quot;: &quot;R3&quot;,
+  &quot;chars&quot;: 5,
+  &quot;inputs&quot;: [
+    &quot;R1&quot;,
+    &quot;R2&quot;
+  ]
+}</pre><small class="wide">调用 ID　dbe7a9bf2d7246df8946feea81c80b91</small>
+    </div></details><details open><summary><span>04</span>
+    <b>提交引用</b><small>本地模型</small></summary>
+    <div class="inside"><code>finish</code><p>只接受已有短结果编号，提交后仍由人核对语义。</p>
+    <small>可用工具　lookup / count_rows / calculate / recall / finish</small><br>
+    <small>决策 1115.78 ms　·　工具 0.19 ms　·　local</small>
+    <p>可回查结果 3 项　·　压缩正文 R1、R2　·　省略较早操作 2 轮</p><p>问题约束　<code>combined / required_files / operation</code></p><p><code>finish</code>　·　ok</p><p>实测输入 326 Token，输出 24 Token。</p><small>上下文估算 640 → 601 · summary</small><pre>{
+  &quot;code&quot;: &quot;ok&quot;,
+  &quot;refs&quot;: [
+    &quot;R3&quot;
+  ]
+}</pre><small class="wide">调用 ID　251d168a51974480a46b11e5ab431b9f</small>
+    </div></details></article>
+    <aside><h2>任务检查点</h2><section><div class="event">输入已保存<small>18:58:50 UTC</small></div><div class="event">等待人工确认<small>18:58:59 UTC</small></div></section><h2>导出核验</h2>
+    <section><small>预览内容的 SHA-256 前缀</small><p><b>report.md</b><br><code>cf434883945d1155fc6db7b5…</code></p>
+    <p></p></section></aside></div>
+    <footer>本地只读快照。点击步骤查看选择、用时和结果摘要。核验状态以生成回放时为准。</footer>
+    </main></html>

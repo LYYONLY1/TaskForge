@@ -1,0 +1,15 @@
+{
+  "model": "Qwen3-0.6B-Q8_0",
+  "fixed_prefix": "read_file(F1)",
+  "pairs": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "first_input_full": 2358,
+  "first_input_compact": 741,
+  "reduction_pct": 68.58,
+  "calls": 14,
+  "recall_with_original": 7,
+  "failures": []
+}

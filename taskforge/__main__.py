@@ -90,6 +90,20 @@ def run(args):
     if args.action == "agent":
         from .investigation import bundle, example
         custom = bool(args.input or args.key or args.need)
+        if args.file:
+            from .file_tools import snapshot as files
+            if custom or not args.question or args.mode == "demo":
+                raise ValueError("--file 请配合 --question 使用，省略 --key、--input、--need 与 demo。")
+            target = 650 if args.context_budget is None else args.context_budget
+            job = dict(task="agent", workspace="files", source=files(args.file), question=args.question,
+                       mode="local", max_steps=args.max_steps, context_budget=target,
+                       compact=not args.no_compact, guided=not args.unguided, recall=args.with_memory)
+            if args.token_limit is not None:
+                job["token_limit"] = args.token_limit
+            return execute(ROOT, args.id, "start", job=job, pause_after=args.pause_after)
+        args.mode = args.mode or "demo"
+        if args.unguided:
+            raise ValueError("请配合 --file 使用 --unguided。")
         if custom and not (args.input and args.key and args.need):
             raise ValueError("自定义调查需同时提供 --input、--key 和 --need。")
         if args.mode == "demo" and args.question:
@@ -97,6 +111,8 @@ def run(args):
         source = bundle(args.input, args.key, args.need) if custom else example()
         job = dict(task="agent", question=args.question or "核对所有指定字段并标明来源。",
                    source=source, mode=args.mode, max_steps=args.max_steps, recall=args.with_memory)
+        if args.context_budget is not None or args.no_compact:
+            job.update(context_budget=650 if args.context_budget is None else args.context_budget, compact=not args.no_compact)
         if args.token_limit is not None:
             job["token_limit"] = args.token_limit
         return execute(ROOT, args.id, "start", job=job, pause_after=args.pause_after)
@@ -197,11 +213,15 @@ def main():
     start.add_argument("--pause-after", type=int, choices=range(1, 21), help="完成第 N 个工具后暂停")
     agent = commands.add_parser("agent", help="在输入快照上逐轮选择工具，核对跨表证据")
     agent.add_argument("--id", default=uuid4().hex[:12])
-    agent.add_argument("--mode", choices=("demo", "local"), default="demo")
+    agent.add_argument("--mode", choices=("demo", "local"), help="普通调查默认 demo，--file 使用 local")
+    agent.add_argument("--file", type=Path, action="append", help="让本地模型直接回答文件问题，可重复")
+    agent.add_argument("--context-budget", type=int, metavar="N", help="上下文软目标，1～3520 估算 Token")
+    agent.add_argument("--no-compact", action="store_true", help="停用工作上下文压缩，保留硬上限")
+    agent.add_argument("--unguided", action="store_true", help="对照实验，关闭从问题提取的显式约束")
     agent.add_argument("--input", type=Path, action="append", help="可重复，表的第一列是查询键")
     agent.add_argument("--key", help="起始键，例如 ticket_id=INC-72")
     agent.add_argument("--need", action="append", help="必需字段，可重复，求和写 sum:列名")
-    agent.add_argument("--question", help="给模型的调查偏好，交付范围以 --need 为准")
+    agent.add_argument("--question", help="文件任务的自然语言问题，跨表调查的偏好")
     agent.add_argument("--max-steps", type=int, default=16)
     agent.add_argument("--token-limit", type=int, help="本地模型累计 Token 达到阈值后停止发起新请求")
     agent.add_argument("--with-memory", action="store_true", help="召回调查经验作为本地模型的参考")

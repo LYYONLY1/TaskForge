@@ -1,6 +1,6 @@
 # TaskForge 本机评测记录
 
-[当前 v5 评测](harness/v5/report.md) · [逐轮调查与故障恢复](agent/README.md) · [记忆检索及下游效果](memory/README.md) · [软件测试场景](ci/summary.json)
+[当前 v6 评测](harness/v6/report.md) · [自然语言文件任务与上下文](files/README.md) · [逐轮调查与故障恢复](agent/README.md) · [记忆检索及下游效果](memory/README.md) · [软件测试场景](ci/summary.json)
 
 ## 统一评测
 

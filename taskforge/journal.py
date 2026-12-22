@@ -27,8 +27,17 @@ def run_note(folder: Path, action, result):
     state = result["status"]
     lines = [f"\n## {action} · {state} · {timestamp()}\n"]
     if investigation := result.get("agent"):
+        if investigation.get("workspace") == "files":
+            for step in steps:
+                context = step["context"]
+                if context.get("offloaded"):
+                    lines.append(f"- 第 {step['step']} 轮仅保留索引或预览的结果为 "
+                                 f"{'、'.join(context['offloaded'])}，省略早期操作 {context['omitted_turns']} 轮。")
+                if context.get("constraints"):
+                    lines.append(f"- 第 {step['step']} 轮启用问题约束 {'、'.join(context['constraints'])}。")
+            lines.append("复盘问题　引用确实来自原文，为什么仍可能答非所问？从哪个步骤能看出程序收窄了模型选择？")
         lines.append(f"调查已用 {len(steps)}/{investigation['limit']} 轮，"
-                     f"其中 {sum(len(set(s['choices']) - {'finish'}) > 1 for s in steps)} 轮有多个取证动作可选。")
+                     f"其中 {sum(len(set(s['choices']) - {'finish', 'stop'}) > 1 for s in steps)} 轮有多个取证动作可选。")
         for event in investigation["events"]:
             lines.append(f"- v{event['revision']} 第 {event['step']} 轮 {event['cause']}　"
                          f"{event['previous']} → {event['action']}，继承 {len(event['reused'])} 次取证。")

@@ -16,6 +16,7 @@ from langgraph.types import Command, interrupt
 from .context import BudgetExceeded
 from .agent_loop import progress as agent_progress, run_agent
 from .investigation import Investigation
+from .file_tools import FileWorkspace
 from .library import for_inference, recall, reflect, reflection, skill, threshold_version, validate_name
 from .decision import Paused, run_analysis, saved_trace
 from .plan_runtime import run_plan, progress, revise
@@ -29,6 +30,9 @@ class SimulatedStop(Exception):
 
 
 class Job(TypedDict, total=False):
+    workspace: str
+    guided: bool
+    policy_version: int
     mode: str
     question: str
     source: bytes
@@ -138,8 +142,9 @@ def build_graph(folder: Path, saver, stop_after_write: bool, pause_after, model,
         # The tool loop owns its checkpoint namespace independently of the approval graph.
         try:
             if state.get("task") == "agent":
+                workspace = FileWorkspace if state.get("workspace") == "files" else Investigation
                 analysis, preview, figures = Context().run(
-                    run_agent, folder, state, Investigation(state["source"]),
+                    run_agent, folder, state, workspace(state["source"]),
                     pause_after=pause_after, model=model, guard=guard,
                 )
             elif state.get("task") == "plan":
@@ -252,13 +257,22 @@ def execute(root: Path, run_id: str, action: str, *, job: Job | None = None,
             raise ValueError(f"轮次范围为 1～{limit}，上下文软预算范围为 1～3520。")
         allowed = {"source", "mode", "task", "question", "mcp", "max_steps", "hybrid_memory"}
         if investigating:
-            allowed = {"source", "mode", "task", "question", "max_steps", "token_limit", "recall"}
+            allowed = {"source", "mode", "task", "question", "max_steps", "token_limit", "recall",
+                       "context_budget", "compact"}
             if (type(job.get("token_limit", 1)) is not int or job.get("token_limit", 1) < 1
                     or ("token_limit" in job and job["mode"] != "local")):
                 raise ValueError("累计 Token 阈值只适用于 local 且必须为正整数。")
             if job["mode"] == "codex" or len(job["question"]) > 256:
                 raise ValueError("调查模式支持 demo 和 local，问题最多 256 字符。")
-            Investigation(job["source"])
+            if job.get("workspace") == "files":
+                if job["mode"] != "local":
+                    raise ValueError("自然语言文件任务需要 local 模式。")
+                allowed.update({"workspace", "guided", "policy_version"})
+                if job.get("policy_version", 3) not in (1, 2, 3):
+                    raise ValueError("文件工具约束版本无效。")
+                FileWorkspace(job["source"])
+            else:
+                Investigation(job["source"])
         elif planning:
             allowed.update({"log_source", "goals", "issues_at", "skill_name", "recall", "reuse_threshold",
                             "missing_sources", "using_examples"})

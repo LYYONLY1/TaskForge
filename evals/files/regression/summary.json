@@ -1,0 +1,37 @@
+{
+  "model": "Qwen3-0.6B-Q8_0",
+  "suite": "45aa583eff81cbec4c16cbdab92ebd15ff48a6bb7f652ce7d12b07f98c25bc3f",
+  "arms": {
+    "unguided": {
+      "tasks": 12,
+      "passed": 6,
+      "failed": [
+        "gallery",
+        "radio",
+        "pottery",
+        "archive",
+        "power",
+        "library"
+      ],
+      "calls": 24,
+      "multiple_tools": 20,
+      "constrained_tasks": 0,
+      "correct_reports": 5,
+      "correct_abstentions": 1,
+      "input_tokens": 5599,
+      "output_tokens": 654
+    },
+    "guided": {
+      "tasks": 12,
+      "passed": 12,
+      "failed": [],
+      "calls": 28,
+      "multiple_tools": 16,
+      "constrained_tasks": 7,
+      "correct_reports": 11,
+      "correct_abstentions": 1,
+      "input_tokens": 6724,
+      "output_tokens": 852
+    }
+  }
+}

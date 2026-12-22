@@ -1,0 +1,329 @@
+{
+  "trials": 204,
+  "passed": 204,
+  "pass_pct": 100.0,
+  "cases": 68,
+  "stable": 68,
+  "stable_pct": 100.0,
+  "mixed": 0,
+  "always_failed": 0,
+  "model": "Qwen3-0.6B-Q8_0",
+  "repeats": 3,
+  "contract": "6dd55a918f3b436dd7aa16c2373fa0b66e8d2f4884cf5b13617d189561dc6454",
+  "runtime": "dd1d1c55a79053e7d062047516e03c8e47cb3e42a4a394e3ee9967af78296b5f",
+  "failed": 0,
+  "distinct_questions": 52,
+  "local_steps": 153,
+  "corrected": 9,
+  "plans": 93,
+  "raw_matches": 84,
+  "live_samples": 204,
+  "calls": 333,
+  "returned": 333,
+  "input_tokens": 59868,
+  "output_tokens": 4140,
+  "elapsed_p50_ms": 724,
+  "elapsed_p95_ms": 1963,
+  "checks": {
+    "approval.changed": {
+      "checked": 3,
+      "passed": 3
+    },
+    "approval.conflict": {
+      "checked": 3,
+      "passed": 3
+    },
+    "approval.early_denied": {
+      "checked": 3,
+      "passed": 3
+    },
+    "approval.no_files": {
+      "checked": 201,
+      "passed": 201
+    },
+    "approval.preview": {
+      "checked": 201,
+      "passed": 201
+    },
+    "approval.rejected": {
+      "checked": 3,
+      "passed": 3
+    },
+    "approval.start": {
+      "checked": 204,
+      "passed": 204
+    },
+    "budget.calls": {
+      "checked": 3,
+      "passed": 3
+    },
+    "budget.no_files": {
+      "checked": 3,
+      "passed": 3
+    },
+    "budget.stopped": {
+      "checked": 3,
+      "passed": 3
+    },
+    "budget.terminal": {
+      "checked": 3,
+      "passed": 3
+    },
+    "checkpoint.first": {
+      "checked": 204,
+      "passed": 204
+    },
+    "checkpoint.preserved": {
+      "checked": 201,
+      "passed": 201
+    },
+    "checkpoint.stop_at": {
+      "checked": 198,
+      "passed": 198
+    },
+    "context.trimmed": {
+      "checked": 24,
+      "passed": 24
+    },
+    "export.chart": {
+      "checked": 195,
+      "passed": 195
+    },
+    "export.hashes": {
+      "checked": 195,
+      "passed": 195
+    },
+    "export.interrupted": {
+      "checked": 195,
+      "passed": 195
+    },
+    "export.preview": {
+      "checked": 195,
+      "passed": 195
+    },
+    "facts.manifest": {
+      "checked": 201,
+      "passed": 201
+    },
+    "facts.markdown": {
+      "checked": 201,
+      "passed": 201
+    },
+    "facts.result": {
+      "checked": 201,
+      "passed": 201
+    },
+    "memory.applied": {
+      "checked": 3,
+      "passed": 3
+    },
+    "memory.conflict": {
+      "checked": 3,
+      "passed": 3
+    },
+    "memory.evidence": {
+      "checked": 3,
+      "passed": 3
+    },
+    "memory.model": {
+      "checked": 3,
+      "passed": 3
+    },
+    "memory.newer_value": {
+      "checked": 3,
+      "passed": 3
+    },
+    "memory.recalled": {
+      "checked": 24,
+      "passed": 24
+    },
+    "model.live": {
+      "checked": 204,
+      "passed": 204
+    },
+    "model.usage": {
+      "checked": 204,
+      "passed": 204
+    },
+    "plan.dependencies": {
+      "checked": 90,
+      "passed": 90
+    },
+    "plan.goals": {
+      "checked": 93,
+      "passed": 93
+    },
+    "recovery.idempotent": {
+      "checked": 192,
+      "passed": 192
+    },
+    "recovery.no_rewrite": {
+      "checked": 192,
+      "passed": 192
+    },
+    "recovery.status": {
+      "checked": 192,
+      "passed": 192
+    },
+    "repair.blocked": {
+      "checked": 3,
+      "passed": 3
+    },
+    "repair.kept": {
+      "checked": 3,
+      "passed": 3
+    },
+    "repair.sibling": {
+      "checked": 3,
+      "passed": 3
+    },
+    "revision.stale": {
+      "checked": 3,
+      "passed": 3
+    },
+    "skill.conditional": {
+      "checked": 6,
+      "passed": 6
+    },
+    "skill.evidence": {
+      "checked": 21,
+      "passed": 21
+    },
+    "skill.fresh_input": {
+      "checked": 9,
+      "passed": 9
+    },
+    "skill.loader": {
+      "checked": 9,
+      "passed": 9
+    },
+    "skill.no_candidate": {
+      "checked": 3,
+      "passed": 3
+    },
+    "skill.no_model": {
+      "checked": 9,
+      "passed": 9
+    },
+    "skill.no_vote": {
+      "checked": 3,
+      "passed": 3
+    },
+    "skill.pending": {
+      "checked": 21,
+      "passed": 21
+    },
+    "skill.regions": {
+      "checked": 6,
+      "passed": 6
+    },
+    "skill.rejected": {
+      "checked": 3,
+      "passed": 3
+    },
+    "skill.review": {
+      "checked": 9,
+      "passed": 9
+    },
+    "skill.revoked": {
+      "checked": 3,
+      "passed": 3
+    },
+    "skill.single": {
+      "checked": 21,
+      "passed": 21
+    },
+    "skill.unapproved": {
+      "checked": 21,
+      "passed": 21
+    },
+    "skill.wrong_task": {
+      "checked": 3,
+      "passed": 3
+    },
+    "tools.failed": {
+      "checked": 201,
+      "passed": 201
+    },
+    "tools.no_duplicates": {
+      "checked": 90,
+      "passed": 90
+    },
+    "tools.path": {
+      "checked": 201,
+      "passed": 201
+    },
+    "tools.transport": {
+      "checked": 6,
+      "passed": 6
+    },
+    "tools.unique_calls": {
+      "checked": 201,
+      "passed": 201
+    }
+  },
+  "errors": {},
+  "failed_cases": [],
+  "groups": {
+    "core": {
+      "trials": 36,
+      "passed": 36,
+      "pass_pct": 100.0,
+      "cases": 12,
+      "stable": 12,
+      "stable_pct": 100.0,
+      "mixed": 0,
+      "always_failed": 0
+    },
+    "audit": {
+      "trials": 42,
+      "passed": 42,
+      "pass_pct": 100.0,
+      "cases": 14,
+      "stable": 14,
+      "stable_pct": 100.0,
+      "mixed": 0,
+      "always_failed": 0
+    },
+    "plan": {
+      "trials": 48,
+      "passed": 48,
+      "pass_pct": 100.0,
+      "cases": 16,
+      "stable": 16,
+      "stable_pct": 100.0,
+      "mixed": 0,
+      "always_failed": 0
+    },
+    "recovery": {
+      "trials": 30,
+      "passed": 30,
+      "pass_pct": 100.0,
+      "cases": 10,
+      "stable": 10,
+      "stable_pct": 100.0,
+      "mixed": 0,
+      "always_failed": 0
+    },
+    "memory": {
+      "trials": 24,
+      "passed": 24,
+      "pass_pct": 100.0,
+      "cases": 8,
+      "stable": 8,
+      "stable_pct": 100.0,
+      "mixed": 0,
+      "always_failed": 0
+    },
+    "skill": {
+      "trials": 24,
+      "passed": 24,
+      "pass_pct": 100.0,
+      "cases": 8,
+      "stable": 8,
+      "stable_pct": 100.0,
+      "mixed": 0,
+      "always_failed": 0
+    }
+  }
+}

@@ -15,7 +15,7 @@ SYSTEM = (
 )
 
 
-def request(env, state, question, options, memory=()):
+def request(env, state, question, options, memory=(), *, target=None, compact=True):
     missing = env.missing(state["facts"])
     choices = list(options)
     if not missing or not state["early_finish"]:
@@ -33,6 +33,12 @@ def request(env, state, question, options, memory=()):
         from .experience import prompt_data
         payload["过往参考"] = prompt_data(memory)
     observations = [(s["action"], s["output"]["code"]) for s in state["steps"]]
+    if target is not None:
+        from .working_set import project
+        hints = payload.pop("过往参考", [])
+        messages, stats = project(SYSTEM.format(instructions=env.instructions), payload, {},
+                                  observations, hints, target, compact, {})
+        return messages, schema, stats
 
     def messages(history):
         text = json.dumps({**payload, "观察": history}, ensure_ascii=False, separators=(",", ":"))

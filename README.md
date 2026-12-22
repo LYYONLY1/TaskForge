@@ -4,11 +4,28 @@
 
 一份联合分析要读订单、核对每个地区的账目、汇总日志并生成图表。如果第 10 步意外中断，哪些结果可以保留？如果报告已写出，但进程来不及登记完成状态，重试时怎样避免覆盖文件？
 
-TaskForge 把模型选择、工具执行、人工审批和文件发布分开记录。使用任务 ID 就能恢复进度、修订计划并检查每次工具调用。订单 CSV 和服务日志支持七个可组合目标。另一组独立的 CI 测试记录分析任务也使用相同的工具循环、审批和恢复机制。
+TaskForge 把模型选择、工具执行、人工审批和文件发布分开记录。给出文件和问题，模型可以逐轮查找证据、引用前一步结果并完成计算。也可以用七个可组合目标规划长任务。使用任务 ID 就能恢复进度并检查每次工具调用。
 
-[使用手册](docs/USAGE.md) · [8 轮纠错回放](docs/investigation.html) · [23 步长任务回放](docs/regional-report.html) · [示例报告](docs/example/report.md) · [评测结果](evals/README.md)
+[使用手册](docs/USAGE.md) · [4 轮文件任务回放](docs/file-tools.html) · [8 轮纠错回放](docs/investigation.html) · [23 步长任务回放](docs/regional-report.html) · [示例报告](docs/example/report.md) · [评测结果](evals/README.md)
 
 ![一次真实本地推理的执行记录，展开 12 个地区后共 23 步，分 9 批完成](docs/run.png)
+
+## 只给文件和问题，模型能做什么？
+
+在一次[本地 Qwen 运行](docs/file-tools.html)中，模型先分别汇总两份 CSV 的 `seconds` 列，得到 R1 和 R2。第 2 轮暂停，恢复后模型引用这两个编号调用计算工具，得到 **20 + 30.25 = 50.25 秒**。第 4 轮提交 R3，预览保留了两份原始文件的来源，等待人工审批。
+
+按[本地模型准备](docs/USAGE.md#本地模型准备)配置后执行。没有模型时也可直接在下方[离线复算](#如何读评测结果)。
+
+```sh
+uv run --frozen python -m taskforge agent --id seconds1 --file examples/files/bench-a.csv --file examples/files/bench-b.csv --question "两份运行记录的 seconds 合计是多少？只给出最终总秒数。" --context-budget 455 --pause-after 2
+uv run --frozen python -m taskforge resume seconds1
+uv run --frozen python -m taskforge trace seconds1 --html var/seconds1.html --notes
+```
+
+[9 个只读工具](docs/USAGE.md#自然语言文件任务)覆盖文本、JSON、CSV、引用运算和结果回查。模型只能访问指定的文件快照。程序按实际列名、字段和已知结果核对调用参数，完整结果写入 SQLite。上下文超出软预算时先缩短较大的正文，保留结果编号，模型可以用 `recall` 回查原文。
+
+- **能独立完成哪些新任务？** 最后留出的 8 道合成题只测一次，默认策略答对 6 题、正确停止 1 题，关闭问题相关约束后通过 2 题。失败题问工作日首班车，模型引用了周末的真实时间。来源核验无法发现这类语义错误。
+- **压缩省了多少？** 固定相同的读日志步骤后，3 对样本的首次模型请求输入合计从 2,358 降到 741 Token，减少 68.58%。两组均能取回目标行。详见[逐次记录、失败样本和统计口径](evals/files/README.md)。
 
 ## 观察一次模型改计划
 
@@ -22,7 +39,7 @@ uv run --frozen python -m taskforge resume case1
 uv run --frozen python -m taskforge trace case1 --html var/case1.html --notes
 ```
 
-[逐轮执行器](taskforge/agent_loop.py)按实际查到的键开放下一批只读动作，允许同一个工具换参数再次调用。每轮只执行当下的选择，暂定后继留到下轮复核。当前接入[跨表取证工具](taskforge/investigation.py)，用户明确指定交付字段。[10 个场景各测 3 次](evals/agent/README.md)，18 次正确交付，12 次按预期停止。117 次真实模型请求中，54 次有至少两种取证操作可选，6 次提前结束被拦下。
+[逐轮执行器](taskforge/agent_loop.py)按实际查到的键开放下一批只读动作，允许同一个工具换参数再次调用。每轮只执行当下的选择，暂定后继留到下轮复核。这个示例使用[跨表取证工具](taskforge/investigation.py)，用户明确指定交付字段。[10 个场景各测 3 次](evals/agent/README.md)，18 次正确交付，12 次按预期停止。117 次真实模型请求中，54 次有至少两种取证操作可选，6 次提前结束被拦下。
 
 ## 先跑一次中断恢复
 
@@ -51,7 +68,7 @@ flowchart LR
     A[问题与输入快照] --> B{任务类型}
     B -->|短任务| C[受限工具循环]
     B -->|长任务| D[目标选择与依赖图]
-    B -->|逐轮调查| K[模型选择当前动作与暂定后继]
+    B -->|逐轮调查或文件任务| K[模型选择当前动作]
     K --> L[执行只读工具或请求验收]
     L -->|反馈与重规划| K
     L -->|验收通过| E
@@ -68,7 +85,7 @@ flowchart LR
 |---|---|
 | 模型可以做哪些决定？ | [短任务](taskforge/decision.py) 只开放当前可用的工具。[长任务](taskforge/planner.py) 保留原始目标建议，由代码补全依赖、排除循环并生成执行顺序。 |
 | 如果证据推翻了原计划？ | [开放式循环](docs/USAGE.md#逐轮调查)保存已提交证据、失败原因、预算和暂定动作。模型逐轮改选，程序独立检查缺项和冲突。 |
-| 历史过长怎么办？ | [上下文管理](taskforge/context.py) 先裁剪诊断样本，再压缩早期工具历史。原始事实仍保存在检查点中，明细展示要求单独从原始请求判定。 |
+| 历史过长怎么办？ | [文件任务](taskforge/working_set.py)保留问题、工具、证据索引和最新反馈，按需回查原文。[短任务](taskforge/context.py)先裁剪诊断样本，再压缩早期工具历史。 |
 | 修改输入后如何恢复？ | [调度器](taskforge/plan_runtime.py) 按输入、操作、参数与上游指纹复用结果。每批最多并发执行 4 个只读工具，运行时按地区和异常数量展开新节点。 |
 | 写文件时进程退出怎么办？ | [审批与发布](taskforge/workflow.py) 按清单核对 SHA-256。已有文件一致则复用，缺失则补写，冲突则进入人工核查。[进程强制退出测试](tests/test_runs.py) 覆盖部分发布。 |
 | 如何积累可复用经验？ | [记忆库](taskforge/library.py) 按任务和关键词召回版本化偏好。三个不同任务的核验记录具有相同流程时，[技能提取](taskforge/recipes.py) 生成待审模板。人工批准后才可复用，换输入重新计算，导出仍需审批。 |
@@ -95,14 +112,17 @@ uv run --frozen python -m taskforge resume ci1
 | 加固后复跑 | 204/204 | 68/68 | [原始记录](evals/harness/v3/samples.jsonl) · [断言覆盖](evals/harness/v3/report.md) |
 | 加入混合记忆与任务注册表后 | 204/204 | 68/68 | [v4 报告](evals/harness/v4/report.md) · [相对 v3 的差异](evals/harness/v4/comparison.json) |
 | 接入逐轮调查后复跑原题 | 204/204 | 68/68 | [v5 报告](evals/harness/v5/report.md) · [相对 v4 的差异](evals/harness/v5/comparison.json) |
+| 接入文件工具和动态预算后复跑原题 | 204/204 | 68/68 | [v6 报告](evals/harness/v6/report.md) · [相对 v5 的差异](evals/harness/v6/comparison.json) |
 | 独立追加的日志场景 | 24/24 | 8/8 | [单独计分](evals/harness/logs-extra/report.md) |
 
 最新一轮包含 333 次模型请求。短任务的 153 次决策中，明确约束纠正了 9 次选择。长任务原始目标集合命中 84/93。固定回归衡量整套系统在既定输入上的表现，无法推断开放任务准确率。详见[评测方法与压缩对照](evals/README.md)。
 
 ```sh
 uv run --frozen python -m pytest -q
-uv run --frozen python -m taskforge bench-report evals/harness/v5 --baseline evals/harness/v4 --strict
+uv run --frozen python -m taskforge bench-report evals/harness/v6 --baseline evals/harness/v5 --strict
 uv run --frozen python -m taskforge.bench_agent --verify evals/agent/v1
+uv run --frozen python -m taskforge.bench_files --verify evals/files/blind
+uv run --frozen python -m taskforge.bench_context --verify evals/files/context
 ```
 
 以上命令运行自动化测试并从归档复算结果。真实模型重跑使用 [bench 命令](docs/USAGE.md#评测与复现)。HTML 回放与筛选报告需下载或克隆后用浏览器打开。

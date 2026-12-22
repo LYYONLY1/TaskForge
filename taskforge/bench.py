@@ -100,7 +100,8 @@ def record(out, row, rows):
     rows.append(row)
     atomic(out / "samples.jsonl", "".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in rows))
     failures = ", ".join(row["errors"])
-    message = f"{row['id']} · 第 {row['repeat']} 轮 · {failures or '通过'} · {row['calls']} 次模型请求"
+    label = f"{row['id']} · {row['arm']}" if "arm" in row else row["id"]
+    message = f"{label} · 第 {row['repeat']} 轮 · {failures or '通过'} · {row['calls']} 次模型请求"
     with (out / "progress.md").open("a", encoding="utf-8") as stream:
         stream.write(f"\n- {message}\n")
         if failures:
