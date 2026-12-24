@@ -4,3 +4,7 @@
 *.zip binary
 /site/index.html linguist-generated=true
 /console/src/samples.json linguist-generated=true
+/docs/file-tools.html linguist-generated=true
+/docs/investigation.html linguist-generated=true
+/docs/regional-report.html linguist-generated=true
+/evals/harness/**/report.html linguist-generated=true
