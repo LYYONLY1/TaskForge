@@ -259,7 +259,18 @@ def main():
             cmd.add_argument("--stop-after-write", action="store_true", help="模拟文件写出后中断")
         if action in ("approve", "reflect", "resume"):
             cmd.add_argument("--reflect-model", action="store_true", help="首次反思时让本地 Qwen 优先选择有证据的经验")
+    ui = commands.add_parser("ui", help="启动浏览器工作台，仅监听 127.0.0.1")
+    ui.add_argument("--port", type=int, default=8765)
+    ui.add_argument("--allow-codex", action="store_true", help="允许短任务调用已登录的 Codex CLI")
     args = parser.parse_args()
+    if args.action == "ui":
+        from .console import serve
+        try:
+            serve(args.port, args.allow_codex)
+        except (OSError, ValueError, TimeoutError) as error:
+            print(f"工作台未启动，请检查端口、目录和现有进程。{error}", file=sys.stderr)
+            return 1
+        return 0
     def record(outcome):
         if not outcome.get("run_id"):
             return

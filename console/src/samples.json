@@ -1,0 +1,1363 @@
+[
+  {
+    "task": "agent",
+    "status": "awaiting_approval",
+    "question": "查工单影响、负责人和累计耗时，先找负责人。",
+    "mode": "local",
+    "run_id": "investigation",
+    "preview": "# 跨表核对结果\n\n输入快照 SHA-256  20743747e6619b39c6c2903370871fce097cacaeb711ae82a7515c12e9707c02\n\n表号按输入顺序排列，记录号从表头第 1 条开始。\n\n    impact = 部分构建任务排队\n    来源  T1 [2]\n\n    owner = 发布组\n    来源  T4 [3] ← T3 [2, 3] ← T1 [2]\n\n    sum:minutes = 1245.00\n    来源  T2 [2, 4]\n\n",
+    "files": {
+      "report.md": "341b5127dfc5ca7be8f4a89f8281eabdf03007ad901cff3af87b6f4caeb655e2"
+    },
+    "memory": [],
+    "steps": [
+      {
+        "step": 1,
+        "tool": "lookup",
+        "status": "done",
+        "origin": "local",
+        "ms": 1721.46,
+        "tool_ms": 0.04,
+        "output": {
+          "code": "ok",
+          "rows": 1,
+          "added": [
+            "F2",
+            "F3"
+          ],
+          "missing": [
+            "F7",
+            "sum:F4"
+          ]
+        },
+        "action": "lookup:T1",
+        "forecast": "observe",
+        "transport": "local",
+        "choices": [
+          "lookup:T1",
+          "sum:T2:F4",
+          "finish"
+        ],
+        "revision": 1,
+        "context": {
+          "before_estimate": 489,
+          "after_estimate": 489,
+          "stage": "full",
+          "target": 900,
+          "input_limit": 3520,
+          "byte_bound": 954,
+          "offloaded": [],
+          "kept_results": 0,
+          "omitted_turns": 0,
+          "omitted_memory": 0,
+          "above_target": false
+        },
+        "usage": {
+          "input_tokens": 268,
+          "output_tokens": 25,
+          "total_tokens": 293,
+          "input_token_details": {
+            "cache_read": 0
+          },
+          "output_token_details": {}
+        }
+      },
+      {
+        "step": 2,
+        "tool": "lookup",
+        "status": "failed",
+        "origin": "local",
+        "ms": 1033.33,
+        "tool_ms": 0.03,
+        "output": {
+          "code": "multiple_rows",
+          "rows": 2,
+          "added": [],
+          "missing": [
+            "F7",
+            "sum:F4"
+          ]
+        },
+        "action": "lookup:T3",
+        "forecast": "observe",
+        "transport": "local",
+        "choices": [
+          "sum:T2:F4",
+          "lookup:T3",
+          "finish"
+        ],
+        "revision": 1,
+        "context": {
+          "before_estimate": 499,
+          "after_estimate": 499,
+          "stage": "full",
+          "target": 900,
+          "input_limit": 3520,
+          "byte_bound": 973,
+          "offloaded": [],
+          "kept_results": 0,
+          "omitted_turns": 0,
+          "omitted_memory": 0,
+          "above_target": false
+        },
+        "usage": {
+          "input_tokens": 276,
+          "output_tokens": 25,
+          "total_tokens": 301,
+          "input_token_details": {
+            "cache_read": 162
+          },
+          "output_token_details": {}
+        }
+      },
+      {
+        "step": 3,
+        "tool": "common",
+        "status": "done",
+        "origin": "local",
+        "ms": 875.31,
+        "tool_ms": 0.03,
+        "output": {
+          "code": "ok",
+          "rows": 2,
+          "added": [
+            "F5"
+          ],
+          "missing": [
+            "F7",
+            "sum:F4"
+          ]
+        },
+        "action": "common:T3",
+        "forecast": "observe",
+        "transport": "local",
+        "choices": [
+          "sum:T2:F4",
+          "common:T3",
+          "finish"
+        ],
+        "revision": 2,
+        "context": {
+          "before_estimate": 514,
+          "after_estimate": 514,
+          "stage": "full",
+          "target": 900,
+          "input_limit": 3520,
+          "byte_bound": 1003,
+          "offloaded": [],
+          "kept_results": 0,
+          "omitted_turns": 0,
+          "omitted_memory": 0,
+          "above_target": false
+        },
+        "usage": {
+          "input_tokens": 283,
+          "output_tokens": 25,
+          "total_tokens": 308,
+          "input_token_details": {
+            "cache_read": 220
+          },
+          "output_token_details": {}
+        }
+      },
+      {
+        "step": 4,
+        "tool": "lookup",
+        "status": "done",
+        "origin": "local",
+        "ms": 1000.08,
+        "tool_ms": 0.03,
+        "output": {
+          "code": "ok",
+          "rows": 1,
+          "added": [
+            "F7"
+          ],
+          "missing": [
+            "sum:F4"
+          ]
+        },
+        "action": "lookup:T4",
+        "forecast": "observe",
+        "transport": "local",
+        "choices": [
+          "sum:T2:F4",
+          "lookup:T4",
+          "finish"
+        ],
+        "revision": 2,
+        "context": {
+          "before_estimate": 527,
+          "after_estimate": 527,
+          "stage": "full",
+          "target": 900,
+          "input_limit": 3520,
+          "byte_bound": 1030,
+          "offloaded": [],
+          "kept_results": 0,
+          "omitted_turns": 0,
+          "omitted_memory": 0,
+          "above_target": false
+        },
+        "usage": {
+          "input_tokens": 291,
+          "output_tokens": 25,
+          "total_tokens": 316,
+          "input_token_details": {
+            "cache_read": 167
+          },
+          "output_token_details": {}
+        }
+      },
+      {
+        "step": 5,
+        "tool": "finish",
+        "status": "failed",
+        "origin": "local",
+        "ms": 1036.12,
+        "output": {
+          "code": "missing_evidence",
+          "missing": [
+            "sum:F4"
+          ]
+        },
+        "action": "finish",
+        "forecast": "finish",
+        "transport": "local",
+        "choices": [
+          "sum:T2:F4",
+          "finish"
+        ],
+        "revision": 2,
+        "context": {
+          "before_estimate": 526,
+          "after_estimate": 526,
+          "stage": "full",
+          "target": 900,
+          "input_limit": 3520,
+          "byte_bound": 1027,
+          "offloaded": [],
+          "kept_results": 0,
+          "omitted_turns": 0,
+          "omitted_memory": 0,
+          "above_target": false
+        },
+        "usage": {
+          "input_tokens": 291,
+          "output_tokens": 23,
+          "total_tokens": 314,
+          "input_token_details": {
+            "cache_read": 170
+          },
+          "output_token_details": {}
+        }
+      },
+      {
+        "step": 6,
+        "tool": "sum",
+        "status": "failed",
+        "origin": "local",
+        "ms": 1008.29,
+        "tool_ms": 0.22,
+        "output": {
+          "code": "grouped_number",
+          "rows": 2,
+          "added": [],
+          "missing": [
+            "sum:F4"
+          ]
+        },
+        "action": "sum:T2:F4",
+        "forecast": "common:T4",
+        "transport": "local",
+        "choices": [
+          "sum:T2:F4"
+        ],
+        "revision": 3,
+        "context": {
+          "before_estimate": 531,
+          "after_estimate": 531,
+          "stage": "full",
+          "target": 900,
+          "input_limit": 3520,
+          "byte_bound": 1038,
+          "offloaded": [],
+          "kept_results": 0,
+          "omitted_turns": 0,
+          "omitted_memory": 0,
+          "above_target": false
+        },
+        "usage": {
+          "input_tokens": 293,
+          "output_tokens": 29,
+          "total_tokens": 322,
+          "input_token_details": {
+            "cache_read": 222
+          },
+          "output_token_details": {}
+        }
+      },
+      {
+        "step": 7,
+        "tool": "sum_grouped",
+        "status": "done",
+        "origin": "local",
+        "ms": 1093.69,
+        "tool_ms": 0.41,
+        "output": {
+          "code": "ok",
+          "rows": 2,
+          "added": [
+            "sum:F4"
+          ],
+          "missing": []
+        },
+        "action": "sum_grouped:T2:F4",
+        "forecast": "common:T4",
+        "transport": "local",
+        "choices": [
+          "sum_grouped:T2:F4"
+        ],
+        "revision": 4,
+        "context": {
+          "before_estimate": 552,
+          "after_estimate": 552,
+          "stage": "full",
+          "target": 900,
+          "input_limit": 3520,
+          "byte_bound": 1080,
+          "offloaded": [],
+          "kept_results": 0,
+          "omitted_turns": 0,
+          "omitted_memory": 0,
+          "above_target": false
+        },
+        "usage": {
+          "input_tokens": 307,
+          "output_tokens": 31,
+          "total_tokens": 338,
+          "input_token_details": {
+            "cache_read": 214
+          },
+          "output_token_details": {}
+        }
+      },
+      {
+        "step": 8,
+        "tool": "finish",
+        "status": "done",
+        "origin": "local",
+        "ms": 1122.79,
+        "output": {
+          "code": "ok",
+          "missing": []
+        },
+        "action": "finish",
+        "forecast": "finish",
+        "transport": "local",
+        "choices": [
+          "finish"
+        ],
+        "revision": 5,
+        "context": {
+          "before_estimate": 554,
+          "after_estimate": 554,
+          "stage": "full",
+          "target": 900,
+          "input_limit": 3520,
+          "byte_bound": 1083,
+          "offloaded": [],
+          "kept_results": 0,
+          "omitted_turns": 0,
+          "omitted_memory": 0,
+          "above_target": false
+        },
+        "usage": {
+          "input_tokens": 308,
+          "output_tokens": 23,
+          "total_tokens": 331,
+          "input_token_details": {
+            "cache_read": 172
+          },
+          "output_token_details": {}
+        }
+      }
+    ],
+    "title": "跨表工单调查",
+    "source": "工单、排班、团队与工时",
+    "model": "Qwen3-0.6B-Q8_0"
+  },
+  {
+    "task": "agent",
+    "status": "awaiting_approval",
+    "question": "两份运行记录的 seconds 合计是多少？只给出最终总秒数。",
+    "mode": "local",
+    "run_id": "files",
+    "preview": "# 文件取证结果\n\n输入快照 SHA-256  6010cb3fa466444bd97bf25e59a6dcd499523e977cac6c437a12785315d0bcd0\n\n已校验结果引用。请对照下方来源核对字段含义和计算口径。\n\n## R3\n\n    50.25\n\n## 依据\n\n    R3  R1 add R2\n    R1  bench-a.csv seconds sum [3]\n    R2  bench-b.csv seconds sum [3]\n",
+    "files": {
+      "report.md": "cf434883945d1155fc6db7b5c95832b13307abb589881b35bd1ff16207f28ada"
+    },
+    "memory": [],
+    "steps": [
+      {
+        "step": 1,
+        "tool": "sum_column",
+        "status": "done",
+        "origin": "local",
+        "ms": 1562.67,
+        "tool_ms": 0.52,
+        "output": {
+          "code": "ok",
+          "ref": "R1",
+          "chars": 2,
+          "inputs": []
+        },
+        "action": "sum_column",
+        "transport": "local",
+        "choices": [
+          "lookup",
+          "sum_column",
+          "count_rows"
+        ],
+        "revision": 1,
+        "context": {
+          "before_estimate": 469,
+          "after_estimate": 469,
+          "stage": "full",
+          "target": 455,
+          "input_limit": 3520,
+          "byte_bound": 914,
+          "offloaded": [],
+          "kept_results": 0,
+          "omitted_turns": 0,
+          "omitted_memory": 0,
+          "above_target": true,
+          "constraints": [
+            "combined",
+            "required_files",
+            "operation"
+          ]
+        },
+        "usage": {
+          "input_tokens": 246,
+          "output_tokens": 26,
+          "total_tokens": 272,
+          "input_token_details": {
+            "cache_read": 4
+          },
+          "output_token_details": {}
+        },
+        "file": "F1"
+      },
+      {
+        "step": 2,
+        "tool": "sum_column",
+        "status": "done",
+        "origin": "local",
+        "ms": 1237.19,
+        "tool_ms": 0.47,
+        "output": {
+          "code": "ok",
+          "ref": "R2",
+          "chars": 5,
+          "inputs": []
+        },
+        "action": "sum_column",
+        "transport": "local",
+        "choices": [
+          "lookup",
+          "sum_column",
+          "count_rows"
+        ],
+        "revision": 1,
+        "context": {
+          "before_estimate": 516,
+          "after_estimate": 516,
+          "stage": "full",
+          "target": 455,
+          "input_limit": 3520,
+          "byte_bound": 1007,
+          "offloaded": [],
+          "kept_results": 1,
+          "omitted_turns": 0,
+          "omitted_memory": 0,
+          "above_target": true,
+          "constraints": [
+            "combined",
+            "required_files",
+            "operation"
+          ]
+        },
+        "usage": {
+          "input_tokens": 279,
+          "output_tokens": 27,
+          "total_tokens": 306,
+          "input_token_details": {
+            "cache_read": 185
+          },
+          "output_token_details": {}
+        },
+        "file": "F2"
+      },
+      {
+        "step": 3,
+        "tool": "calculate",
+        "status": "done",
+        "origin": "local",
+        "ms": 1493.66,
+        "tool_ms": 0.51,
+        "output": {
+          "code": "ok",
+          "ref": "R3",
+          "chars": 5,
+          "inputs": [
+            "R1",
+            "R2"
+          ]
+        },
+        "action": "calculate",
+        "transport": "local",
+        "choices": [
+          "lookup",
+          "count_rows",
+          "calculate"
+        ],
+        "revision": 1,
+        "context": {
+          "before_estimate": 553,
+          "after_estimate": 535,
+          "stage": "summary",
+          "target": 455,
+          "input_limit": 3520,
+          "byte_bound": 1045,
+          "offloaded": [
+            "R1"
+          ],
+          "kept_results": 2,
+          "omitted_turns": 1,
+          "omitted_memory": 0,
+          "above_target": true,
+          "constraints": [
+            "combined",
+            "required_files",
+            "operation"
+          ]
+        },
+        "usage": {
+          "input_tokens": 290,
+          "output_tokens": 30,
+          "total_tokens": 320,
+          "input_token_details": {
+            "cache_read": 150
+          },
+          "output_token_details": {}
+        },
+        "file": null
+      },
+      {
+        "step": 4,
+        "tool": "finish",
+        "status": "done",
+        "origin": "local",
+        "ms": 1149.61,
+        "tool_ms": 0.23,
+        "output": {
+          "code": "ok",
+          "refs": [
+            "R3"
+          ]
+        },
+        "action": "finish",
+        "transport": "local",
+        "choices": [
+          "lookup",
+          "count_rows",
+          "calculate",
+          "recall",
+          "finish"
+        ],
+        "revision": 1,
+        "context": {
+          "before_estimate": 640,
+          "after_estimate": 601,
+          "stage": "summary",
+          "target": 455,
+          "input_limit": 3520,
+          "byte_bound": 1178,
+          "offloaded": [
+            "R1",
+            "R2"
+          ],
+          "kept_results": 3,
+          "omitted_turns": 2,
+          "omitted_memory": 0,
+          "above_target": true,
+          "constraints": [
+            "combined",
+            "required_files",
+            "operation"
+          ]
+        },
+        "usage": {
+          "input_tokens": 326,
+          "output_tokens": 24,
+          "total_tokens": 350,
+          "input_token_details": {
+            "cache_read": 182
+          },
+          "output_token_details": {}
+        },
+        "file": null
+      }
+    ],
+    "title": "文件问答",
+    "source": "bench-a.csv + bench-b.csv",
+    "model": "Qwen3-0.6B-Q8_0"
+  },
+  {
+    "task": "plan",
+    "status": "awaiting_approval",
+    "question": "请做销售汇总、质量统计、异常明细、销售图表、分区复核、日志级别和错误分组。",
+    "mode": "local",
+    "run_id": "plan",
+    "preview": "# 联合分析报告\n\n## 销售汇总\n\n读取 18 行，保留 15 笔有效订单。过滤 1 条重复记录和 2 条无效记录。\n\n销售总额 **7,846.00 元**\n\n![地区销售额](sales.svg)\n\n| 地区 | 销售额（元） |\n|---|---:|\n| 上海 | 400.00 |\n| 南京 | 210.00 |\n| 南通 | 1,000.00 |\n| 合肥 | 312.55 |\n| 宁波 | 600.00 |\n| 常州 | 800.00 |\n| 徐州 | 900.00 |\n| 扬州 | 1,200.00 |\n| 无锡 | 700.00 |\n| 杭州 | 500.00 |\n| 芜湖 | 1,100.00 |\n| 苏州 | 123.45 |\n\n## 排除记录（最多列出前 48 条）\n\n- 第 17 行，重复订单\n- 第 18 行，字段或金额无效\n- 第 19 行，字段或金额无效\n\n## 分区复核\n\n| 地区 | 订单 | 合计（元） | 最大单笔（元） |\n|---|---:|---:|---:|\n| 上海 | 1 | 400.00 | 400.00 |\n| 南京 | 2 | 210.00 | 200.00 |\n| 南通 | 1 | 1,000.00 | 1,000.00 |\n| 合肥 | 2 | 312.55 | 300.00 |\n| 宁波 | 1 | 600.00 | 600.00 |\n| 常州 | 1 | 800.00 | 800.00 |\n| 徐州 | 1 | 900.00 | 900.00 |\n| 扬州 | 1 | 1,200.00 | 1,200.00 |\n| 无锡 | 1 | 700.00 | 700.00 |\n| 杭州 | 1 | 500.00 | 500.00 |\n| 芜湖 | 1 | 1,100.00 | 1,100.00 |\n| 苏州 | 2 | 123.45 | 100.00 |\n\n## 日志级别统计\n\n共 6 条。\n\n- ERROR × 3\n- INFO × 2\n- WARN × 1\n\n## 错误消息分组\n\n共 3 条。\n\n- upstream timeout × 2\n- job cancelled × 1\n",
+    "files": {
+      "report.md": "cb1d4b739c15a8aa2587274f2e1097e36c9623b1822abe39c1277641439d6ef2",
+      "sales.svg": "db8d2156a945484ca5126665486d9ddf16038d4a6c02dc6e1bbcda527d59cb4f"
+    },
+    "memory": [],
+    "steps": [
+      {
+        "step": 1,
+        "tool": "inspect_csv",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.1,
+        "output": {
+          "columns": [
+            "order_id",
+            "region",
+            "amount"
+          ],
+          "rows": 18,
+          "bytes": 357
+        },
+        "transport": "local",
+        "choices": [
+          "inspect_csv"
+        ],
+        "wave": 1,
+        "node": "inspect_csv",
+        "revision": 1,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 2,
+        "tool": "inspect_log",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.03,
+        "output": {
+          "lines": 6
+        },
+        "transport": "local",
+        "choices": [
+          "inspect_log"
+        ],
+        "wave": 1,
+        "node": "inspect_log",
+        "revision": 1,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 3,
+        "tool": "clean_orders",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.26,
+        "output": {
+          "rows": 18,
+          "orders": 15,
+          "invalid": 2,
+          "duplicate": 1
+        },
+        "transport": "local",
+        "choices": [
+          "clean_orders"
+        ],
+        "wave": 2,
+        "node": "clean_orders",
+        "revision": 1,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 4,
+        "tool": "count_levels",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.0,
+        "output": {
+          "INFO": 2,
+          "WARN": 1,
+          "ERROR": 3
+        },
+        "transport": "local",
+        "choices": [
+          "count_levels"
+        ],
+        "wave": 2,
+        "node": "levels",
+        "revision": 1,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 5,
+        "tool": "group_errors",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.0,
+        "output": {
+          "distinct_errors": 2
+        },
+        "transport": "local",
+        "choices": [
+          "group_errors"
+        ],
+        "wave": 2,
+        "node": "errors",
+        "revision": 1,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 6,
+        "tool": "sales_summary",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.03,
+        "output": {
+          "total_cents": 784600,
+          "region_count": 12
+        },
+        "transport": "local",
+        "choices": [
+          "sales_summary"
+        ],
+        "wave": 3,
+        "node": "sales",
+        "revision": 1,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 7,
+        "tool": "quality_check",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.01,
+        "output": {
+          "rows": 18,
+          "orders": 15,
+          "invalid": 2,
+          "duplicate": 1
+        },
+        "transport": "local",
+        "choices": [
+          "quality_check"
+        ],
+        "wave": 3,
+        "node": "quality",
+        "revision": 1,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 8,
+        "tool": "excluded_rows",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.0,
+        "output": {
+          "listed": 3
+        },
+        "transport": "local",
+        "choices": [
+          "excluded_rows"
+        ],
+        "wave": 3,
+        "node": "issues",
+        "revision": 1,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 9,
+        "tool": "draw_chart",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.07,
+        "output": {
+          "regions_drawn": 12
+        },
+        "transport": "local",
+        "choices": [
+          "draw_chart"
+        ],
+        "wave": 4,
+        "node": "chart",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 10,
+        "tool": "check_region",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.01,
+        "output": {
+          "orders": 1,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "check_region"
+        ],
+        "wave": 4,
+        "node": "region-1",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 11,
+        "tool": "check_region",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.01,
+        "output": {
+          "orders": 2,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "check_region"
+        ],
+        "wave": 4,
+        "node": "region-2",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 12,
+        "tool": "check_region",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.01,
+        "output": {
+          "orders": 1,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "check_region"
+        ],
+        "wave": 4,
+        "node": "region-3",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 13,
+        "tool": "check_region",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.01,
+        "output": {
+          "orders": 2,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "check_region"
+        ],
+        "wave": 5,
+        "node": "region-4",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 14,
+        "tool": "check_region",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.01,
+        "output": {
+          "orders": 1,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "check_region"
+        ],
+        "wave": 5,
+        "node": "region-5",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 15,
+        "tool": "check_region",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.0,
+        "output": {
+          "orders": 1,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "check_region"
+        ],
+        "wave": 5,
+        "node": "region-6",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 16,
+        "tool": "check_region",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.01,
+        "output": {
+          "orders": 1,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "check_region"
+        ],
+        "wave": 5,
+        "node": "region-7",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 17,
+        "tool": "check_region",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.01,
+        "output": {
+          "orders": 1,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "check_region"
+        ],
+        "wave": 6,
+        "node": "region-8",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 18,
+        "tool": "check_region",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.0,
+        "output": {
+          "orders": 1,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "check_region"
+        ],
+        "wave": 6,
+        "node": "region-9",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 19,
+        "tool": "check_region",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.0,
+        "output": {
+          "orders": 1,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "check_region"
+        ],
+        "wave": 6,
+        "node": "region-10",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 20,
+        "tool": "check_region",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.01,
+        "output": {
+          "orders": 1,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "check_region"
+        ],
+        "wave": 6,
+        "node": "region-11",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 21,
+        "tool": "check_region",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.01,
+        "output": {
+          "orders": 2,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "check_region"
+        ],
+        "wave": 7,
+        "node": "region-12",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 22,
+        "tool": "reconcile",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.01,
+        "output": {
+          "regions": 12,
+          "matched": true
+        },
+        "transport": "local",
+        "choices": [
+          "reconcile"
+        ],
+        "wave": 8,
+        "node": "regions",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      },
+      {
+        "step": 23,
+        "tool": "compose_report",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0,
+        "tool_ms": 0.22,
+        "output": {
+          "sections": [
+            "sales",
+            "quality",
+            "issues",
+            "chart",
+            "regions",
+            "levels",
+            "errors"
+          ]
+        },
+        "transport": "local",
+        "choices": [
+          "compose_report"
+        ],
+        "wave": 9,
+        "node": "report",
+        "revision": 2,
+        "context": {
+          "stage": "full"
+        },
+        "usage": null
+      }
+    ],
+    "plan": {
+      "goals": [
+        "sales",
+        "quality",
+        "issues",
+        "chart",
+        "regions",
+        "levels",
+        "errors"
+      ],
+      "usage": {
+        "input_tokens": 716,
+        "output_tokens": 48,
+        "total_tokens": 764
+      },
+      "revision": 2,
+      "wave": 9
+    },
+    "title": "长任务规划",
+    "source": "branches.csv + service.txt",
+    "model": "Qwen3-0.6B-Q8_0"
+  },
+  {
+    "task": "audit",
+    "status": "awaiting_approval",
+    "question": "按地区汇总销售额，需要图表，附上异常明细。",
+    "mode": "local",
+    "run_id": "audit",
+    "preview": "# 销售汇总\n\n读取 7 行，保留 5 笔有效订单。过滤 1 条重复记录和 1 条无效记录。\n\n销售总额 **1,029.00 元**\n\n![地区销售额](sales.svg)\n\n| 地区 | 销售额（元） |\n|---|---:|\n| 上海 | 70.00 |\n| 南京 | 519.00 |\n| 合肥 | 440.00 |\n\n## 排除记录（最多列出前 48 条）\n\n- 第 5 行，重复订单\n- 第 7 行，字段或金额无效\n",
+    "files": {
+      "report.md": "14b62992aef93590b370e4fdc32ad13b3b1050e3c883d61f18ad7f0fb4a299d2",
+      "sales.svg": "916f07ee774c257efba8de59bd4932a0558db002aec43b23cf5002b09a1a02ec"
+    },
+    "memory": [],
+    "steps": [
+      {
+        "step": 1,
+        "tool": "inspect_csv",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0.06,
+        "tool_ms": 0.06,
+        "output": {
+          "columns": [
+            "order_id",
+            "region",
+            "amount"
+          ],
+          "rows": 7,
+          "bytes": 163
+        },
+        "proposed": "inspect_csv",
+        "transport": "local",
+        "choices": [
+          "inspect_csv"
+        ],
+        "context": {
+          "stage": "full",
+          "before_estimate": 191,
+          "after_estimate": 191,
+          "target": 300,
+          "input_limit": 3520
+        },
+        "usage": null
+      },
+      {
+        "step": 2,
+        "tool": "clean_orders",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0.04,
+        "tool_ms": 0.1,
+        "output": {
+          "rows": 7,
+          "orders": 5,
+          "invalid": 1,
+          "duplicate": 1
+        },
+        "proposed": "clean_orders",
+        "transport": "local",
+        "choices": [
+          "clean_orders"
+        ],
+        "context": {
+          "stage": "full",
+          "before_estimate": 243,
+          "after_estimate": 243,
+          "target": 300,
+          "input_limit": 3520
+        },
+        "usage": null
+      },
+      {
+        "step": 3,
+        "tool": "sales_summary",
+        "status": "done",
+        "origin": "dependency",
+        "ms": 0.04,
+        "tool_ms": 0.02,
+        "output": {
+          "total_cents": 102900,
+          "region_count": 3
+        },
+        "proposed": "sales_summary",
+        "transport": "local",
+        "choices": [
+          "sales_summary"
+        ],
+        "context": {
+          "stage": "trimmed",
+          "before_estimate": 301,
+          "after_estimate": 272,
+          "target": 300,
+          "input_limit": 3520
+        },
+        "usage": null
+      },
+      {
+        "step": 4,
+        "tool": "draw_chart",
+        "status": "done",
+        "origin": "local",
+        "ms": 1725.61,
+        "tool_ms": 0.05,
+        "output": {
+          "regions_drawn": 3
+        },
+        "proposed": "draw_chart",
+        "transport": "local",
+        "choices": [
+          "draw_chart",
+          "table_only"
+        ],
+        "context": {
+          "stage": "full",
+          "before_estimate": 290,
+          "after_estimate": 290,
+          "target": 300,
+          "input_limit": 3520
+        },
+        "usage": {
+          "input_tokens": 336,
+          "output_tokens": 16,
+          "total_tokens": 352,
+          "input_token_details": {
+            "cache_read": 3
+          },
+          "output_token_details": {}
+        }
+      },
+      {
+        "step": 5,
+        "tool": "append_issues",
+        "status": "done",
+        "origin": "local",
+        "ms": 650.59,
+        "tool_ms": 0.02,
+        "output": {
+          "chart": true,
+          "issue_list": true
+        },
+        "proposed": "append_issues",
+        "transport": "local",
+        "choices": [
+          "append_issues",
+          "finish_brief"
+        ],
+        "context": {
+          "stage": "full",
+          "before_estimate": 69,
+          "after_estimate": 69,
+          "target": 300,
+          "input_limit": 3520,
+          "view": "request_only"
+        },
+        "usage": {
+          "input_tokens": 102,
+          "output_tokens": 14,
+          "total_tokens": 116,
+          "input_token_details": {
+            "cache_read": 3
+          },
+          "output_token_details": {}
+        }
+      }
+    ],
+    "title": "报表审计",
+    "source": "sales.csv",
+    "model": "Qwen3-0.6B-Q8_0"
+  }
+]

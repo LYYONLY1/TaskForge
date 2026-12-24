@@ -2,3 +2,5 @@
 *.png binary
 *.jpg binary
 *.zip binary
+/site/index.html linguist-generated=true
+/console/src/samples.json linguist-generated=true

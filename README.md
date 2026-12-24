@@ -1,10 +1,32 @@
 # TaskForge
 
-**面向长任务的本地 Agent 执行框架** · Python · Deep Agents · LangGraph · SQLite · MCP
+**面向长任务的本地 Agent 执行框架** · Python · Deep Agents · LangGraph · SQLite · MCP · React
+
+**[打开在线工作台](https://lyyonly1.github.io/TaskForge/)**　·　[逐步看 Agent 纠错](https://lyyonly1.github.io/TaskForge/#studio)　·　[上下文压缩实验](https://lyyonly1.github.io/TaskForge/#lab)　·　[在本机运行](docs/CONSOLE.md)
+
+TaskForge 记录模型选择、工具反馈、执行进度和人工审批。任务中断后，可以从 SQLite 检查点继续。工具结果有据可查，报告经批准后才会写入文件。
+
+[![打开 TaskForge 工作台，查看 6 个版本的运行数据、执行轨迹和上下文对照实验](docs/console.png)](https://lyyonly1.github.io/TaskForge/)
+
+### 一分钟体验
+
+1. 打开[跨表工单回放](https://lyyonly1.github.io/TaskForge/#studio)，点击第 5 步。模型申请结束，验收器发现缺少累计工时。第 7 步改用支持千分位的工具，查出 1,245 分钟。
+2. 切换到「文件问答」，查看第 3、4 步的上下文摘要和引用编号，再打开最终报告，核对两份 CSV 的合计值 **50.25 秒**。
+3. 在[运行记录](https://lyyonly1.github.io/TaskForge/#records)切换到 v1，筛选「未通过」，对比预期工具路径和实际选择。回到 v6 可查看同组场景的回归结果。
+
+线上版无需登录或模型密钥，提供 4 条本地 Qwen 实测回放和 6 版合成场景评测归档。**运行新任务**请克隆仓库，在根目录执行以下命令。需要 Python 3.11～3.14 和 uv，首次安装依赖需联网。
+
+```sh
+uv run --frozen python -m taskforge ui
+```
+
+打开 [本地任务控制台](http://127.0.0.1:8765/#studio)。默认固定流程可以直接执行工具、暂停、恢复和审批。配置[本地 Qwen](docs/USAGE.md#本地模型准备)后可以输入自己的问题、上传文件并查看逐轮决策。仓库已附构建好的 UI，无需安装 Node.js。
+
+## 框架解决什么问题？
 
 一份联合分析要读订单、核对每个地区的账目、汇总日志并生成图表。如果第 10 步意外中断，哪些结果可以保留？如果报告已写出，但进程来不及登记完成状态，重试时怎样避免覆盖文件？
 
-TaskForge 把模型选择、工具执行、人工审批和文件发布分开记录。给出文件和问题，模型可以逐轮查找证据、引用前一步结果并完成计算。也可以用七个可组合目标规划长任务。使用任务 ID 就能恢复进度并检查每次工具调用。
+给出文件和问题，模型可以逐轮查找证据、引用前一步结果并完成计算。也可以用七个可组合目标规划长任务，按输入与上游结果的指纹判断哪些步骤可以复用。
 
 [使用手册](docs/USAGE.md) · [4 轮文件任务回放](docs/file-tools.html) · [8 轮纠错回放](docs/investigation.html) · [23 步长任务回放](docs/regional-report.html) · [示例报告](docs/example/report.md) · [评测结果](evals/README.md)
 
@@ -125,7 +147,7 @@ uv run --frozen python -m taskforge.bench_files --verify evals/files/blind
 uv run --frozen python -m taskforge.bench_context --verify evals/files/context
 ```
 
-以上命令运行自动化测试并从归档复算结果。真实模型重跑使用 [bench 命令](docs/USAGE.md#评测与复现)。HTML 回放与筛选报告需下载或克隆后用浏览器打开。
+以上命令运行自动化测试并从归档复算结果。真实模型重跑使用 [bench 命令](docs/USAGE.md#评测与复现)。[在线工作台](https://lyyonly1.github.io/TaskForge/)可直接查看归档，单独的 HTML 文件也可下载后离线打开。
 
 ## 使用边界与参考
 

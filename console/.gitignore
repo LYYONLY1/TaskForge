@@ -1,0 +1,5 @@
+node_modules/
+*.log
+qa/output/
+.cache/
+src/archive.json
