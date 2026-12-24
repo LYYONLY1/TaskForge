@@ -117,7 +117,17 @@ function Report({ run, close, review }) {
     </Modal>
   )
 }
-function Trace({ run, index, jump, playing = false }) {
+function stepNote(run, step, index) {
+  if (step.tool === 'check_region' && step.output?.matched) {
+    return `分区 ${step.node.split('-').at(-1)} 共 ${step.output.orders} 笔订单，独立复核结果与汇总一致。`
+  }
+  if (step.tool === 'reconcile' && step.output?.matched) {
+    return `${step.output.regions} 个分区均已复核，订单数和金额与总表一致。`
+  }
+  return notes[run.run_id]?.[index] || feedback[step.output?.code]
+}
+
+function Trace({ run, index, jump }) {
   const step = run.steps[index]
   const ref = useRef(null)
   useEffect(() => {
@@ -133,7 +143,7 @@ function Trace({ run, index, jump, playing = false }) {
   if (!step) return null
   const c = step.context || {},
     bad = step.status !== 'done'
-  const why = notes[run.run_id]?.[index] || feedback[step.output?.code]
+  const why = stepNote(run, step, index)
   const origin = step.origin === 'dependency' ? '依赖调度' : modes[step.origin] || step.origin
   return (
     <div className="trace-box">
@@ -152,7 +162,10 @@ function Trace({ run, index, jump, playing = false }) {
             aria-current={index === i ? 'step' : undefined}
           >
             <span className="step-index">{String(i + 1).padStart(2, '0')}</span>
-            <span className="font-medium truncate">{tools[s.tool] || s.tool}</span>
+            <span className="font-medium truncate">
+              {tools[s.tool] || s.tool}
+              {s.tool === 'check_region' && s.node ? ' · ' + s.node.split('-').at(-1) : ''}
+            </span>
             <span className="caption truncate">{s.action || s.tool}</span>
             {s.status === 'done' ? (
               <Check size={15} color="#65cfab" />
@@ -225,26 +238,51 @@ function Trace({ run, index, jump, playing = false }) {
   )
 }
 
+// Share the sample and the one-based step number without requiring server-side routing.
+function replayLocation() {
+  const [, id, number] = location.hash.split('/')
+  const which = samples.findIndex((s) => s.run_id === id)
+  if (which < 0) return { which: 0, index: 0 }
+  const step = Number(number)
+  return {
+    which,
+    index: Number.isInteger(step) && step >= 1 && step <= samples[which].steps.length ? step - 1 : 0,
+  }
+}
+
 function Gallery() {
-  const [which, setWhich] = useState(0),
-    [index, setIndex] = useState(0)
+  const [{ which, index }, setPosition] = useState(replayLocation)
   const [playing, setPlaying] = useState(false),
     [report, setReport] = useState(false)
   const run = samples[which],
     n = run.steps.length
-  const jump = (i) => {
-    setIndex(i)
+  const jump = (i, sample = which) => {
+    setPosition({ which: sample, index: i })
     setPlaying(false)
   }
+  useEffect(() => {
+    function followLink() {
+      setPosition(replayLocation())
+      setPlaying(false)
+      setReport(false)
+    }
+    window.addEventListener('hashchange', followLink)
+    return () => window.removeEventListener('hashchange', followLink)
+  }, [])
+  useEffect(() => {
+    if (location.hash.split('/')[0] !== '#studio') return
+    const hash = '#studio/' + run.run_id + (index ? '/' + (index + 1) : '')
+    if (location.hash !== hash) history.replaceState(history.state, '', hash)
+  }, [run.run_id, index])
   useEffect(() => {
     if (!playing) return
     if (index === n - 1) {
       setPlaying(false)
       return
     }
-    const timer = setTimeout(() => setIndex((i) => i + 1), 2100)
+    const timer = setTimeout(() => setPosition({ which, index: index + 1 }), 2100)
     return () => clearTimeout(timer)
-  }, [index, playing, n])
+  }, [index, playing, n, which])
   return (
     <div className="studio-grid">
       <div className="space-y-4">
@@ -255,14 +293,7 @@ function Gallery() {
           </div>
           <div className="catalog">
             {samples.map((s, i) => (
-              <button
-                key={s.run_id}
-                aria-pressed={which === i}
-                onClick={() => {
-                  setWhich(i)
-                  jump(0)
-                }}
-              >
+              <button key={s.run_id} aria-pressed={which === i} onClick={() => jump(0, i)}>
                 <i className="dot" />
                 <b>{s.title}</b>
                 <small>{s.steps.length} 步</small>
@@ -287,7 +318,7 @@ function Gallery() {
               className="grow"
               variant="primary"
               onClick={() => {
-                if (index === n - 1) setIndex(0)
+                if (index === n - 1) setPosition({ which, index: 0 })
                 setPlaying(!playing)
               }}
             >
@@ -334,7 +365,7 @@ function Gallery() {
         </Card>
       </div>
       <Card className="studio-pad trace-panel">
-        <Trace {...{ run, index, jump, playing }} />
+        <Trace {...{ run, index, jump }} />
       </Card>
       {report && <Report run={run} close={() => setReport(false)} />}
     </div>

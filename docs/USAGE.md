@@ -18,7 +18,7 @@ TaskForge 是单机多步任务执行框架。用户提交问题和文件，框�
 
 ## 自然语言文件任务
 
-只提供文件和问题。这个入口使用[本机 Qwen](#本地模型准备)，可重复指定 `--file`，无需提供查询键或交付字段。示例在第 2 轮暂停，恢复后继续计算。可以先看[真实回放](file-tools.html)。
+只提供文件和问题。这个入口使用[本机 Qwen](#本地模型准备)，可重复指定 `--file`，无需提供查询键或交付字段。示例在第 2 轮暂停，恢复后继续计算。可以先看[文件问答回放](https://lyyonly1.github.io/TaskForge/#studio/files)。
 
 ```sh
 uv run --frozen python -m taskforge agent --id seconds1 --file examples/files/bench-a.csv --file examples/files/bench-b.csv --question "两份运行记录的 seconds 合计是多少？只给出最终总秒数。" --context-budget 455 --pause-after 2
@@ -29,7 +29,7 @@ uv run --frozen python -m taskforge trace seconds1 --html var/seconds1.html --no
 
 预期为 50.25 秒。以实际 `preview` 和引用来源为准，确认正确才运行 `uv run --frozen python -m taskforge approve seconds1`，发现选错字段可以 `reject`。若无需模型，可从[离线评测](../evals/files/README.md)重放预录响应和真实工具。
 
-![文件快照 F1 与 F2 分别求和，结果 R1 和 R2 被计算工具引用，最后提交 R3](file-tools.png)
+[![文件问答第 3 步，计算工具引用 R1 和 R2 得到 R3](files-replay.png)](https://lyyonly1.github.io/TaskForge/#studio/files/3)
 
 ### 参数与证据
 

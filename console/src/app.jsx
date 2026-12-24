@@ -35,7 +35,7 @@ const titles = ['运行概览', '运行记录', '压缩实验', local ? '任务�
 function pageIndex() {
   return Math.max(
     0,
-    nav.findIndex(([id]) => location.hash === '#' + id),
+    nav.findIndex(([id]) => location.hash.split('/')[0] === '#' + id),
   )
 }
 function usePref(key, init) {

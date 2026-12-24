@@ -9,7 +9,9 @@
 | 输入自己的问题或文件 | 只读，无上传入口 | 配置本地 Qwen 后可用 |
 | 数据范围 | 随网页打包的合成样本 | 本机任务另存于 `var/console/` |
 
-[![跨表调查中一次提前结束被验收器拦截](replay.png)](https://lyyonly1.github.io/TaskForge/#studio)
+[![跨表调查中一次提前结束被验收器拦截](replay.png)](https://lyyonly1.github.io/TaskForge/#studio/investigation/5)
+
+选中步骤后，复制浏览器地址即可分享当前回放位置。也可以直接查看[文件问答第 3 步](https://lyyonly1.github.io/TaskForge/#studio/files/3)、[长任务第 10 步](https://lyyonly1.github.io/TaskForge/#studio/plan/10)或[报表审计第 5 步](https://lyyonly1.github.io/TaskForge/#studio/audit/5)。
 
 ## 本地启动
 

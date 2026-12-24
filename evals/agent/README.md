@@ -1,6 +1,6 @@
 # 只改变数据，模型会改变取证动作吗？
 
-[场景与判分](../../taskforge/bench_agent.py) · [30 条逐轮轨迹](v1/samples.jsonl) · [结果汇总](v1/summary.json) · [独立的 8 轮示例回放](../../docs/investigation.html)
+[场景与判分](../../taskforge/bench_agent.py) · [30 条逐轮轨迹](v1/samples.jsonl) · [结果汇总](v1/summary.json) · [独立的 8 轮示例回放](https://lyyonly1.github.io/TaskForge/#studio/investigation)
 
 用本地 Qwen3-0.6B-Q8_0 验证开放式工具循环。一次请求提交本轮动作与暂定后继，只有本轮动作可以执行。工具结果会改变下一轮的合法选项。模型能提出结束，程序负责验收，审批单独进行。
 

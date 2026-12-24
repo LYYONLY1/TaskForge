@@ -162,6 +162,24 @@ const url = require('url').pathToFileURL(path.resolve('../site/index.html')).hre
     await btn('暂停回放').click()
     assert.equal(await sel('.timeline-item').count(), 5)
     console.log('PASS  read-only decision replay, checkpoints and reports')
+    for (const [hash, count, step] of [
+      ['plan/10', 23, 10],
+      ['files/3', 4, 3],
+      ['investigation/5', 8, 5],
+      ['audit', 5, 1],
+      ['plan/999', 23, 1],
+      ['unknown', 8, 1],
+    ]) {
+      await page.goto(url + '#studio/' + hash)
+      await contains('.step-view', '第 ' + step + ' 步')
+      assert.equal(await sel('.timeline-item').count(), count)
+    }
+    await click('.catalog button:nth-child(3)')
+    await click('.timeline-item:nth-child(22)')
+    await page.waitForURL(url + '#studio/plan/22')
+    await page.reload()
+    await contains('.step-view', '12 个分区')
+    console.log('PASS  direct README links and refresh at the selected step')
     for (const w of [320, 360, 390, 600, 768, 1024, 1280, 1440]) {
       await size(w, 844)
       await overview()

@@ -26,15 +26,15 @@ uv run --frozen python -m taskforge ui
 
 一份联合分析要读订单、核对每个地区的账目、汇总日志并生成图表。如果第 10 步意外中断，哪些结果可以保留？如果报告已写出，但进程来不及登记完成状态，重试时怎样避免覆盖文件？
 
-给出文件和问题，模型可以逐轮查找证据、引用前一步结果并完成计算。也可以用七个可组合目标规划长任务，按输入与上游结果的指纹判断哪些步骤可以复用。
+这次联合分析共 23 步，分 9 批完成。[第 10 步](https://lyyonly1.github.io/TaskForge/#studio/plan/10)开始逐个分区复核，[第 22 步](https://lyyonly1.github.io/TaskForge/#studio/plan/22)核对 12 个分区与总表是否一致。恢复时，调度器核对输入、参数和上游结果的指纹，复用已完成且仍有效的步骤。发布重试时，程序校验已有文件的摘要。内容一致则复用，有冲突则停下等待人工核查。
 
-[使用手册](docs/USAGE.md) · [4 轮文件任务回放](docs/file-tools.html) · [8 轮纠错回放](docs/investigation.html) · [23 步长任务回放](docs/regional-report.html) · [示例报告](docs/example/report.md) · [评测结果](evals/README.md)
+[使用手册](docs/USAGE.md) · [4 轮文件任务回放](https://lyyonly1.github.io/TaskForge/#studio/files) · [8 轮纠错回放](https://lyyonly1.github.io/TaskForge/#studio/investigation) · [23 步长任务回放](https://lyyonly1.github.io/TaskForge/#studio/plan) · [示例报告](docs/example/report.md) · [评测结果](evals/README.md)
 
-![一次真实本地推理的执行记录，展开 12 个地区后共 23 步，分 9 批完成](docs/run.png)
+[![长任务回放，点击从第 10 步查看分区复核与工具返回值](docs/plan-replay.png)](https://lyyonly1.github.io/TaskForge/#studio/plan/10)
 
 ## 只给文件和问题，模型能做什么？
 
-在一次[本地 Qwen 运行](docs/file-tools.html)中，模型先分别汇总两份 CSV 的 `seconds` 列，得到 R1 和 R2。第 2 轮暂停，恢复后模型引用这两个编号调用计算工具，得到 **20 + 30.25 = 50.25 秒**。第 4 轮提交 R3，预览保留了两份原始文件的来源，等待人工审批。
+在一次[本地 Qwen 运行](https://lyyonly1.github.io/TaskForge/#studio/files/3)中，模型先分别汇总两份 CSV 的 `seconds` 列，得到 R1 和 R2。第 3 轮引用这两个编号调用计算工具，得到 **20 + 30.25 = 50.25 秒**。第 4 轮提交 R3，预览保留了两份原始文件的来源，等待人工审批。下面的命令在第 2 轮加入暂停，方便验证恢复过程。
 
 按[本地模型准备](docs/USAGE.md#本地模型准备)配置后执行。没有模型时也可直接在下方[离线复算](#如何读评测结果)。
 
